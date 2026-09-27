@@ -143,13 +143,13 @@
     <!-- Center: Clean Mode Switcher Pills (Hidden on mobile, available in mobile menu) -->
     <div class="hidden md:flex items-center bg-bybit-black/60 rounded-lg p-0.5 border border-bybit-border/80">
       <button onclick="setAppMode('cad')" id="tabModeCAD" class="px-3 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black transition flex items-center gap-1.5 shadow-sm">
-        <span>📐</span> <span>3D Студия</span>
+        <span>📐</span> <span data-i18n="tabModeCAD">3D Студия</span>
       </button>
       <button onclick="setAppMode('sop')" id="tabModeSOP" class="px-3 py-1 rounded text-xs font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5">
-        <span>📄</span> <span>SOP Регламент</span>
+        <span>📄</span> <span data-i18n="tabModeSOP">SOP Регламент</span>
       </button>
       <button onclick="setAppMode('graph')" id="tabModeGraph" class="px-3 py-1 rounded text-xs font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5">
-        <span>🗂️</span> <span>Граф процесса</span>
+        <span>🗂️</span> <span data-i18n="tabModeGraph">Граф процесса</span>
       </button>
     </div>
 
@@ -158,10 +158,10 @@
       <!-- Mode Toggle: Operator View vs Author Builder Mode -->
       <div class="flex items-center bg-bybit-black/80 rounded-lg p-0.5 border border-bybit-border text-xs">
         <button onclick="setUserMode('view')" id="btnUserModeView" class="px-2 sm:px-2.5 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black flex items-center gap-1 transition shadow-sm" title="Режим сборщика: чистое пошаговое выполнение">
-          <span>👁️</span> <span class="hidden sm:inline">Просмотр</span>
+          <span>👁️</span> <span data-i18n="userModeView" class="hidden sm:inline">Просмотр</span>
         </button>
         <button onclick="setUserMode('edit')" id="btnUserModeEdit" class="px-2 sm:px-2.5 py-1 rounded text-xs font-medium text-bybit-gray hover:text-white flex items-center gap-1 transition" title="Режим автора: добавление, выбор и удаление деталей, редактирование шагов">
-          <span>✏️</span> <span class="hidden sm:inline">Редактор</span>
+          <span>✏️</span> <span data-i18n="userModeEdit" class="hidden sm:inline">Редактор</span>
         </button>
       </div>
 
@@ -169,17 +169,17 @@
 
       <!-- Library of Assemblies Button -->
       <button onclick="openLibraryModal()" title="Библиотека сборок и инструкций" class="hidden lg:flex px-2.5 py-1 rounded-md bg-bybit-card/70 hover:bg-slate-800 text-xs text-slate-200 border border-bybit-border/70 transition items-center gap-1.5 active-scale">
-        <span>📚</span> <span class="hidden md:inline text-[11px] font-semibold">Библиотека</span>
+        <span>📚</span> <span data-i18n="btnLibrary" class="hidden md:inline text-[11px] font-semibold">Библиотека</span>
       </button>
 
       <!-- Toggle 3D Dimensions Button -->
       <button onclick="toggleDimensions()" id="btnDims" title="Показать/скрыть 3D размеры (D)" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-gold border border-bybit-gold/40 transition items-center gap-1">
-        <span>📏</span> <span class="text-[11px]">Размеры</span>
+        <span>📏</span> <span data-i18n="btnDims" class="text-[11px]">Размеры</span>
       </button>
 
       <!-- Toggle Parts BOM Drawer -->
       <button onclick="toggleBOMDrawer()" id="btnBOM" title="Спецификация и дерево компонентов" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-lightGray border border-bybit-border/60 transition items-center gap-1">
-        <span>📦</span> <span class="text-[11px]">BOM детали</span>
+        <span>📦</span> <span data-i18n="btnBOM" class="text-[11px]">BOM детали</span>
       </button>
 
       <!-- Hidden file input for importing project JSON -->
@@ -188,26 +188,48 @@
       <!-- Project Management Dropdown -->
       <div class="relative hidden sm:block">
         <button onclick="toggleProjectMenu()" id="btnProjectMenu" title="Управление проектом и экспорт" class="px-2.5 py-1 rounded-md bg-bybit-gold/15 hover:bg-bybit-gold/25 text-bybit-gold border border-bybit-gold/40 text-xs font-semibold transition active-scale flex items-center gap-1.5 shadow-sm">
-          <span>💾</span> <span class="hidden sm:inline text-[11px]">Проект</span> <span>▾</span>
+          <span>💾</span> <span id="labelProjectMenu" data-i18n="btnProjectMenu" class="hidden sm:inline text-[11px]">Проект</span> <span>▾</span>
         </button>
 
         <!-- Project Menu Dropdown -->
         <div id="dropdownProjectMenu" class="hidden absolute right-0 top-9 w-56 glass-panel rounded-xl p-1.5 shadow-2xl border border-bybit-border z-50 flex flex-col gap-1 text-xs">
           <button onclick="saveProjectLocal(); toggleProjectMenu();" class="p-2 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition">
-            <span>💾</span> <div><div class="font-bold">Сохранить проект</div><div class="text-[9px] text-bybit-gray">В браузер (LocalStorage)</div></div>
+            <span>💾</span> <div><div data-i18n="menuSaveLocal" class="font-bold">Сохранить проект</div><div data-i18n="menuSaveLocalDesc" class="text-[9px] text-bybit-gray">В браузер (LocalStorage)</div></div>
           </button>
           <button onclick="document.getElementById('inputImportJSON').click(); toggleProjectMenu();" class="p-2 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition">
-            <span>📥</span> <div><div class="font-bold">Открыть файл .json</div><div class="text-[9px] text-bybit-gray">Загрузить готовую сборку</div></div>
+            <span>📥</span> <div><div data-i18n="menuImportJSON" class="font-bold">Открыть файл .json</div><div data-i18n="menuImportJSONDesc" class="text-[9px] text-bybit-gray">Загрузить готовую сборку</div></div>
           </button>
           <button onclick="exportProjectJSON(); toggleProjectMenu();" class="p-2 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition">
-            <span>📤</span> <div><div class="font-bold">Скачать .debuilder</div><div class="text-[9px] text-bybit-gray">Экспорт сборки и шагов</div></div>
+            <span>📤</span> <div><div data-i18n="menuExportJSON" class="font-bold">Скачать .debuilder</div><div data-i18n="menuExportJSONDesc" class="text-[9px] text-bybit-gray">Экспорт сборки и шагов</div></div>
           </button>
           <div class="h-[1px] bg-bybit-border/60 my-0.5"></div>
           <button onclick="exportStandaloneHTML(); toggleProjectMenu();" class="p-2 rounded-lg hover:bg-bybit-card text-left text-bybit-gold flex items-center gap-2 transition">
-            <span>🌐</span> <div><div class="font-bold">Автономная 3D-инструкция</div><div class="text-[9px] text-bybit-gray">Единый HTML для цеха/планшета</div></div>
+            <span>🌐</span> <div><div data-i18n="menuExportHTML" class="font-bold">Автономная 3D-инструкция</div><div data-i18n="menuExportHTMLDesc" class="text-[9px] text-bybit-gray">Единый HTML для цеха/планшета</div></div>
           </button>
           <button onclick="exportBOMCSV(); toggleProjectMenu();" class="p-2 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition">
-            <span>📊</span> <div><div class="font-bold">Экспорт BOM в CSV</div><div class="text-[9px] text-bybit-gray">Карта резки и метизов</div></div>
+            <span>📊</span> <div><div data-i18n="menuExportCSV" class="font-bold">Экспорт BOM в CSV</div><div data-i18n="menuExportCSVDesc" class="text-[9px] text-bybit-gray">Карта резки и метизов</div></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Language Selector Dropdown -->
+      <div class="relative">
+        <button onclick="toggleLangMenu()" id="btnLangToggle" title="Сменить язык / Change Language / Zmień język" class="px-2 py-1 rounded-md bg-bybit-card/80 hover:bg-slate-800 text-xs font-semibold text-slate-200 border border-bybit-border/80 flex items-center gap-1.5 active-scale transition shadow-sm">
+          <span id="currentLangFlag">🇷🇺</span>
+          <span id="currentLangCode" class="text-[11px] font-mono uppercase text-bybit-gold font-bold">RU</span>
+          <span class="text-[9px] text-bybit-gray">▾</span>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div id="dropdownLangMenu" class="hidden absolute right-0 top-9 w-36 glass-panel rounded-xl p-1 shadow-2xl border border-bybit-border z-50 flex flex-col gap-0.5 text-xs">
+          <button onclick="setLanguage('ru'); toggleLangMenu();" id="langOptRu" class="p-1.5 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition font-medium">
+            <span>🇷🇺</span> <span>Русский</span>
+          </button>
+          <button onclick="setLanguage('en'); toggleLangMenu();" id="langOptEn" class="p-1.5 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition font-medium">
+            <span>🇬🇧</span> <span>English</span>
+          </button>
+          <button onclick="setLanguage('pl'); toggleLangMenu();" id="langOptPl" class="p-1.5 rounded-lg hover:bg-bybit-card text-left text-slate-200 flex items-center gap-2 transition font-medium">
+            <span>🇵🇱</span> <span>Polski</span>
           </button>
         </div>
       </div>
@@ -232,13 +254,13 @@
     <!-- Viewport Floating Camera Tools (Top-Left) -->
     <div id="floatingCamTools" class="absolute top-2.5 left-2.5 md:top-4 md:left-4 z-10 flex items-center gap-1 md:gap-1.5">
       <button onclick="setCameraPreset('iso')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
-        Изо
+        <span data-i18n="camIso">Изо</span>
       </button>
-      <button onclick="setCameraPreset('front')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale" title="Вид со стороны стоек">
-        Перед
+      <button onclick="setCameraPreset('front')" data-i18n-title="tooltipCamFront" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale" title="Вид со стороны стоек">
+        <span data-i18n="camFront">Перед</span>
       </button>
       <button onclick="setCameraPreset('top')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
-        Верх
+        <span data-i18n="camTop">Верх</span>
       </button>
       <button onclick="setCameraPreset('stickers')" id="btnCamStickers" class="glass-panel px-1.5 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-bybit-gold hover:border-bybit-gold transition active-scale hidden sm:inline-block" title="Фокус на зону 3 наклеек">
         🏷️
@@ -249,7 +271,7 @@
 
       <!-- Exploded View Mini Slider in Cam Tools (Hidden on narrow mobile) -->
       <div class="glass-panel px-2 py-1 rounded-lg hidden sm:flex items-center gap-1.5 text-xs ml-1 md:ml-2">
-        <span class="text-[10px] text-bybit-gray">Взрыв:</span>
+        <span data-i18n="camExplode" class="text-[10px] text-bybit-gray">Взрыв:</span>
         <input type="range" id="explodeSlider" min="0" max="100" value="0" oninput="onExplode(this.value)" class="w-14 md:w-16 accent-bybit-gold cursor-pointer h-1">
         <span id="explodeVal" class="text-bybit-gold font-mono text-[10px] w-6 text-right">0%</span>
       </div>
@@ -257,7 +279,7 @@
 
     <!-- Mobile Floating CAD Palette Trigger Button (in Edit Mode) -->
     <button id="btnMobileCadToggle" onclick="toggleMobileCadPalette()" class="hidden md:hidden fixed top-12 right-2.5 z-25 px-2.5 py-1.5 rounded-xl glass-panel border border-bybit-gold/60 text-bybit-gold shadow-2xl items-center gap-1 text-xs font-bold active-scale">
-      <span>🛠️</span> <span>Палитра</span>
+      <span>🛠️</span> <span data-i18n="btnMobileCadPalette">Палитра</span>
     </button>
 
     <!-- ======================================================== -->
@@ -266,20 +288,20 @@
     <div id="transformGizmoToolbar" class="hidden absolute top-12 md:top-4 left-1/2 transform -translate-x-1/2 z-20 glass-panel rounded-xl px-2 py-1 md:px-2.5 md:py-1.5 flex items-center gap-1 md:gap-1.5 shadow-2xl text-[11px] md:text-xs max-w-[96vw] overflow-x-auto custom-scroll">
       <!-- Mode Selection -->
       <button onclick="setGizmoMode('translate')" id="btnGizmoTranslate" class="px-2 py-1 rounded bg-bybit-gold text-bybit-black font-bold flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Перемещение детали по осям X/Y/Z (Клавиша W или T)">
-        <span>✥</span> <span class="hidden md:inline">Сдвиг</span>
+        <span>✥</span> <span class="hidden md:inline" data-i18n="gizmoTranslate">Сдвиг</span>
       </button>
       <button onclick="setGizmoMode('rotate')" id="btnGizmoRotate" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Вращение детали по осям (Клавиша E или R)">
-        <span>⟳</span> <span class="hidden md:inline">Поворот</span>
+        <span>⟳</span> <span class="hidden md:inline" data-i18n="gizmoRotate">Поворот</span>
       </button>
       <button onclick="setGizmoMode('scale')" id="btnGizmoScale" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Масштабирование длины (Клавиша S)">
-        <span>⤢</span> <span class="hidden md:inline">Размер</span>
+        <span>⤢</span> <span class="hidden md:inline" data-i18n="gizmoScale">Размер</span>
       </button>
 
       <div class="h-4 w-[1px] bg-bybit-border mx-0.5 flex-shrink-0"></div>
 
       <!-- Coord Space: World vs Local -->
       <button onclick="toggleGizmoSpace()" id="btnGizmoSpace" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0" title="Система координат: Мировая / Локальная (Клавиша Q)">
-        🌐 Мир
+        <span data-i18n="gizmoWorld">🌐 Мир</span>
       </button>
 
       <!-- Snapping Toggle -->
@@ -289,7 +311,7 @@
 
       <!-- Smart 3D Magnet Toggle -->
       <button onclick="toggleSmartMagnet()" id="btnSmartMagnet" class="px-2 py-1 rounded bg-bybit-green/15 text-bybit-green border border-bybit-green/40 font-mono text-[10px] flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Умное 3D-примагничивание деталей к узлам и торцам (Клавиша M)">
-        <span>🧲</span> <span id="btnSmartMagnetText">Магнит</span>
+        <span>🧲</span> <span id="btnSmartMagnetText" data-i18n="gizmoMagnet">Магнит</span>
       </button>
       <button onclick="cycleMagnetRadius()" id="btnMagnetRadius" class="px-1.5 py-1 rounded bg-bybit-card hover:bg-slate-800 text-bybit-green/80 font-mono text-[9px] flex-shrink-0" title="Изменить радиус притяжения (15мм / 35мм / 60мм)">
         ±35
@@ -297,7 +319,7 @@
 
       <!-- Floor Grid Toggle -->
       <button onclick="toggleGridFloor()" id="btnGridToggle" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0 hidden sm:inline-block" title="Скрыть / показать сетку пола">
-        Пол
+        <span data-i18n="gizmoFloor">Пол</span>
       </button>
 
       <div class="h-4 w-[1px] bg-bybit-border mx-0.5 flex-shrink-0"></div>
@@ -332,7 +354,7 @@
       <div class="flex items-center justify-between md:hidden border-b border-bybit-border/60 pb-1.5 mb-1">
         <div class="flex items-center gap-2">
           <span>🛠️</span>
-          <span class="font-bold text-white text-xs">CAD-Палитра компонентов</span>
+          <span class="font-bold text-white text-xs" data-i18n="cadTitle">CAD-Палитра компонентов</span>
         </div>
         <button onclick="toggleMobileCadPalette()" class="text-bybit-gray hover:text-white text-xs px-2 py-0.5 rounded bg-bybit-card border border-bybit-border">
           ✕ Закрыть
@@ -353,11 +375,11 @@
 
         <!-- 5 Category Pills -->
         <div class="grid grid-cols-5 gap-1 text-[10px] bg-bybit-black/60 p-1 rounded-lg border border-bybit-border/60">
-          <button onclick="setPaletteTab('pipes')" id="tabPipes" class="py-1 rounded bg-bybit-gold text-bybit-black font-bold text-center transition" title="Трубы Ø28 мм">Трубы</button>
-          <button onclick="setPaletteTab('joints')" id="tabJoints" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Зажимы HJ">Узлы</button>
-          <button onclick="setPaletteTab('hardware')" id="tabHardware" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Опоры, колеса, заглушки">Опоры</button>
-          <button onclick="setPaletteTab('surfaces')" id="tabSurfaces" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Настилы, полки, ящики">Настилы</button>
-          <button onclick="setPaletteTab('callouts')" id="tabCallouts" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="3D-выноски и замеры">Инфо</button>
+          <button onclick="setPaletteTab('pipes')" id="tabPipes" data-i18n="tabPipes" data-i18n-title="tooltipTabPipes" class="py-1 rounded bg-bybit-gold text-bybit-black font-bold text-center transition" title="Трубы Ø28 мм">Трубы</button>
+          <button onclick="setPaletteTab('joints')" id="tabJoints" data-i18n="tabJoints" data-i18n-title="tooltipTabJoints" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Зажимы HJ">Узлы</button>
+          <button onclick="setPaletteTab('hardware')" id="tabHardware" data-i18n="tabHardware" data-i18n-title="tooltipTabHardware" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Опоры, колеса, заглушки">Опоры</button>
+          <button onclick="setPaletteTab('surfaces')" id="tabSurfaces" data-i18n="tabSurfaces" data-i18n-title="tooltipTabSurfaces" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Настилы, полки, ящики">Настилы</button>
+          <button onclick="setPaletteTab('callouts')" id="tabCallouts" data-i18n="tabCallouts" data-i18n-title="tooltipTabCallouts" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="3D-выноски и замеры">Инфо</button>
         </div>
 
         <!-- Auto-Magnetic Attachment Checkbox -->
@@ -365,8 +387,8 @@
           <div class="flex items-center gap-1.5">
             <span class="text-xs">🧲</span>
             <div>
-              <div class="text-[10px] text-bybit-green font-bold">Авто-магнит при спавне</div>
-              <div class="text-[8px] text-slate-400">Стыковать новую деталь к выбранной</div>
+              <div data-i18n="cadAutoMagnetSpawn" class="text-[10px] text-bybit-green font-bold">Авто-магнит при спавне</div>
+              <div data-i18n="cadAutoMagnetSpawnSub" class="text-[8px] text-slate-400">Стыковать новую деталь к выбранной</div>
             </div>
           </div>
           <input type="checkbox" id="chkAutoMagnetSpawn" checked class="accent-bybit-green cursor-pointer w-4 h-4" title="При добавлении детали автоматически соединять ее с выбранным объектом">
@@ -375,7 +397,7 @@
 
       <!-- TAB 1: PIPES -->
       <div id="panePipes" class="space-y-2.5">
-        <span class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">1. Lean-труба Ø28 мм:</span>
+        <span data-i18n="cadPipesSection" class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">1. Lean-труба Ø28 мм:</span>
         
         <!-- Length presets -->
         <div>
@@ -424,7 +446,7 @@
 
       <!-- TAB 2: JOINTS (HJ Clamps) -->
       <div id="paneJoints" class="hidden space-y-2">
-        <span class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">2. Стальные соединители HJ:</span>
+        <span data-i18n="cadJointsSection" class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">2. Стальные соединители HJ:</span>
         <div class="space-y-1.5 text-xs">
           <button onclick="spawnCustomClamp('hj1')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
@@ -466,7 +488,7 @@
 
       <!-- TAB 3: HARDWARE & BASES -->
       <div id="paneHardware" class="hidden space-y-2">
-        <span class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">3. Опоры, колеса и заглушки:</span>
+        <span data-i18n="cadHardwareSection" class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">3. Опоры, колеса и заглушки:</span>
         <div class="space-y-1.5 text-xs">
           <button onclick="spawnCustomHardware('cap_red')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
@@ -508,7 +530,7 @@
 
       <!-- TAB 4: SURFACES & CONTAINERS -->
       <div id="paneSurfaces" class="hidden space-y-2">
-        <span class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">4. Настилы и технологическая тара:</span>
+        <span data-i18n="cadSurfacesSection" class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">4. Настилы и технологическая тара:</span>
         <div class="space-y-1.5 text-xs">
           <button onclick="spawnCustomSurface('wood')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
@@ -550,7 +572,7 @@
 
       <!-- TAB 5: 3D ANNOTATIONS & TOOLS -->
       <div id="paneCallouts" class="hidden space-y-2.5 text-xs">
-        <span class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">5. 3D-Выноски и измеритель:</span>
+        <span data-i18n="cadCalloutsSection" class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">5. 3D-Выноски и измеритель:</span>
         <p class="text-[10px] text-bybit-gray leading-relaxed">
           Добавляйте 3D-указатели с технологическими требованиями к конкретным деталям сборки:
         </p>
@@ -693,7 +715,7 @@
           <!-- Actions Footer -->
           <div class="pt-1.5 flex items-center justify-between border-t border-bybit-border/40 text-[10px] text-bybit-gray">
             <button onclick="captureStepView()" class="hover:text-bybit-gold flex items-center gap-1 transition active-scale font-semibold" title="Сохранить текущую позицию камеры для этого шага">
-              <span>📸</span> <span>Зафиксировать ракурс</span>
+              <span>📸</span> <span data-i18n="captureAngleBtn">Зафиксировать ракурс</span>
             </button>
             <span id="editSaveHint" class="hidden text-bybit-green font-mono">Автосохранение</span>
           </div>
@@ -812,28 +834,28 @@
             <div class="grid grid-cols-2 gap-1.5 text-[9px]">
               <button onclick="snapSelectedPipeEndToEnd()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Стыковать торец к торцу (продолжение трубы или угол 90°)">
                 <div class="font-bold text-bybit-green">Торцом к торцу</div>
-                <div class="text-[8px] text-slate-400">Удлинение / Угол 90°</div>
+                <div data-i18n="btnSnapEndToEndSub" class="text-[8px] text-slate-400">Удлинение / Угол 90°</div>
               </button>
               <button onclick="snapSelectedPipeTJunction()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Пристыковать торец к боковой стенке трубы под 90° (Т-стык)">
                 <div class="font-bold text-bybit-green">Т-образный стык</div>
-                <div class="text-[8px] text-slate-400">Перпендикулярно оси</div>
+                <div data-i18n="btnSnapTJunctionSub" class="text-[8px] text-slate-400">Перпендикулярно оси</div>
               </button>
               <button onclick="snapSelectedToPipeAxis()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Посадить хомут/узел/заглушку прямо на трубу">
                 <div class="font-bold text-bybit-gold">Посадить на трубу</div>
-                <div class="text-[8px] text-slate-400">Узлы HJ и хомуты</div>
+                <div data-i18n="btnSnapToAxisSub" class="text-[8px] text-slate-400">Узлы HJ и хомуты</div>
               </button>
               <button onclick="snapSelectedAsBottomSupport()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Примагнитить колесо или опору М12 к нижнему срезу стойки">
                 <div class="font-bold text-amber-400">Опора снизу</div>
-                <div class="text-[8px] text-slate-400">Колеса / Ножки M12</div>
+                <div data-i18n="btnSnapBottomSub" class="text-[8px] text-slate-400">Колеса / Ножки M12</div>
               </button>
             </div>
             
             <div class="pt-1.5 border-t border-bybit-border/40 flex items-center justify-between text-[10px]">
               <button onclick="mirrorSelectedPartX()" class="text-slate-300 hover:text-white flex items-center gap-1 transition font-medium" title="Отразить симметрично по оси X">
-                <span>🪞</span> <span>Зеркало X</span>
+                <span>🪞</span> <span data-i18n="btnMirrorX">Зеркало X</span>
               </button>
               <button onclick="snapSelectedToNearestPipe()" class="text-bybit-green hover:underline flex items-center gap-1 transition font-semibold" title="Автоматически привязать к ближайшей трубе">
-                <span>🧲</span> <span>Авто-стык</span>
+                <span>🧲</span> <span data-i18n="btnAutoSnap">Авто-стык</span>
               </button>
             </div>
           </div>
@@ -841,16 +863,16 @@
           <!-- Actions: Duplicate, Focus, Callout, Delete -->
           <div class="pt-1 grid grid-cols-2 gap-1.5 text-xs">
             <button onclick="duplicateSelectedPart()" class="py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-slate-200 font-semibold transition active-scale flex items-center justify-center gap-1" title="Дублировать деталь (Ctrl+D)">
-              <span>📋</span> <span>Копия</span>
+              <span>📋</span> <span data-i18n="btnPartCopy">Копия</span>
             </button>
             <button onclick="focusSelectedPart()" class="py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-slate-200 font-semibold transition active-scale flex items-center justify-center gap-1" title="Навести камеру (F)">
-              <span>🎯</span> <span>Фокус</span>
+              <span>🎯</span> <span data-i18n="btnPartFocus">Фокус</span>
             </button>
             <button onclick="add3DCalloutPrompt()" class="py-1.5 px-2 rounded-lg bg-bybit-gold/15 hover:bg-bybit-gold/25 border border-bybit-gold/40 text-bybit-gold font-semibold transition active-scale flex items-center justify-center gap-1 col-span-1" title="Добавить 3D-выноску к детали">
-              <span>💬</span> <span>Выноска</span>
+              <span>💬</span> <span data-i18n="btnPartCallout">Выноска</span>
             </button>
             <button onclick="deleteSelectedPart()" class="py-1.5 px-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 text-red-400 font-semibold transition active-scale flex items-center justify-center gap-1 col-span-1" title="Удалить деталь (Delete)">
-              <span>🗑️</span> <span>Удалить</span>
+              <span>🗑️</span> <span data-i18n="btnPartDelete">Удалить</span>
             </button>
           </div>
         </div>
@@ -897,7 +919,7 @@
       <div class="p-3.5 border-b border-bybit-border/60 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span>📦</span>
-          <span class="font-bold text-white text-xs">Ведомость заготовки и резки (BOM)</span>
+          <span data-i18n="bomDrawerTitle" class="font-bold text-white text-xs">Ведомость заготовки и резки (BOM)</span>
         </div>
         <button onclick="toggleBOMDrawer()" class="text-bybit-gray hover:text-white text-sm">✕</button>
       </div>
@@ -914,12 +936,12 @@
       <div class="p-4 border-b border-bybit-border/60 flex items-center justify-between">
         <div>
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <span>📄</span> Технологическая карта сборки (SOP)
+            <span>📄</span> <span data-i18n="sopTitle">Технологическая карта сборки (SOP)</span>
           </h2>
           <p id="sopSubTitle" class="text-[11px] text-bybit-gray">Стандарт качества Lean 5S / ISO 9001</p>
         </div>
         <button onclick="setAppMode('cad')" class="text-xs px-2.5 py-1 rounded bg-bybit-card text-bybit-lightGray hover:text-white border border-bybit-border">
-          ✕ Закрыть
+          <span data-i18n="sopClose">✕ Закрыть</span>
         </button>
       </div>
 
@@ -935,12 +957,12 @@
       <div class="flex items-center justify-between mb-8 max-w-5xl mx-auto w-full">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <span>🗂️</span> Граф технологического процесса сборки
+            <span>🗂️</span> <span data-i18n="graphTitle">Граф технологического процесса сборки</span>
           </h2>
-          <p class="text-xs text-bybit-gray">Последовательность этапов, время операций и контрольные точки ОТК</p>
+          <p data-i18n="graphSub" class="text-xs text-bybit-gray">Последовательность этапов, время операций и контрольные точки ОТК</p>
         </div>
         <button onclick="setAppMode('cad')" class="text-xs px-3 py-1.5 rounded-lg bg-bybit-card text-white border border-bybit-border">
-          ✕ Вернуться в 3D
+          <span data-i18n="graphBack">✕ Вернуться в 3D</span>
         </button>
       </div>
 
@@ -961,8 +983,8 @@
         <div class="flex items-center gap-2.5">
           <span class="text-xl">📚</span>
           <div>
-            <h3 class="font-bold text-white text-sm">Библиотека сборок и 3D-инструкций</h3>
-            <p class="text-[11px] text-bybit-gray">Выберите готовую модель для просмотра или создайте новую с нуля</p>
+            <h3 data-i18n="libModalTitle" class="font-bold text-white text-sm">Библиотека сборок и 3D-инструкций</h3>
+            <p data-i18n="libModalSub" class="text-[11px] text-bybit-gray">Выберите готовую модель для просмотра или создайте новую с нуля</p>
           </div>
         </div>
         <button onclick="closeLibraryModal()" class="text-bybit-gray hover:text-white text-lg">✕</button>
@@ -970,91 +992,21 @@
 
       <!-- Search & Filters -->
       <div class="px-4 py-2.5 bg-bybit-card/40 border-b border-bybit-border flex items-center justify-between gap-3 text-xs">
-        <input type="text" id="libSearchInput" onkeyup="filterLibraryCards()" placeholder="Поиск инструкции по названию..." class="flex-1 bg-bybit-black px-3 py-1.5 rounded-lg border border-bybit-border text-slate-200 focus:outline-none focus:border-bybit-gold">
+        <input type="text" id="libSearchInput" onkeyup="filterLibraryCards()" data-i18n-placeholder="libSearchPlaceholder" placeholder="Поиск инструкции по названию..." class="flex-1 bg-bybit-black px-3 py-1.5 rounded-lg border border-bybit-border text-slate-200 focus:outline-none focus:border-bybit-gold">
         <button onclick="createNewAssemblyPrompt()" class="px-3 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold flex items-center gap-1 active-scale shadow">
-          <span>+</span> <span>Создать новую инструкцию</span>
+          <span>+</span> <span data-i18n="libCreateBtn">Создать новую инструкцию</span>
         </button>
       </div>
 
-      <!-- Library Cards Grid -->
+      <!-- Library Cards Grid (Populated dynamically by renderLibraryGrid()) -->
       <div id="libraryGrid" class="p-4 overflow-y-auto custom-scroll grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <!-- Project 1: Compute Shelf Fixture (Active) -->
-        <div onclick="selectProjectFromLib('fixture_shelf')" class="p-3.5 rounded-xl bg-bybit-card border-2 border-bybit-gold hover:border-bybit-gold cursor-pointer transition flex flex-col justify-between space-y-2.5 shadow-lg shadow-bybit-gold/10">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-bybit-gold">★ Активный проект</span>
-              <span class="text-[10px] bg-bybit-green/15 text-bybit-green border border-bybit-green/30 px-1.5 py-0.5 rounded">Готово</span>
-            </div>
-            <h4 class="font-bold text-white text-sm mt-1">Фикстура Compute Shelf</h4>
-            <p class="text-[11px] text-bybit-lightGray leading-relaxed mt-0.5">
-              Оснастка для наклейки этикеток со штрихкодами. Наклонное ложе 30°, стопоры 90°, серверное шасси цвета серебра.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-bybit-gray pt-2 border-t border-bybit-border/60">
-            <span>5 шагов • 11 труб • 12 зажимов</span>
-            <span class="text-bybit-gold font-semibold">Открыть →</span>
-          </div>
-        </div>
-
-        <!-- Project 2: Workstation ESD Desk -->
-        <div onclick="selectProjectFromLib('lean_workstation')" class="p-3.5 rounded-xl bg-bybit-card border border-bybit-border hover:border-bybit-gold cursor-pointer transition flex flex-col justify-between space-y-2.5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400 font-semibold">Верстак сборщика</span>
-              <span class="text-[10px] bg-blue-500/15 text-blue-400 border border-blue-500/30 px-1.5 py-0.5 rounded">BOM готов</span>
-            </div>
-            <h4 class="font-bold text-white text-sm mt-1">Сборочный верстак Lean Workstation</h4>
-            <p class="text-[11px] text-bybit-lightGray leading-relaxed mt-0.5">
-              Рабочий стол сборщика 1200×600 мм с диагональными раскосами жесткости, столешницей ESD и верхней балкой светильника.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-bybit-gray pt-2 border-t border-bybit-border/60">
-            <span>5 шагов • 14 узлов • 9.8 Н·м</span>
-            <span class="text-slate-300 font-semibold">Открыть →</span>
-          </div>
-        </div>
-
-        <!-- Project 3: Mobile Cart KLT -->
-        <div onclick="selectProjectFromLib('klt_cart')" class="p-3.5 rounded-xl bg-bybit-card border border-bybit-border hover:border-bybit-gold cursor-pointer transition flex flex-col justify-between space-y-2.5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400 font-semibold">Межоперационная тара</span>
-              <span class="text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-1.5 py-0.5 rounded">В разработке</span>
-            </div>
-            <h4 class="font-bold text-white text-sm mt-1">Мобильная тележка для ящиков KLT</h4>
-            <p class="text-[11px] text-bybit-lightGray leading-relaxed mt-0.5">
-              3-ярусная трубная тележка на поворотных колесах Ø75 мм с тормозом для транспортировки комплектующих.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-bybit-gray pt-2 border-t border-bybit-border/60">
-            <span>4 шага • 16 труб • 4 ролика</span>
-            <span class="text-slate-300 font-semibold">Открыть →</span>
-          </div>
-        </div>
-
-        <!-- Project 4: FIFO Flow Rack -->
-        <div onclick="selectProjectFromLib('fifo_rack')" class="p-3.5 rounded-xl bg-bybit-card border border-bybit-border hover:border-bybit-gold cursor-pointer transition flex flex-col justify-between space-y-2.5">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400 font-semibold">Гравитационный склад</span>
-              <span class="text-[10px] bg-slate-500/15 text-slate-400 border border-slate-500/30 px-1.5 py-0.5 rounded">Черновик</span>
-            </div>
-            <h4 class="font-bold text-white text-sm mt-1">Гравитационный стеллаж Flow Rack (FIFO)</h4>
-            <p class="text-[11px] text-bybit-lightGray leading-relaxed mt-0.5">
-              Стеллаж с роликовыми направляющими для автоматической подачи лотков по принципу First-In First-Out.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-[10px] text-bybit-gray pt-2 border-t border-bybit-border/60">
-            <span>4 шага • 20 труб • Ролики</span>
-            <span class="text-slate-300 font-semibold">Открыть →</span>
-          </div>
-        </div>
+        <!-- Rendered by JS -->
       </div>
 
       <!-- Modal Footer -->
       <div class="p-3.5 border-t border-bybit-border bg-bybit-card flex justify-between items-center text-xs">
-        <span class="text-bybit-gray text-[11px]">Всего сборок в базе: 4 проекта</span>
-        <button onclick="closeLibraryModal()" class="px-4 py-1.5 rounded-lg bg-bybit-surface text-slate-200 border border-bybit-border">
+        <span id="libTotalCountText" data-i18n="libTotalCount" class="text-bybit-gray text-[11px]">Всего сборок в базе: 4 проекта</span>
+        <button onclick="closeLibraryModal()" data-i18n="libCloseBtn" class="px-4 py-1.5 rounded-lg bg-bybit-surface text-slate-200 border border-bybit-border">
           Закрыть
         </button>
       </div>
@@ -1070,30 +1022,46 @@
       <div class="flex items-center justify-between pb-2 border-b border-bybit-border">
         <div class="flex items-center gap-2">
           <div class="w-6 h-6 rounded bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-black text-xs">DB</div>
-          <span class="font-bold text-white text-sm">Меню DeBuilder</span>
+          <span data-i18n="mobileMenuTitle" class="font-bold text-white text-sm">Меню DeBuilder</span>
         </div>
         <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-white text-base p-1.5 rounded-lg bg-bybit-card">✕</button>
       </div>
 
+      <!-- Language Selector in Mobile Drawer -->
+      <div>
+        <span id="labelMobileLang" data-i18n="mobileLangLabel" class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Язык интерфейса:</span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          <button id="btnMobileLangRu" onclick="setLanguage('ru');" class="p-2 rounded-lg bg-bybit-gold text-black font-bold flex items-center justify-center gap-1 active-scale shadow-sm">
+            <span>🇷🇺</span> <span>Рус</span>
+          </button>
+          <button id="btnMobileLangEn" onclick="setLanguage('en');" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-slate-200 font-bold flex items-center justify-center gap-1 active-scale">
+            <span>🇬🇧</span> <span>Eng</span>
+          </button>
+          <button id="btnMobileLangPl" onclick="setLanguage('pl');" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-slate-200 font-bold flex items-center justify-center gap-1 active-scale">
+            <span>🇵🇱</span> <span>Pol</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Mode Selector Pills -->
       <div>
-        <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Режим отображения:</span>
+        <span data-i18n="mobileDisplayModeLabel" class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Режим отображения:</span>
         <div class="grid grid-cols-3 gap-1.5 text-xs">
-          <button onclick="setAppMode('cad'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-bold hover:border-bybit-gold active-scale">📐 3D Студия</button>
-          <button onclick="setAppMode('sop'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-medium hover:border-bybit-gold active-scale">📄 SOP Карта</button>
-          <button onclick="setAppMode('graph'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-medium hover:border-bybit-gold active-scale">🗂️ Граф</button>
+          <button onclick="setAppMode('cad'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-bold hover:border-bybit-gold active-scale" data-i18n="tabModeCAD">📐 3D Студия</button>
+          <button onclick="setAppMode('sop'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-medium hover:border-bybit-gold active-scale" data-i18n="tabModeSOP">📄 SOP Карта</button>
+          <button onclick="setAppMode('graph'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-medium hover:border-bybit-gold active-scale" data-i18n="tabModeGraph">🗂️ Граф</button>
         </div>
       </div>
 
       <!-- Author vs Operator Switch -->
       <div>
-        <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Профиль работы:</span>
+        <span data-i18n="mobileProfileLabel" class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Профиль работы:</span>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <button id="btnMobileUserModeView" onclick="setUserMode('view'); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-gold text-black font-bold flex items-center justify-center gap-1.5 active-scale">
-            <span>👁️</span> <span>Просмотр</span>
+            <span>👁️</span> <span data-i18n="userModeView">Просмотр</span>
           </button>
           <button id="btnMobileUserModeEdit" onclick="setUserMode('edit'); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-slate-200 font-bold flex items-center justify-center gap-1.5 active-scale">
-            <span>✏️</span> <span>Редактор</span>
+            <span>✏️</span> <span data-i18n="userModeEdit">Редактор</span>
           </button>
         </div>
       </div>
@@ -1102,32 +1070,32 @@
       <div class="grid grid-cols-2 gap-2 text-xs">
         <button onclick="openLibraryModal(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
           <span class="text-base">📚</span>
-          <div><div class="font-bold text-white">Библиотека</div><div class="text-[9px] text-slate-400">4 сборки</div></div>
+          <div><div data-i18n="mobileLibLabel" class="font-bold text-white">Библиотека</div><div data-i18n="mobileLibSub" class="text-[9px] text-slate-400">4 сборки</div></div>
         </button>
         <button onclick="toggleBOMDrawer(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
           <span class="text-base">📦</span>
-          <div><div class="font-bold text-white">BOM детали</div><div class="text-[9px] text-slate-400">Карта резки</div></div>
+          <div><div data-i18n="mobileBOM" class="font-bold text-white">BOM детали</div><div data-i18n="mobileBOMSub" class="text-[9px] text-slate-400">Карта резки</div></div>
         </button>
         <button onclick="toggleDimensions(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
           <span class="text-base">📏</span>
-          <div><div class="font-bold text-white">3D-Размеры</div><div class="text-[9px] text-slate-400">Вкл / выкл</div></div>
+          <div><div data-i18n="mobileDims" class="font-bold text-white">3D-Размеры</div><div data-i18n="mobileDimsSub" class="text-[9px] text-slate-400">Вкл / выкл</div></div>
         </button>
         <button onclick="toggleFullscreen(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
           <span class="text-base">⛶</span>
-          <div><div class="font-bold text-white">Полный экран</div><div class="text-[9px] text-slate-400">Цеховой режим</div></div>
+          <div><div data-i18n="mobileFullscreen" class="font-bold text-white">Полный экран</div><div data-i18n="mobileFullscreenSub" class="text-[9px] text-slate-400">Цеховой режим</div></div>
         </button>
       </div>
 
       <!-- Project File Actions -->
       <div class="pt-2 border-t border-bybit-border/60 space-y-1.5 text-xs">
         <button onclick="saveProjectLocal(); toggleMobileMenu();" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-left text-slate-200 flex items-center gap-2 active-scale">
-          <span>💾</span> <span>Сохранить проект в браузере</span>
+          <span>💾</span> <span data-i18n="mobileSave">Сохранить проект в браузере</span>
         </button>
         <button onclick="exportProjectJSON(); toggleMobileMenu();" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-left text-slate-200 flex items-center gap-2 active-scale">
-          <span>📤</span> <span>Скачать файл сборки (.debuilder)</span>
+          <span>📤</span> <span data-i18n="mobileExport">Скачать файл сборки (.debuilder)</span>
         </button>
         <button onclick="exportStandaloneHTML(); toggleMobileMenu();" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-left text-bybit-gold font-semibold flex items-center gap-2 active-scale">
-          <span>🌐</span> <span>Экспорт автономного HTML</span>
+          <span>🌐</span> <span data-i18n="mobileExportHTML">Экспорт автономного HTML</span>
         </button>
       </div>
     </div>
@@ -1144,6 +1112,7 @@
   <!-- ========================================================== -->
   <script>
     // Global State
+    let currentLang = localStorage.getItem('debuilder_lang') || 'ru';
     let activeProjectId = 'fixture_shelf';
     let userMode = 'view'; // 'view' (Operator) or 'edit' (Author)
     let currentStep = 1;
@@ -1202,149 +1171,2580 @@
     // Materials
     let chromePipeMat, centralPipeMat, blackPipeMat, bluePipeMat, yellowPipeMat, whitePipeMat, clampMetalMat, clampBoltMat, slotDepthMat, woodMat, rubberPadMat, rubberCapMat, rubberCapBlackMat, shelfMetalMat, shelfMetalPerforated, honeycombMat, kltBinMat;
 
-    // Projects Database
-    const projectsDB = {
-      fixture_shelf: {
-        title: "Фикстура Compute Shelf",
-        sopSubtitle: "Технологический регламент • Оснастка сборки Compute Shelf 30°",
-        steps: {
-          0: {
-            badge: "Вся фикстура в сборе",
-            title: "Фикстура Compute Shelf готова к работе",
-            desc: "Полностью собранная фикстура с установленной полкой Compute Shelf цвета серебра. Полка лежит под углом 30° и надежно упирается в стопоры под 90°.",
-            torque: "9.8 Н·м (все 12 зажимов)",
-            cam: { x: 260, y: 210, z: 320, tx: 0, ty: 45, tz: 0 },
-            parts: ["11 труб Lean Pipe Ø28 мм (5.19 м)", "10 зажимов HJ-1 + 2 зажима HJ-2", "Плита ДСП + резина + 6 саморезов", "Полка Compute Shelf + 3 наклейки"]
+    // ----------------------------------------------------------
+    // i18n Internationalization Dictionaries (RU, EN, PL)
+    // ----------------------------------------------------------
+    const i18n = {
+  "ru": {
+    "brandTitle": "DeBuilder",
+    "tabModeCAD": "<span>📐</span> <span>3D Студия</span>",
+    "tabModeSOP": "<span>📄</span> <span>SOP Регламент</span>",
+    "tabModeGraph": "<span>🗂️</span> <span>Граф процесса</span>",
+    "userModeView": "Просмотр",
+    "userModeEdit": "Редактор",
+    "btnLibrary": "Библиотека",
+    "btnDims": "Размеры",
+    "btnBOM": "BOM детали",
+    "btnProjectMenu": "Проект",
+    "menuSaveLocal": "Сохранить проект",
+    "menuSaveLocalDesc": "В браузер (LocalStorage)",
+    "menuImportJSON": "Открыть файл .json",
+    "menuImportJSONDesc": "Загрузить готовую сборку",
+    "menuExportJSON": "Скачать .debuilder",
+    "menuExportJSONDesc": "Экспорт сборки и шагов",
+    "menuExportHTML": "Автономная 3D-инструкция",
+    "menuExportHTMLDesc": "Единый HTML для цеха/планшета",
+    "menuExportCSV": "Экспорт BOM в CSV",
+    "menuExportCSVDesc": "Карта резки и метизов",
+    "camIso": "Изо",
+    "camFront": "Перед",
+    "camTop": "Верх",
+    "camExplode": "Взрыв:",
+    "gizmoTranslate": "Сдвиг",
+    "gizmoRotate": "Поворот",
+    "gizmoScale": "Размер",
+    "gizmoWorld": "🌐 Мир",
+    "gizmoLocal": "📍 Локал",
+    "gizmoMagnet": "Магнит",
+    "gizmoFloor": "Пол",
+    "btnMobileCad": "Палитра",
+    "btnMobileCadClose": "✕ Закрыть",
+    "cadPaletteTitle": "CAD-Палитра компонентов",
+    "cadTabPipes": "Трубы",
+    "cadTabJoints": "Узлы",
+    "cadTabHardware": "Опоры",
+    "cadTabSurfaces": "Настилы",
+    "cadTabCallouts": "Инфо",
+    "cadAutoMagnet": "Авто-магнит при спавне",
+    "cadAutoMagnetSub": "Стыковать новую деталь к выбранной",
+    "cadPipeSection": "1. Lean-труба Ø28 мм:",
+    "cadStdPipeLen": "Стандартная длина заготовки (мм):",
+    "cadOrientation": "Ориентация в пространстве:",
+    "cadFinishColor": "Покрытие и цвет трубы:",
+    "colBurgundy": "Бордо",
+    "colChrome": "Сталь",
+    "colBlack": "ESD Черн.",
+    "colBlue": "Синий",
+    "colYellow": "Желтый",
+    "colWhite": "Белый",
+    "cadAddPipeBtn": "Добавить трубу в Шаг",
+    "cadJointsSection": "2. Стальные соединители HJ:",
+    "cadSupportsSection": "3. Опоры, колеса и заглушки:",
+    "cadSurfacesSection": "4. Столешницы, лотки и тара:",
+    "cadCalloutsSection": "5. 3D-Выноски и аннотации:",
+    "authorBadge": "РЕЖИМ АВТОРА",
+    "editStepTitleLabel": "Название шага:",
+    "editStepDescLabel": "Текст регламента / инструкции:",
+    "stepToolsLabel": "Инструмент и оснастка этапа:",
+    "btnShiftLeft": "◀ Сдвиг",
+    "btnShiftRight": "Сдвиг ▶",
+    "btnDuplicateStep": "📋 Копия",
+    "btnNewStep": "➕ Новый",
+    "torqueLabel": "Момент затяжки:",
+    "partsListHeader": "Детали этапа:",
+    "editHintClick3D": "💡 Кликните деталь в 3D",
+    "captureAngleBtn": "Зафиксировать ракурс",
+    "autoSaveHint": "Автосохранение",
+    "selectedPartTitle": "Выбранный элемент",
+    "partCloseBtn": "✕ Закрыть",
+    "partNameLabel": "Название элемента:",
+    "partStepLabel": "Привязка к шагу:",
+    "partLengthLabel": "Длина (если труба):",
+    "partColorLabel": "Цвет / Покрытие детали:",
+    "partPosLabel": "Позиция детали (мм):",
+    "nudgeFloor": "На пол",
+    "nudgeCenter": "Центр",
+    "magneticPanelTitle": "Магнитная сборка деталей:",
+    "btnPickMagnet": "🎯 Выбрать цель",
+    "btnSnapEndToEnd": "Торцом к торцу",
+    "btnSnapEndToEndSub": "Удлинение / Угол 90°",
+    "btnSnapTJunction": "Т-образный стык",
+    "btnSnapTJunctionSub": "Перпендикулярно оси",
+    "btnSnapToAxis": "Посадить на трубу",
+    "btnSnapToAxisSub": "Узлы HJ и хомуты",
+    "btnSnapBottom": "Опора снизу",
+    "btnSnapBottomSub": "Колеса / Ножки M12",
+    "btnMirrorX": "Зеркало X",
+    "btnAutoSnap": "Авто-стык",
+    "btnPartCopy": "Копия",
+    "btnPartFocus": "Фокус",
+    "btnPartCallout": "Выноска",
+    "btnPartDelete": "Удалить",
+    "libModalTitle": "Библиотека сборок и 3D-инструкций",
+    "libModalSub": "Выберите готовую модель для просмотра или создайте новую с нуля",
+    "libSearchPlaceholder": "Поиск инструкции по названию...",
+    "libCreateBtn": "Создать новую инструкцию",
+    "libActiveBadge": "★ Активный проект",
+    "libReady": "Готово",
+    "libBOMReady": "BOM готов",
+    "libDev": "В разработке",
+    "libDraft": "Черновик",
+    "libOpenBtn": "Открыть →",
+    "libTotalCount": "Всего сборок в базе: 4 проекта",
+    "libCloseBtn": "Закрыть",
+    "catWorkstation": "Верстак сборщика",
+    "catCart": "Межоперационная тара",
+    "catFlowRack": "Гравитационный склад",
+    "statsFixture": "5 шагов • 11 труб • 12 зажимов",
+    "statsWorkstation": "5 шагов • 14 узлов • 9.8 Н·м",
+    "statsCart": "4 шага • 16 труб • 4 ролика",
+    "statsFlowRack": "4 шага • 20 труб • Ролики",
+    "bomDrawerTitle": "Ведомость заготовки и резки (BOM)",
+    "bomPipesHeader": "1. Трубы Lean Pipe Ø28:",
+    "bomHardwareHeader": "2. Крепеж и фурнитура:",
+    "bomEmpty": "Спецификация пока не заполнена",
+    "sopTitle": "Технологическая карта сборки (SOP)",
+    "sopClose": "✕ Закрыть",
+    "sopStepBadge": "Шаг",
+    "sopPartsLabel": "Комплектующие этапа:",
+    "graphTitle": "Граф технологического процесса сборки",
+    "graphSub": "Последовательность этапов, время операций и контрольные точки ОТК",
+    "graphBack": "✕ Вернуться в 3D",
+    "graphQC": "ОТК ✓",
+    "graphTorque": "Момент:",
+    "mobileMenuTitle": "Меню DeBuilder",
+    "mobileDisplayModeLabel": "Режим отображения:",
+    "mobileProfileLabel": "Профиль работы:",
+    "mobileLangLabel": "Язык интерфейса:",
+    "mobileQuickToolsLabel": "Быстрые инструменты:",
+    "mobileLibLabel": "Библиотека",
+    "mobileLibSub": "4 сборки",
+    "mobileBOM": "BOM детали",
+    "mobileBOMSub": "Карта резки",
+    "mobileDims": "3D-Размеры",
+    "mobileDimsSub": "Вкл / выкл",
+    "mobileFullscreen": "Полный экран",
+    "mobileFullscreenSub": "Цеховой режим",
+    "mobileSave": "Сохранить проект в браузере",
+    "mobileExport": "Скачать файл сборки (.debuilder)",
+    "mobileExportHTML": "Экспорт автономного HTML",
+    "stepWord": "Шаг",
+    "stepAllBadge": "В сборе",
+    "noPartsInStep": "Нет новых деталей на этом шаге",
+    "btnMobileCadPalette": "Палитра",
+    "cadTitle": "CAD-Палитра компонентов",
+    "tabPipes": "Трубы",
+    "tabJoints": "Узлы",
+    "tabHardware": "Опоры",
+    "tabSurfaces": "Настилы",
+    "tabCallouts": "Инфо",
+    "cadAutoMagnetSpawn": "Авто-магнит при спавне",
+    "cadAutoMagnetSpawnSub": "Стыковать новую деталь к выбранной",
+    "cadPipesSection": "1. Lean-труба Ø28 мм:",
+    "cadHardwareSection": "3. Опоры, колеса и заглушки:"
+  },
+  "en": {
+    "brandTitle": "DeBuilder",
+    "tabModeCAD": "<span>📐</span> <span>3D Studio</span>",
+    "tabModeSOP": "<span>📄</span> <span>SOP Manual</span>",
+    "tabModeGraph": "<span>🗂️</span> <span>Process Graph</span>",
+    "userModeView": "View",
+    "userModeEdit": "Editor",
+    "btnLibrary": "Library",
+    "btnDims": "Dimensions",
+    "btnBOM": "BOM Parts",
+    "btnProjectMenu": "Project",
+    "menuSaveLocal": "Save Project",
+    "menuSaveLocalDesc": "To browser (LocalStorage)",
+    "menuImportJSON": "Open .json File",
+    "menuImportJSONDesc": "Load existing assembly",
+    "menuExportJSON": "Download .debuilder",
+    "menuExportJSONDesc": "Export assembly & steps",
+    "menuExportHTML": "Standalone 3D Manual",
+    "menuExportHTMLDesc": "Single HTML for shopfloor/tablet",
+    "menuExportCSV": "Export BOM to CSV",
+    "menuExportCSVDesc": "Cutting list & hardware",
+    "camIso": "ISO",
+    "camFront": "Front",
+    "camTop": "Top",
+    "camExplode": "Explode:",
+    "gizmoTranslate": "Move",
+    "gizmoRotate": "Rotate",
+    "gizmoScale": "Scale",
+    "gizmoWorld": "🌐 World",
+    "gizmoLocal": "📍 Local",
+    "gizmoMagnet": "Magnet",
+    "gizmoFloor": "Floor",
+    "btnMobileCad": "Palette",
+    "btnMobileCadClose": "✕ Close",
+    "cadPaletteTitle": "CAD Component Palette",
+    "cadTabPipes": "Pipes",
+    "cadTabJoints": "Joints",
+    "cadTabHardware": "Supports",
+    "cadTabSurfaces": "Panels",
+    "cadTabCallouts": "Info",
+    "cadAutoMagnet": "Auto-magnet on spawn",
+    "cadAutoMagnetSub": "Attach new part to selected",
+    "cadPipeSection": "1. Lean Pipe Ø28 mm:",
+    "cadStdPipeLen": "Standard cut length (mm):",
+    "cadOrientation": "Spatial orientation:",
+    "cadFinishColor": "Pipe finish & color:",
+    "colBurgundy": "Burgundy",
+    "colChrome": "Steel",
+    "colBlack": "ESD Black",
+    "colBlue": "Blue",
+    "colYellow": "Yellow",
+    "colWhite": "White",
+    "cadAddPipeBtn": "Add Pipe to Step",
+    "cadJointsSection": "2. Steel HJ Connectors:",
+    "cadSupportsSection": "3. Supports, Casters & Caps:",
+    "cadSurfacesSection": "4. Tabletops, Bins & Trays:",
+    "cadCalloutsSection": "5. 3D Callouts & Notes:",
+    "authorBadge": "AUTHOR MODE",
+    "editStepTitleLabel": "Step Title:",
+    "editStepDescLabel": "Assembly Instructions / SOP:",
+    "stepToolsLabel": "Step Tooling & Fasteners:",
+    "btnShiftLeft": "◀ Shift",
+    "btnShiftRight": "Shift ▶",
+    "btnDuplicateStep": "📋 Copy",
+    "btnNewStep": "➕ New",
+    "torqueLabel": "Tightening Torque:",
+    "partsListHeader": "Step Components:",
+    "editHintClick3D": "💡 Click part in 3D",
+    "captureAngleBtn": "Capture Camera Angle",
+    "autoSaveHint": "Auto-saved",
+    "selectedPartTitle": "Selected Part",
+    "partCloseBtn": "✕ Close",
+    "partNameLabel": "Element Name:",
+    "partStepLabel": "Assigned to Step:",
+    "partLengthLabel": "Length (if pipe):",
+    "partColorLabel": "Color / Finish:",
+    "partPosLabel": "Part Position (mm):",
+    "nudgeFloor": "To floor",
+    "nudgeCenter": "Center",
+    "magneticPanelTitle": "Magnetic Assembly Snapping:",
+    "btnPickMagnet": "🎯 Pick Target",
+    "btnSnapEndToEnd": "End-to-End",
+    "btnSnapEndToEndSub": "Extension / 90° Corner",
+    "btnSnapTJunction": "T-Junction",
+    "btnSnapTJunctionSub": "Perpendicular to axis",
+    "btnSnapToAxis": "Snap to Tube",
+    "btnSnapToAxisSub": "HJ joints & clamps",
+    "btnSnapBottom": "Bottom Support",
+    "btnSnapBottomSub": "Casters / M12 Feet",
+    "btnMirrorX": "Mirror X",
+    "btnAutoSnap": "Auto-Snap",
+    "btnPartCopy": "Copy",
+    "btnPartFocus": "Focus",
+    "btnPartCallout": "Callout",
+    "btnPartDelete": "Delete",
+    "libModalTitle": "Assembly & 3D Instruction Library",
+    "libModalSub": "Select an existing model to view or create a new one from scratch",
+    "libSearchPlaceholder": "Search instructions by name...",
+    "libCreateBtn": "Create New Instruction",
+    "libActiveBadge": "★ Active Project",
+    "libReady": "Ready",
+    "libBOMReady": "BOM Ready",
+    "libDev": "In Progress",
+    "libDraft": "Draft",
+    "libOpenBtn": "Open →",
+    "libTotalCount": "Total assemblies in database: 4 projects",
+    "libCloseBtn": "Close",
+    "catWorkstation": "Assembly Desk",
+    "catCart": "Inter-op Containers",
+    "catFlowRack": "Gravity Flow",
+    "statsFixture": "5 steps • 11 pipes • 12 clamps",
+    "statsWorkstation": "5 steps • 14 joints • 9.8 N·m",
+    "statsCart": "4 steps • 16 pipes • 4 casters",
+    "statsFlowRack": "4 steps • 20 pipes • Rollers",
+    "bomDrawerTitle": "Bill of Materials & Cutting Spec (BOM)",
+    "bomPipesHeader": "1. Lean Pipes Ø28 mm:",
+    "bomHardwareHeader": "2. Fasteners & Hardware:",
+    "bomEmpty": "Specification is not populated yet",
+    "sopTitle": "Standard Operating Procedure (SOP)",
+    "sopClose": "✕ Close",
+    "sopStepBadge": "Step",
+    "sopPartsLabel": "Step Components:",
+    "graphTitle": "Assembly Process Sequence Graph",
+    "graphSub": "Step sequence, operation cycle times, and QC checkpoints",
+    "graphBack": "✕ Back to 3D",
+    "graphQC": "QC ✓",
+    "graphTorque": "Torque:",
+    "mobileMenuTitle": "DeBuilder Menu",
+    "mobileDisplayModeLabel": "Display Mode:",
+    "mobileProfileLabel": "Work Profile:",
+    "mobileLangLabel": "Interface Language:",
+    "mobileQuickToolsLabel": "Quick Tools:",
+    "mobileLibLabel": "Library",
+    "mobileLibSub": "4 models",
+    "mobileBOM": "BOM Parts",
+    "mobileBOMSub": "Cutting spec",
+    "mobileDims": "3D Dimensions",
+    "mobileDimsSub": "Toggle",
+    "mobileFullscreen": "Fullscreen",
+    "mobileFullscreenSub": "Shopfloor mode",
+    "mobileSave": "Save project in browser",
+    "mobileExport": "Download assembly (.debuilder)",
+    "mobileExportHTML": "Export standalone HTML",
+    "stepWord": "Step",
+    "stepAllBadge": "Assembled",
+    "noPartsInStep": "No new parts on this step",
+    "btnMobileCadPalette": "Palette",
+    "cadTitle": "CAD Component Palette",
+    "tabPipes": "Pipes",
+    "tabJoints": "Joints",
+    "tabHardware": "Supports",
+    "tabSurfaces": "Panels",
+    "tabCallouts": "Info",
+    "cadAutoMagnetSpawn": "Auto-magnet on spawn",
+    "cadAutoMagnetSpawnSub": "Attach new part to selected",
+    "cadPipesSection": "1. Lean Pipe Ø28 mm:",
+    "cadHardwareSection": "3. Supports, Casters & Caps:"
+  },
+  "pl": {
+    "brandTitle": "DeBuilder",
+    "tabModeCAD": "<span>📐</span> <span>Studio 3D</span>",
+    "tabModeSOP": "<span>📄</span> <span>Karta SOP</span>",
+    "tabModeGraph": "<span>🗂️</span> <span>Graf procesu</span>",
+    "userModeView": "Podgląd",
+    "userModeEdit": "Edytor",
+    "btnLibrary": "Biblioteka",
+    "btnDims": "Wymiary",
+    "btnBOM": "Zestawienie BOM",
+    "btnProjectMenu": "Projekt",
+    "menuSaveLocal": "Zapisz projekt",
+    "menuSaveLocalDesc": "W przeglądarce (LocalStorage)",
+    "menuImportJSON": "Otwórz plik .json",
+    "menuImportJSONDesc": "Wczytaj gotowy model",
+    "menuExportJSON": "Pobierz .debuilder",
+    "menuExportJSONDesc": "Eksport złożeń i kroków",
+    "menuExportHTML": "Autonomiczna instrukcja 3D",
+    "menuExportHTMLDesc": "Pojedynczy HTML na tablet/halę",
+    "menuExportCSV": "Eksport BOM do CSV",
+    "menuExportCSVDesc": "Karta cięcia i elementy",
+    "camIso": "Izo",
+    "camFront": "Przód",
+    "camTop": "Góra",
+    "camExplode": "Rozstrzel:",
+    "gizmoTranslate": "Przesuń",
+    "gizmoRotate": "Obróć",
+    "gizmoScale": "Skala",
+    "gizmoWorld": "🌐 Świat",
+    "gizmoLocal": "📍 Lokalny",
+    "gizmoMagnet": "Magnes",
+    "gizmoFloor": "Podłoga",
+    "btnMobileCad": "Paleta",
+    "btnMobileCadClose": "✕ Zamknij",
+    "cadPaletteTitle": "Paleta komponentów CAD",
+    "cadTabPipes": "Rury",
+    "cadTabJoints": "Złącza",
+    "cadTabHardware": "Podpory",
+    "cadTabSurfaces": "Panele",
+    "cadTabCallouts": "Info",
+    "cadAutoMagnet": "Auto-magnes przy tworzeniu",
+    "cadAutoMagnetSub": "Dołącz nowy element do zaznaczonego",
+    "cadPipeSection": "1. Rura Lean Pipe Ø28 mm:",
+    "cadStdPipeLen": "Standardowa długość cięcia (mm):",
+    "cadOrientation": "Orientacja w przestrzeni:",
+    "cadFinishColor": "Pokrycie i kolor rury:",
+    "colBurgundy": "Bordowy",
+    "colChrome": "Stalowy",
+    "colBlack": "Czarny ESD",
+    "colBlue": "Niebieski",
+    "colYellow": "Żółty",
+    "colWhite": "Biały",
+    "cadAddPipeBtn": "Dodaj rurę do Kroku",
+    "cadJointsSection": "2. Stalowe złącza HJ:",
+    "cadSupportsSection": "3. Stopki, koła i zaślepki:",
+    "cadSurfacesSection": "4. Blaty, półki i pojemniki:",
+    "cadCalloutsSection": "5. Odnośniki 3D i notatki:",
+    "authorBadge": "TRYB AUTORA",
+    "editStepTitleLabel": "Tytuł kroku:",
+    "editStepDescLabel": "Instrukcja montażu / SOP:",
+    "stepToolsLabel": "Narzędzia i wyposażenie etapu:",
+    "btnShiftLeft": "◀ Przesuń",
+    "btnShiftRight": "Przesuń ▶",
+    "btnDuplicateStep": "📋 Kopia",
+    "btnNewStep": "➕ Nowy",
+    "torqueLabel": "Moment dokręcania:",
+    "partsListHeader": "Elementy tego etapu:",
+    "editHintClick3D": "💡 Kliknij element w 3D",
+    "captureAngleBtn": "Zapisz ujęcie kamery",
+    "autoSaveHint": "Autozapis",
+    "selectedPartTitle": "Wybrany element",
+    "partCloseBtn": "✕ Zamknij",
+    "partNameLabel": "Nazwa elementu:",
+    "partStepLabel": "Przypisany do kroku:",
+    "partLengthLabel": "Długość (jeśli rura):",
+    "partColorLabel": "Kolor / Powłoka:",
+    "partPosLabel": "Pozycja elementu (mm):",
+    "nudgeFloor": "Na podłogę",
+    "nudgeCenter": "Środek",
+    "magneticPanelTitle": "Magnetyczne dopasowanie części:",
+    "btnPickMagnet": "🎯 Wybierz cel",
+    "btnSnapEndToEnd": "Czoło do czoła",
+    "btnSnapEndToEndSub": "Przedłużenie / Kąt 90°",
+    "btnSnapTJunction": "Złącze teowe (T)",
+    "btnSnapTJunctionSub": "Prostopadle do osi",
+    "btnSnapToAxis": "Zaciśnij na rurze",
+    "btnSnapToAxisSub": "Złącza HJ i obejmy",
+    "btnSnapBottom": "Podpora dolna",
+    "btnSnapBottomSub": "Koła / Stopki M12",
+    "btnMirrorX": "Lustro X",
+    "btnAutoSnap": "Auto-połączenie",
+    "btnPartCopy": "Kopia",
+    "btnPartFocus": "Fokus",
+    "btnPartCallout": "Odnośnik",
+    "btnPartDelete": "Usuń",
+    "libModalTitle": "Biblioteka złożeń i instrukcji 3D",
+    "libModalSub": "Wybierz gotowy model do podglądu lub stwórz nowy od podstaw",
+    "libSearchPlaceholder": "Szukaj instrukcji po nazwie...",
+    "libCreateBtn": "Stwórz nową instrukcję",
+    "libActiveBadge": "★ Aktywny projekt",
+    "libReady": "Gotowe",
+    "libBOMReady": "BOM gotowy",
+    "libDev": "W opracowaniu",
+    "libDraft": "Szkic",
+    "libOpenBtn": "Otwórz →",
+    "libTotalCount": "Razem projektów w bazie: 4",
+    "libCloseBtn": "Zamknij",
+    "catWorkstation": "Stół montażowy",
+    "catCart": "Pojemniki KLT",
+    "catFlowRack": "Regał grawitacyjny",
+    "statsFixture": "5 kroków • 11 rur • 12 złączy",
+    "statsWorkstation": "5 kroków • 14 złączy • 9.8 N·m",
+    "statsCart": "4 kroki • 16 rur • 4 koła",
+    "statsFlowRack": "4 kroki • 20 rur • Rolki",
+    "bomDrawerTitle": "Zestawienie materiałowe i cięcie (BOM)",
+    "bomPipesHeader": "1. Rury Lean Pipe Ø28 mm:",
+    "bomHardwareHeader": "2. Elementy złączne i akcesoria:",
+    "bomEmpty": "Zestawienie materiałowe jest puste",
+    "sopTitle": "Karta technologiczna montażu (SOP)",
+    "sopClose": "✕ Zamknij",
+    "sopStepBadge": "Krok",
+    "sopPartsLabel": "Komponenty etapu:",
+    "graphTitle": "Graf technologiczny procesu montażu",
+    "graphSub": "Kolejność operacji, czasy cyklu i punkty Kontroli Jakości",
+    "graphBack": "✕ Powrót do 3D",
+    "graphQC": "KJ ✓",
+    "graphTorque": "Moment:",
+    "mobileMenuTitle": "Menu DeBuilder",
+    "mobileDisplayModeLabel": "Tryb wyświetlania:",
+    "mobileProfileLabel": "Profil pracy:",
+    "mobileLangLabel": "Język interfejsu:",
+    "mobileQuickToolsLabel": "Szybkie narzędzia:",
+    "mobileLibLabel": "Biblioteka",
+    "mobileLibSub": "4 modele",
+    "mobileBOM": "Zestawienie BOM",
+    "mobileBOMSub": "Karta cięcia",
+    "mobileDims": "Wymiary 3D",
+    "mobileDimsSub": "Wł / wył",
+    "mobileFullscreen": "Pełny ekran",
+    "mobileFullscreenSub": "Tryb pełny",
+    "mobileSave": "Zapisz projekt w przeglądarce",
+    "mobileExport": "Pobierz plik projektu (.debuilder)",
+    "mobileExportHTML": "Eksport autonomicznego HTML",
+    "stepWord": "Krok",
+    "stepAllBadge": "Zmontowane",
+    "noPartsInStep": "Brak nowych elementów na tym etapie",
+    "btnMobileCadPalette": "Paleta",
+    "cadTitle": "Paleta komponentów CAD",
+    "tabPipes": "Rury",
+    "tabJoints": "Złącza",
+    "tabHardware": "Podpory",
+    "tabSurfaces": "Panele",
+    "tabCallouts": "Info",
+    "cadAutoMagnetSpawn": "Auto-magnes przy tworzeniu",
+    "cadAutoMagnetSpawnSub": "Dołącz nowy element do zaznaczonego",
+    "cadPipesSection": "1. Rura Lean Pipe Ø28 mm:",
+    "cadHardwareSection": "3. Stopki, koła i zaślepki:"
+  }
+};
+
+    const projectsLocale = {
+  "ru": {
+    "fixture_shelf": {
+      "title": "Фикстура Compute Shelf",
+      "sopSubtitle": "Технологический регламент • Оснастка сборки Compute Shelf 30°",
+      "libDesc": "Оснастка для наклейки этикеток со штрихкодами. Наклонное ложе 30°, стопоры 90°, серверное шасси цвета серебра.",
+      "steps": {
+        "0": {
+          "badge": "Вся фикстура в сборе",
+          "title": "Фикстура Compute Shelf готова к работе",
+          "desc": "Полностью собранная фикстура с установленной полкой Compute Shelf цвета серебра. Полка лежит под углом 30° и надежно упирается в стопоры под 90°.",
+          "torque": "9.8 Н·м (все 12 зажимов)",
+          "cam": {
+            "x": 260,
+            "y": 210,
+            "z": 320,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
           },
-          1: {
-            badge: "Шаг 1 из 5",
-            title: "Сборка нижнего квадрата и двух опор",
-            desc: "Скрутите нижний прямоугольник на столе из 2 поперечных труб 750 мм и 2 продольных 500 мм. В передних углах установите зажимы HJ-1, в задних углах — угловые зажимы HJ-2 с двумя болтами в пазы.",
-            torque: "9.8 Н·м (HEX 5mm)",
-            cam: { x: 0, y: 65, z: -340, tx: 0, ty: 40, tz: 0 },
-            parts: ["2 шт. × 750 мм (бордовые)", "2 шт. × 500 мм (бордовые)", "2 шт. × 290 мм (стойки)", "2 шт. зажима HJ-2 (по 2 болта в пазы)", "2 шт. зажима HJ-1"]
-          },
-          2: {
-            badge: "Шаг 2 из 5",
-            title: "Верхняя рамка и центральный хребет 30°",
-            desc: "На вертикальные стойки наденьте перекладину 750 мм через зажимы HJ-1. Установите 2 центральные наклонные трубы 580 мм под углом 30°, закрепив их с двух сторон 4 зажимами HJ-1.",
-            torque: "9.8 Н·м (HEX 5mm)",
-            cam: { x: -200, y: 220, z: 280, tx: 0, ty: 45, tz: 0 },
-            parts: ["1 шт. × 750 мм (верхняя балка)", "2 шт. × 580 мм (наклонные 30°)", "6 шт. зажимов HJ-1"]
-          },
-          3: {
-            badge: "Шаг 3 из 5",
-            title: "Установка стопоров под углом 90° к ложу",
-            desc: "На концах передней балки закрепите 2 хомута HJ-1, повернув их вперед так, чтобы стопоры 100 мм стояли СТРОГО ПЕРПЕНДИКУЛЯРНО наклонному ложу. Наденьте красные резиновые заглушки.",
-            torque: "9.8 Н·м (HEX 5mm)",
-            cam: { x: 0, y: 120, z: 320, tx: 0, ty: 35, tz: 50 },
-            parts: ["2 шт. × 100 мм (стопоры)", "2 шт. зажима HJ-1", "2 шт. мягкие красные заглушки Ø28 мм"]
-          },
-          4: {
-            badge: "Шаг 4 из 5",
-            title: "Прикручивание подложки ДСП и резины",
-            desc: "Плита ДСП (700×550×16 мм) с наклеенным резиновым ковриком укладывается СВЕРХУ на две наклонные бордовые трубы и жестко прикручивается 6 саморезами по металлу с прессшайбой напрямую к трубам.",
-            torque: "6.0 Н·м (PH2 бита)",
-            cam: { x: 180, y: 260, z: 220, tx: 0, ty: 50, tz: 0 },
-            parts: ["Плита ДСП 700×550×16 мм", "Резина ТМКЩ 2-3 мм", "6 шт. саморезы по металлу с прессшайбой"]
-          },
-          5: {
-            badge: "Шаг 5 из 5",
-            title: "Укладка серверного шасси Compute Shelf",
-            desc: "Серверное шасси Compute Shelf цвета серебра (685×565×120 мм) укладывается сеткой вниз на резиновое ложе до упора в стопоры. Зона 3 наклеек на верхней балке открыта для сканирования и наклейки этикеток.",
-            torque: "Фиксация силой тяжести",
-            cam: { x: -70, y: 210, z: 270, tx: 0, ty: 55, tz: -10 },
-            parts: ["Серверное шасси Compute Shelf (серебро)", "3 полосы штрихкодов со сканером"]
-          }
+          "parts": [
+            "11 труб Lean Pipe Ø28 мм (5.19 м)",
+            "10 зажимов HJ-1 + 2 зажима HJ-2",
+            "Плита ДСП + резина + 6 саморезов",
+            "Полка Compute Shelf + 3 наклейки"
+          ]
         },
-        bom: {
-          pipes: [
-            { name: "Поперечины (перед / зад / верх)", len: "750 мм", qty: "3 шт." },
-            { name: "Наклонный хребет (угол 30°)", len: "580 мм", qty: "2 шт." },
-            { name: "Продольные опоры основания", len: "500 мм", qty: "2 шт." },
-            { name: "Задние стойки-опоры 90°", len: "290 мм", qty: "2 шт." },
-            { name: "Стопоры (под 90° к полке)", len: "100 мм", qty: "2 шт." }
-          ],
-          totalLen: "5.19 м (2 хлыста по 3.0 м)",
-          hardware: [
-            { name: "Зажимы HJ-1 (Т-образные)", qty: "10 шт." },
-            { name: "Зажимы HJ-2 (3D угловые)", qty: "2 шт." },
-            { name: "Красные мягкие заглушки Ø28 мм", qty: "2 шт." },
-            { name: "Плита ДСП 700×550×16 мм + резина", qty: "1 шт." },
-            { name: "Саморезы по металлу PH2", qty: "6 шт." }
+        "1": {
+          "badge": "Шаг 1 из 5",
+          "title": "Сборка нижнего квадрата и двух опор",
+          "desc": "Скрутите нижний прямоугольник на столе из 2 поперечных труб 750 мм и 2 продольных 500 мм. В передних углах установите зажимы HJ-1, в задних углах — угловые зажимы HJ-2 с двумя болтами в пазы.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": {
+            "x": 0,
+            "y": 65,
+            "z": -340,
+            "tx": 0,
+            "ty": 40,
+            "tz": 0
+          },
+          "parts": [
+            "2 шт. × 750 мм (бордовые)",
+            "2 шт. × 500 мм (бордовые)",
+            "2 шт. × 290 мм (стойки)",
+            "2 шт. зажима HJ-2 (по 2 болта в пазы)",
+            "2 шт. зажима HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Шаг 2 из 5",
+          "title": "Верхняя рамка и центральный хребет 30°",
+          "desc": "На вертикальные стойки наденьте перекладину 750 мм через зажимы HJ-1. Установите 2 центральные наклонные трубы 580 мм под углом 30°, закрепив их с двух сторон 4 зажимами HJ-1.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": {
+            "x": -200,
+            "y": 220,
+            "z": 280,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "1 шт. × 750 мм (верхняя балка)",
+            "2 шт. × 580 мм (наклонные 30°)",
+            "6 шт. зажимов HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Шаг 3 из 5",
+          "title": "Установка стопоров под углом 90° к ложу",
+          "desc": "На концах передней балки закрепите 2 хомута HJ-1, повернув их вперед так, чтобы стопоры 100 мм стояли СТРОГО ПЕРПЕНДИКУЛЯРНО наклонному ложу. Наденьте красные резиновые заглушки.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": {
+            "x": 0,
+            "y": 120,
+            "z": 320,
+            "tx": 0,
+            "ty": 35,
+            "tz": 50
+          },
+          "parts": [
+            "2 шт. × 100 мм (стопоры)",
+            "2 шт. зажима HJ-1",
+            "2 шт. мягкие красные заглушки Ø28 мм"
+          ]
+        },
+        "4": {
+          "badge": "Шаг 4 из 5",
+          "title": "Прикручивание подложки ДСП и резины",
+          "desc": "Плита ДСП (700×550×16 мм) с наклеенным резиновым ковриком укладывается СВЕРХУ на две наклонные бордовые трубы и жестко прикручивается 6 саморезами по металлу с прессшайбой напрямую к трубам.",
+          "torque": "6.0 Н·м (PH2 бита)",
+          "cam": {
+            "x": 180,
+            "y": 260,
+            "z": 220,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Плита ДСП 700×550×16 мм",
+            "Резина ТМКЩ 2-3 мм",
+            "6 шт. саморезы по металлу с прессшайбой"
+          ]
+        },
+        "5": {
+          "badge": "Шаг 5 из 5",
+          "title": "Укладка серверного шасси Compute Shelf",
+          "desc": "Серверное шасси Compute Shelf цвета серебра (685×565×120 мм) укладывается сеткой вниз на резиновое ложе до упора в стопоры. Зона 3 наклеек на верхней балке открыта для сканирования и наклейки этикеток.",
+          "torque": "Фиксация силой тяжести",
+          "cam": {
+            "x": -70,
+            "y": 210,
+            "z": 270,
+            "tx": 0,
+            "ty": 55,
+            "tz": -10
+          },
+          "parts": [
+            "Серверное шасси Compute Shelf (серебро)",
+            "3 полосы штрихкодов со сканером"
           ]
         }
       },
-
-      lean_workstation: {
-        title: "Сборочный верстак Lean Workstation",
-        sopSubtitle: "Технологический регламент • Верстак сборщика 1200×600 мм",
-        steps: {
-          0: {
-            badge: "Верстак в сборе",
-            title: "Сборочный верстак готов к работе",
-            desc: "Полнофункциональный эргономичный верстак с антистатической столешницей ESD и балкой подвеса инструмента.",
-            torque: "9.8 Н·м",
-            cam: { x: 260, y: 220, z: 300, tx: 0, ty: 50, tz: 0 },
-            parts: ["Рама 1200×600 мм", "Стойки 1200 мм", "Столешница ESD", "Балка светильника"]
+      "bom": {
+        "pipes": [
+          {
+            "name": "Поперечины (перед / зад / верх)",
+            "len": "750 мм",
+            "qty": "3 шт."
           },
-          1: {
-            badge: "Шаг 1 из 5",
-            title: "Базовая рама основания верстака",
-            desc: "Сборка прямоугольного контура основания 1200×600 мм на ножках с использованием зажимов HJ-1.",
-            torque: "9.8 Н·м",
-            cam: { x: 220, y: 160, z: 270, tx: 0, ty: 30, tz: 0 },
-            parts: ["2 шт. × 1200 мм", "2 шт. × 600 мм", "4 шт. зажима HJ-1"]
+          {
+            "name": "Наклонный хребет (угол 30°)",
+            "len": "580 мм",
+            "qty": "2 шт."
           },
-          2: {
-            badge: "Шаг 2 из 5",
-            title: "Монтаж вертикальных стоек 1200 мм",
-            desc: "Установка вертикальных направляющих для подвеса инструмента и освещения с контролем угла 90°.",
-            torque: "9.8 Н·м",
-            cam: { x: 0, y: 150, z: 300, tx: 0, ty: 60, tz: 0 },
-            parts: ["2 шт. × 1200 мм стойки", "4 шт. зажима HJ-1"]
+          {
+            "name": "Продольные опоры основания",
+            "len": "500 мм",
+            "qty": "2 шт."
           },
-          3: {
-            badge: "Шаг 3 из 5",
-            title: "Диагональные раскосы жесткости",
-            desc: "Крепление двух наклонных труб под 45° на зажимах HJ-2 для исключения диагонального люфта каркаса.",
-            torque: "9.8 Н·м",
-            cam: { x: -200, y: 180, z: 240, tx: 0, ty: 50, tz: 0 },
-            parts: ["2 шт. × 550 мм раскосы", "4 шт. зажима HJ-2"]
+          {
+            "name": "Задние стойки-опоры 90°",
+            "len": "290 мм",
+            "qty": "2 шт."
           },
-          4: {
-            badge: "Шаг 4 из 5",
-            title: "Установка столешницы ДСП ESD",
-            desc: "Монтаж плиты 1200×600 мм с кронштейнами фиксации к поперечным балкам каркаса.",
-            torque: "6.0 Н·м",
-            cam: { x: 0, y: 280, z: 180, tx: 0, ty: 50, tz: 0 },
-            parts: ["Столешница 1200×600×16 мм", "4 кронштейна"]
-          },
-          5: {
-            badge: "Шаг 5 из 5",
-            title: "Верхняя балка светильника",
-            desc: "Фиксация поперечной балки 1200 мм для подключения светодиодной подсветки рабочего места.",
-            torque: "9.8 Н·м",
-            cam: { x: 180, y: 220, z: 260, tx: 0, ty: 80, tz: 0 },
-            parts: ["1 шт. × 1200 мм", "2 зажима HJ-1"]
+          {
+            "name": "Стопоры (под 90° к полке)",
+            "len": "100 мм",
+            "qty": "2 шт."
           }
+        ],
+        "totalLen": "5.19 м (2 хлыста по 3.0 м)",
+        "hardware": [
+          {
+            "name": "Зажимы HJ-1 (Т-образные)",
+            "qty": "10 шт."
+          },
+          {
+            "name": "Зажимы HJ-2 (3D угловые)",
+            "qty": "2 шт."
+          },
+          {
+            "name": "Красные мягкие заглушки Ø28 мм",
+            "qty": "2 шт."
+          },
+          {
+            "name": "Плита ДСП 700×550×16 мм + резина",
+            "qty": "1 шт."
+          },
+          {
+            "name": "Саморезы по металлу PH2",
+            "qty": "6 шт."
+          }
+        ]
+      }
+    },
+    "lean_workstation": {
+      "title": "Сборочный верстак Lean Workstation",
+      "sopSubtitle": "Технологический регламент • Верстак сборщика 1200×600 мм",
+      "libDesc": "Рабочий стол сборщика 1200×600 мм с диагональными раскосами жесткости, столешницей ESD и верхней балкой светильника.",
+      "steps": {
+        "0": {
+          "badge": "Верстак в сборе",
+          "title": "Сборочный верстак готов к работе",
+          "desc": "Полнофункциональный эргономичный верстак с антистатической столешницей ESD и балкой подвеса инструмента.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 260,
+            "y": 220,
+            "z": 300,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Рама 1200×600 мм",
+            "Стойки 1200 мм",
+            "Столешница ESD",
+            "Балка светильника"
+          ]
         },
-        bom: {
-          pipes: [
-            { name: "Продольные балки", len: "1200 мм", qty: "3 шт." },
-            { name: "Вертикальные стойки", len: "1200 мм", qty: "2 шт." },
-            { name: "Поперечные балки", len: "600 мм", qty: "4 шт." },
-            { name: "Диагональные раскосы", len: "550 мм", qty: "2 шт." }
-          ],
-          totalLen: "9.50 м (4 хлыста по 3.0 м)",
-          hardware: [
-            { name: "Зажимы HJ-1 (Т-образные)", qty: "14 шт." },
-            { name: "Зажимы HJ-2 (поворотные)", qty: "4 шт." },
-            { name: "Столешница ESD 1200×600", qty: "1 шт." }
+        "1": {
+          "badge": "Шаг 1 из 5",
+          "title": "Базовая рама основания верстака",
+          "desc": "Сборка прямоугольного контура основания 1200×600 мм на ножках с использованием зажимов HJ-1.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 220,
+            "y": 160,
+            "z": 270,
+            "tx": 0,
+            "ty": 30,
+            "tz": 0
+          },
+          "parts": [
+            "2 шт. × 1200 мм",
+            "2 шт. × 600 мм",
+            "4 шт. зажима HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Шаг 2 из 5",
+          "title": "Монтаж вертикальных стоек 1200 мм",
+          "desc": "Установка вертикальных направляющих для подвеса инструмента и освещения с контролем угла 90°.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 0,
+            "y": 150,
+            "z": 300,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "2 шт. × 1200 мм стойки",
+            "4 шт. зажима HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Шаг 3 из 5",
+          "title": "Диагональные раскосы жесткости",
+          "desc": "Крепление двух наклонных труб под 45° на зажимах HJ-2 для исключения диагонального люфта каркаса.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": -200,
+            "y": 180,
+            "z": 240,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "2 шт. × 550 мм раскосы",
+            "4 шт. зажима HJ-2"
+          ]
+        },
+        "4": {
+          "badge": "Шаг 4 из 5",
+          "title": "Установка столешницы ДСП ESD",
+          "desc": "Монтаж плиты 1200×600 мм с кронштейнами фиксации к поперечным балкам каркаса.",
+          "torque": "6.0 Н·м",
+          "cam": {
+            "x": 0,
+            "y": 280,
+            "z": 180,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Столешница 1200×600×16 мм",
+            "4 кронштейна"
+          ]
+        },
+        "5": {
+          "badge": "Шаг 5 из 5",
+          "title": "Верхняя балка светильника",
+          "desc": "Фиксация поперечной балки 1200 мм для подключения светодиодной подсветки рабочего места.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 180,
+            "y": 220,
+            "z": 260,
+            "tx": 0,
+            "ty": 80,
+            "tz": 0
+          },
+          "parts": [
+            "1 шт. × 1200 мм",
+            "2 зажима HJ-1"
           ]
         }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Продольные балки",
+            "len": "1200 мм",
+            "qty": "3 шт."
+          },
+          {
+            "name": "Вертикальные стойки",
+            "len": "1200 мм",
+            "qty": "2 шт."
+          },
+          {
+            "name": "Поперечные балки",
+            "len": "600 мм",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Диагональные раскосы",
+            "len": "550 мм",
+            "qty": "2 шт."
+          }
+        ],
+        "totalLen": "9.50 м (4 хлыста по 3.0 м)",
+        "hardware": [
+          {
+            "name": "Зажимы HJ-1 (Т-образные)",
+            "qty": "14 шт."
+          },
+          {
+            "name": "Зажимы HJ-2 (поворотные)",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Столешница ESD 1200×600",
+            "qty": "1 шт."
+          }
+        ]
       }
-    };
+    },
+    "klt_cart": {
+      "title": "Мобильная тележка для ящиков KLT",
+      "sopSubtitle": "Технологический регламент • 3-ярусная тележка для тары KLT",
+      "libDesc": "3-ярусная трубная тележка на поворотных колесах Ø75 мм с тормозом для транспортировки комплектующих.",
+      "steps": {
+        "0": {
+          "badge": "Тележка в сборе",
+          "title": "Тележка KLT готова к эксплуатации",
+          "desc": "3-ярусная трубная тележка на поворотных колесах Ø75 мм с ручкой перемещения и стопорами лотков.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 240,
+            "y": 190,
+            "z": 280,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "Рама 800×500 мм",
+            "4 стойки 1000 мм",
+            "4 колеса Ø75 мм",
+            "3 ящика KLT"
+          ]
+        },
+        "1": {
+          "badge": "Шаг 1 из 4",
+          "title": "Сборка нижнего основания и колес",
+          "desc": "Сборка нижнего контура 800×500 мм и монтаж 4 поворотных колес Ø75 мм со стопорными гайками M12.",
+          "torque": "12.0 Н·м (колеса M12)",
+          "cam": {
+            "x": 180,
+            "y": 120,
+            "z": 220,
+            "tx": 0,
+            "ty": 20,
+            "tz": 0
+          },
+          "parts": [
+            "2 шт. × 800 мм",
+            "2 шт. × 500 мм",
+            "4 поворотных колеса",
+            "4 узла HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Шаг 2 из 4",
+          "title": "Установка 4 вертикальных стоек 1000 мм",
+          "desc": "Закрепление 4 вертикальных стоек по углам основания при помощи узлов HJ-2 с контролем геометрии.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": -160,
+            "y": 180,
+            "z": 260,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "4 шт. × 1000 мм стойки",
+            "4 узла HJ-2"
+          ]
+        },
+        "3": {
+          "badge": "Шаг 3 из 4",
+          "title": "Монтаж среднего и верхнего ярусов полок",
+          "desc": "Установка 4 поперечин и 4 продольных балок для создания полок под пластиковые ящики KLT 400×300.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 200,
+            "y": 220,
+            "z": 240,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "4 шт. × 800 мм",
+            "4 шт. × 500 мм",
+            "8 узлов HJ-1"
+          ]
+        },
+        "4": {
+          "badge": "Шаг 4 из 4",
+          "title": "Установка ручки перемещения и заглушек",
+          "desc": "Монтаж эргономичной U-образной ручки на высоте 900 мм и установка защитных торцевых заглушек Ø28 мм.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": -120,
+            "y": 200,
+            "z": 250,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "1 ручка 500 мм",
+            "2 узла HJ-1",
+            "4 резиновые заглушки",
+            "3 ящика KLT"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Продольные трубы ярусов",
+            "len": "800 мм",
+            "qty": "6 шт."
+          },
+          {
+            "name": "Вертикальные стойки",
+            "len": "1000 мм",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Поперечные балки и ручка",
+            "len": "500 мм",
+            "qty": "7 шт."
+          }
+        ],
+        "totalLen": "12.3 м (5 хлыстов по 3.0 м)",
+        "hardware": [
+          {
+            "name": "Зажимы HJ-1 (Т-образные)",
+            "qty": "18 шт."
+          },
+          {
+            "name": "Зажимы HJ-2 (угловые 3D)",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Поворотные колеса Ø75 мм с тормозом",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Заглушки защитные Ø28 мм",
+            "qty": "4 шт."
+          }
+        ]
+      }
+    },
+    "fifo_rack": {
+      "title": "Гравитационный стеллаж Flow Rack (FIFO)",
+      "sopSubtitle": "Технологический регламент • Роликовый стеллаж FIFO",
+      "libDesc": "Стеллаж с роликовыми направляющими для автоматической подачи лотков по принципу First-In First-Out.",
+      "steps": {
+        "0": {
+          "badge": "Стеллаж в сборе",
+          "title": "Гравитационный стеллаж готов к подаче тары",
+          "desc": "Стеллаж с наклонными роликовыми дорожками для гравитационной подачи тары по стандарту Lean FIFO.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 260,
+            "y": 220,
+            "z": 320,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Каркас 1200×800 мм",
+            "4 наклонные роликовые дорожки",
+            "Опоры M12",
+            "Стопоры ящиков"
+          ]
+        },
+        "1": {
+          "badge": "Шаг 1 из 4",
+          "title": "Нижнее основание с винтовыми опорами M12",
+          "desc": "Сборка прямоугольного контура 1200×800 мм и вкручивание 4 регулируемых опор M12 для нивелирования пола.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": 190,
+            "y": 130,
+            "z": 240,
+            "tx": 0,
+            "ty": 20,
+            "tz": 0
+          },
+          "parts": [
+            "2 шт. × 1200 мм",
+            "2 шт. × 800 мм",
+            "4 опоры M12",
+            "4 узла HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Шаг 2 из 4",
+          "title": "Вертикальные стойки с перепадом высоты для уклона",
+          "desc": "Монтаж передних стоек 1100 мм и задних стоек 1350 мм для формирования угла гравитационного ската 3.5°.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": -200,
+            "y": 190,
+            "z": 270,
+            "tx": 0,
+            "ty": 55,
+            "tz": 0
+          },
+          "parts": [
+            "2 передние стойки 1100 мм",
+            "2 задние стойки 1350 мм",
+            "4 узла HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Шаг 3 из 4",
+          "title": "Установка роликовых дорожек Placon",
+          "desc": "Крепление роликовых направляющих с оцинкованным профилем и роликами из полиамида на поперечные балки.",
+          "torque": "6.0 Н·м",
+          "cam": {
+            "x": 170,
+            "y": 240,
+            "z": 250,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "4 роликовые дорожки 1200 мм",
+            "8 кронштейнов подвеса"
+          ]
+        },
+        "4": {
+          "badge": "Шаг 4 из 4",
+          "title": "Концевые упоры и маркировка трасс",
+          "desc": "Установка передних упоров предотвращения падения ящиков и цветовая маркировка адресов ячеек FIFO.",
+          "torque": "9.8 Н·м",
+          "cam": {
+            "x": -100,
+            "y": 180,
+            "z": 280,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "4 стопора роликов",
+            "Цветные шильдики трасс",
+            "Тара KLT"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Продольные балки основания",
+            "len": "1200 мм",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Задние высокие стойки",
+            "len": "1350 мм",
+            "qty": "2 шт."
+          },
+          {
+            "name": "Передние стойки",
+            "len": "1100 мм",
+            "qty": "2 шт."
+          },
+          {
+            "name": "Поперечные траверсы",
+            "len": "800 мм",
+            "qty": "6 шт."
+          }
+        ],
+        "totalLen": "14.3 м (5 хлыстов по 3.0 м)",
+        "hardware": [
+          {
+            "name": "Зажимы HJ-1 (Т-образные)",
+            "qty": "16 шт."
+          },
+          {
+            "name": "Зажимы HJ-2 (угловые 3D)",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Роликовые направляющие 1200 мм",
+            "qty": "4 шт."
+          },
+          {
+            "name": "Регулируемые опоры M12",
+            "qty": "4 шт."
+          }
+        ]
+      }
+    }
+  },
+  "en": {
+    "fixture_shelf": {
+      "title": "Compute Shelf Fixture",
+      "sopSubtitle": "Standard Operating Procedure • 30° Assembly Fixture for Compute Shelf",
+      "libDesc": "Assembly fixture for barcode sticker application. 30° inclined bed, 90° stops, silver server compute shelf.",
+      "steps": {
+        "0": {
+          "badge": "Full Assembly",
+          "title": "Compute Shelf Fixture Ready for Operation",
+          "desc": "Fully assembled fixture with silver Compute Shelf installed. The shelf sits at a 30° angle and rests securely against 90° end-stops.",
+          "torque": "9.8 N·m (all 12 clamps)",
+          "cam": {
+            "x": 260,
+            "y": 210,
+            "z": 320,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "11 Lean Pipes Ø28 mm (5.19 m)",
+            "10 HJ-1 clamps + 2 HJ-2 clamps",
+            "Particle board + rubber mat + 6 screws",
+            "Compute Shelf + 3 barcode stickers"
+          ]
+        },
+        "1": {
+          "badge": "Step 1 of 5",
+          "title": "Base Rectangle & Two Upright Mounts",
+          "desc": "Assemble the bottom rectangle on the workbench from two 750 mm cross tubes and two 500 mm side tubes. Use HJ-1 clamps at front corners and HJ-2 3D corner clamps at rear corners.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": {
+            "x": 0,
+            "y": 65,
+            "z": -340,
+            "tx": 0,
+            "ty": 40,
+            "tz": 0
+          },
+          "parts": [
+            "2 pcs × 750 mm (burgundy)",
+            "2 pcs × 500 mm (burgundy)",
+            "2 pcs × 290 mm (posts)",
+            "2 pcs HJ-2 clamps",
+            "2 pcs HJ-1 clamps"
+          ]
+        },
+        "2": {
+          "badge": "Step 2 of 5",
+          "title": "Upper Frame & 30° Center Spine",
+          "desc": "Mount the 750 mm top crossbar onto upright posts using HJ-1 clamps. Install two 580 mm inclined pipes at 30° angle, securing them on both sides with four HJ-1 clamps.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": {
+            "x": -200,
+            "y": 220,
+            "z": 280,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "1 pc × 750 mm (top crossbar)",
+            "2 pcs × 580 mm (30° inclined)",
+            "6 pcs HJ-1 clamps"
+          ]
+        },
+        "3": {
+          "badge": "Step 3 of 5",
+          "title": "90° Rest End-Stops Installation",
+          "desc": "Attach two HJ-1 clamps on the front beam, rotated so that the 100 mm stop pipes stand STRICTLY PERPENDICULAR to the inclined bed. Fit the red protective rubber caps.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": {
+            "x": 0,
+            "y": 120,
+            "z": 320,
+            "tx": 0,
+            "ty": 35,
+            "tz": 50
+          },
+          "parts": [
+            "2 pcs × 100 mm (stops)",
+            "2 pcs HJ-1 clamps",
+            "2 pcs soft red caps Ø28 mm"
+          ]
+        },
+        "4": {
+          "badge": "Step 4 of 5",
+          "title": "Particle Board Bed & Rubber Sheet",
+          "desc": "Place the particle board (700×550×16 mm) with bonded rubber mat ON TOP of the two inclined pipes and screw down securely with 6 wafer-head sheet metal screws.",
+          "torque": "6.0 N·m (PH2 bit)",
+          "cam": {
+            "x": 180,
+            "y": 260,
+            "z": 220,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Particle board 700×550×16 mm",
+            "Industrial rubber mat 2-3 mm",
+            "6 pcs wafer-head screws"
+          ]
+        },
+        "5": {
+          "badge": "Step 5 of 5",
+          "title": "Loading Compute Shelf Chassis",
+          "desc": "Place the silver Compute Shelf chassis (685×565×120 mm) mesh-side down onto the rubber bed until it meets the stops. The top beam's 3-label zone is accessible for barcode labeling and scanning.",
+          "torque": "Gravity fit",
+          "cam": {
+            "x": -70,
+            "y": 210,
+            "z": 270,
+            "tx": 0,
+            "ty": 55,
+            "tz": -10
+          },
+          "parts": [
+            "Compute Shelf server chassis (silver)",
+            "3 barcode label strips"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Crossbars (front / rear / top)",
+            "len": "750 mm",
+            "qty": "3 pcs"
+          },
+          {
+            "name": "Inclined spine (30° angle)",
+            "len": "580 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Base longitudinal pipes",
+            "len": "500 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Rear upright posts 90°",
+            "len": "290 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "End-stops (90° to bed)",
+            "len": "100 mm",
+            "qty": "2 pcs"
+          }
+        ],
+        "totalLen": "5.19 m (2 sticks × 3.0 m)",
+        "hardware": [
+          {
+            "name": "HJ-1 clamps (T-type)",
+            "qty": "10 pcs"
+          },
+          {
+            "name": "HJ-2 clamps (3D corner)",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Red soft end caps Ø28 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Particle board 700×550×16 mm + rubber",
+            "qty": "1 pc"
+          },
+          {
+            "name": "Wafer-head metal screws PH2",
+            "qty": "6 pcs"
+          }
+        ]
+      }
+    },
+    "lean_workstation": {
+      "title": "Lean Workstation Assembly Desk",
+      "sopSubtitle": "Standard Operating Procedure • Assembly Workstation 1200×600 mm",
+      "libDesc": "Assembler workbench 1200×600 mm with diagonal cross-braces, ESD tabletop, and overhead luminaire beam.",
+      "steps": {
+        "0": {
+          "badge": "Workstation Assembled",
+          "title": "Assembly Workstation Ready for Use",
+          "desc": "Fully functional ergonomic workstation with ESD static-dissipative tabletop and tool suspension boom.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 260,
+            "y": 220,
+            "z": 300,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Frame 1200×600 mm",
+            "Uprights 1200 mm",
+            "ESD Tabletop",
+            "Light boom"
+          ]
+        },
+        "1": {
+          "badge": "Step 1 of 5",
+          "title": "Base Footprint Frame",
+          "desc": "Assemble 1200×600 mm rectangular base frame on feet using HJ-1 steel clamps.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 220,
+            "y": 160,
+            "z": 270,
+            "tx": 0,
+            "ty": 30,
+            "tz": 0
+          },
+          "parts": [
+            "2 pcs × 1200 mm",
+            "2 pcs × 600 mm",
+            "4 pcs HJ-1 clamps"
+          ]
+        },
+        "2": {
+          "badge": "Step 2 of 5",
+          "title": "Upright Posts Installation 1200 mm",
+          "desc": "Mount vertical uprights for lighting and tool suspension with precise 90° alignment.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 0,
+            "y": 150,
+            "z": 300,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "2 pcs × 1200 mm posts",
+            "4 pcs HJ-1 clamps"
+          ]
+        },
+        "3": {
+          "badge": "Step 3 of 5",
+          "title": "Diagonal Cross-Bracing",
+          "desc": "Fasten two diagonal 45° struts with HJ-2 swivel clamps to eliminate frame racking.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -200,
+            "y": 180,
+            "z": 240,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "2 pcs × 550 mm braces",
+            "4 pcs HJ-2 clamps"
+          ]
+        },
+        "4": {
+          "badge": "Step 4 of 5",
+          "title": "ESD Tabletop Mounting",
+          "desc": "Install 1200×600 mm tabletop using heavy-duty bracket clamps to frame crossbars.",
+          "torque": "6.0 N·m",
+          "cam": {
+            "x": 0,
+            "y": 280,
+            "z": 180,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Tabletop 1200×600×16 mm",
+            "4 bracket clamps"
+          ]
+        },
+        "5": {
+          "badge": "Step 5 of 5",
+          "title": "Overhead Luminaire Crossbar",
+          "desc": "Secure 1200 mm overhead beam for mounting LED workstation lighting.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 180,
+            "y": 220,
+            "z": 260,
+            "tx": 0,
+            "ty": 80,
+            "tz": 0
+          },
+          "parts": [
+            "1 pc × 1200 mm",
+            "2 pcs HJ-1 clamps"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Longitudinal beams",
+            "len": "1200 mm",
+            "qty": "3 pcs"
+          },
+          {
+            "name": "Vertical uprights",
+            "len": "1200 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Cross beams",
+            "len": "600 mm",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "Diagonal braces",
+            "len": "550 mm",
+            "qty": "2 pcs"
+          }
+        ],
+        "totalLen": "9.50 m (4 sticks × 3.0 m)",
+        "hardware": [
+          {
+            "name": "HJ-1 clamps (T-type)",
+            "qty": "14 pcs"
+          },
+          {
+            "name": "HJ-2 clamps (swivel/corner)",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "ESD Tabletop 1200×600",
+            "qty": "1 pc"
+          }
+        ]
+      }
+    },
+    "klt_cart": {
+      "title": "Mobile KLT Container Trolley",
+      "sopSubtitle": "Standard Operating Procedure • 3-Tier KLT Container Trolley",
+      "libDesc": "3-tier pipe trolley on Ø75 mm swivel casters with brakes for transporting assembly components.",
+      "steps": {
+        "0": {
+          "badge": "Cart Assembled",
+          "title": "KLT Cart Ready for Transport",
+          "desc": "3-tier pipe cart on Ø75 mm swivel casters with push handle and tote stop rails.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 240,
+            "y": 190,
+            "z": 280,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "Frame 800×500 mm",
+            "4 uprights 1000 mm",
+            "4 casters Ø75 mm",
+            "3 KLT bins"
+          ]
+        },
+        "1": {
+          "badge": "Step 1 of 4",
+          "title": "Base Frame & Casters Assembly",
+          "desc": "Assemble 800×500 mm base perimeter and fit four Ø75 mm swivel casters with M12 lock nuts.",
+          "torque": "12.0 N·m (M12 casters)",
+          "cam": {
+            "x": 180,
+            "y": 120,
+            "z": 220,
+            "tx": 0,
+            "ty": 20,
+            "tz": 0
+          },
+          "parts": [
+            "2 pcs × 800 mm",
+            "2 pcs × 500 mm",
+            "4 swivel casters",
+            "4 HJ-1 clamps"
+          ]
+        },
+        "2": {
+          "badge": "Step 2 of 4",
+          "title": "Vertical Uprights Installation 1000 mm",
+          "desc": "Mount four corner posts using HJ-2 3D clamps with right-angle verification.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -160,
+            "y": 180,
+            "z": 260,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "4 pcs × 1000 mm uprights",
+            "4 HJ-2 clamps"
+          ]
+        },
+        "3": {
+          "badge": "Step 3 of 4",
+          "title": "Middle & Upper Shelf Levels",
+          "desc": "Attach 4 crossbars and 4 rails to form shelf tiers for KLT 400×300 mm storage bins.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 200,
+            "y": 220,
+            "z": 240,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "4 pcs × 800 mm",
+            "4 pcs × 500 mm",
+            "8 HJ-1 clamps"
+          ]
+        },
+        "4": {
+          "badge": "Step 4 of 4",
+          "title": "Push Handle & End Caps",
+          "desc": "Install ergonomic U-handle at 900 mm height and insert protective rubber end caps Ø28 mm.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -120,
+            "y": 200,
+            "z": 250,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "1 handle pipe 500 mm",
+            "2 HJ-1 clamps",
+            "4 rubber caps",
+            "3 KLT bins"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Longitudinal shelf pipes",
+            "len": "800 mm",
+            "qty": "6 pcs"
+          },
+          {
+            "name": "Vertical corner posts",
+            "len": "1000 mm",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "Crossbars & push handle",
+            "len": "500 mm",
+            "qty": "7 pcs"
+          }
+        ],
+        "totalLen": "12.3 m (5 sticks × 3.0 m)",
+        "hardware": [
+          {
+            "name": "HJ-1 clamps (T-type)",
+            "qty": "18 pcs"
+          },
+          {
+            "name": "HJ-2 clamps (3D corner)",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "Swivel casters Ø75 mm with brake",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "Protective end caps Ø28 mm",
+            "qty": "4 pcs"
+          }
+        ]
+      }
+    },
+    "fifo_rack": {
+      "title": "Gravity Flow Rack (FIFO)",
+      "sopSubtitle": "Standard Operating Procedure • Roller Flow Rack FIFO",
+      "libDesc": "Rack with roller tracks for automated gravity-feed of tote bins on First-In First-Out basis.",
+      "steps": {
+        "0": {
+          "badge": "Rack Assembled",
+          "title": "Gravity Flow Rack Ready for Loading",
+          "desc": "Sloped roller lane rack for continuous gravity feed of parts bins adhering to Lean FIFO standards.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 260,
+            "y": 220,
+            "z": 320,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Frame 1200×800 mm",
+            "4 roller tracks",
+            "M12 Leveling feet",
+            "Bin stops"
+          ]
+        },
+        "1": {
+          "badge": "Step 1 of 4",
+          "title": "Base Frame with M12 Leveling Feet",
+          "desc": "Assemble 1200×800 mm bottom frame and screw in 4 adjustable leveling feet to compensate floor slope.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 190,
+            "y": 130,
+            "z": 240,
+            "tx": 0,
+            "ty": 20,
+            "tz": 0
+          },
+          "parts": [
+            "2 pcs × 1200 mm",
+            "2 pcs × 800 mm",
+            "4 M12 feet",
+            "4 HJ-1 clamps"
+          ]
+        },
+        "2": {
+          "badge": "Step 2 of 4",
+          "title": "Differential Upright Posts (Gravity Slope)",
+          "desc": "Install front posts 1100 mm and rear posts 1350 mm creating a 3.5° gravity flow incline.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -200,
+            "y": 190,
+            "z": 270,
+            "tx": 0,
+            "ty": 55,
+            "tz": 0
+          },
+          "parts": [
+            "2 front posts 1100 mm",
+            "2 rear posts 1350 mm",
+            "4 HJ-1 clamps"
+          ]
+        },
+        "3": {
+          "badge": "Step 3 of 4",
+          "title": "Placon Roller Tracks Installation",
+          "desc": "Mount galvanized roller guide rails with polyamide wheels onto intermediate crossbars.",
+          "torque": "6.0 N·m",
+          "cam": {
+            "x": 170,
+            "y": 240,
+            "z": 250,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "4 roller tracks 1200 mm",
+            "8 suspension brackets"
+          ]
+        },
+        "4": {
+          "badge": "Step 4 of 4",
+          "title": "End Stops & Lane Identification",
+          "desc": "Attach bin retention end stops and color-coded lane signage labels for FIFO inventory lanes.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -100,
+            "y": 180,
+            "z": 280,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "4 roller stops",
+            "Colored lane signs",
+            "KLT bins"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Longitudinal base pipes",
+            "len": "1200 mm",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "Rear upright posts",
+            "len": "1350 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Front upright posts",
+            "len": "1100 mm",
+            "qty": "2 pcs"
+          },
+          {
+            "name": "Crossbar beams",
+            "len": "800 mm",
+            "qty": "6 pcs"
+          }
+        ],
+        "totalLen": "14.3 m (5 sticks × 3.0 m)",
+        "hardware": [
+          {
+            "name": "HJ-1 clamps (T-type)",
+            "qty": "16 pcs"
+          },
+          {
+            "name": "HJ-2 clamps (3D corner)",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "Roller guide tracks 1200 mm",
+            "qty": "4 pcs"
+          },
+          {
+            "name": "M12 Leveling feet",
+            "qty": "4 pcs"
+          }
+        ]
+      }
+    }
+  },
+  "pl": {
+    "fixture_shelf": {
+      "title": "Przyrząd Compute Shelf",
+      "sopSubtitle": "Procedura technologiczna • Przyrząd montażowy Compute Shelf 30°",
+      "libDesc": "Przyrząd do naklejania etykiet z kodami kreskowymi. Skośne łoże 30°, ograniczniki 90°, srebrna obudowa serwerowa.",
+      "steps": {
+        "0": {
+          "badge": "Całość zmontowana",
+          "title": "Przyrząd Compute Shelf gotowy do pracy",
+          "desc": "W pełni zmontowany przyrząd z zainstalowaną srebrną półką Compute Shelf. Półka spoczywa pod kątem 30° i pewnie opiera się o ograniczniki 90°.",
+          "torque": "9.8 N·m (wszystkie 12 złączy)",
+          "cam": {
+            "x": 260,
+            "y": 210,
+            "z": 320,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "11 rur Lean Pipe Ø28 mm (5.19 m)",
+            "10 złączy HJ-1 + 2 złącza HJ-2",
+            "Płyta wiórowa + guma + 6 wkrętów",
+            "Półka Compute Shelf + 3 naklejki"
+          ]
+        },
+        "1": {
+          "badge": "Krok 1 z 5",
+          "title": "Montaż dolnej ramy i dwóch podpór",
+          "desc": "Złóż dolny prostokąt na stole montażowym z 2 rur poprzecznych 750 mm i 2 wzdłużnych 500 mm. W przednich narożnikach zamontuj złącza HJ-1, a w tylnych narożne złącza HJ-2 z dwoma śrubami w rowkach.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": {
+            "x": 0,
+            "y": 65,
+            "z": -340,
+            "tx": 0,
+            "ty": 40,
+            "tz": 0
+          },
+          "parts": [
+            "2 szt. × 750 mm (bordowe)",
+            "2 szt. × 500 mm (bordowe)",
+            "2 szt. × 290 mm (słupki)",
+            "2 szt. złącza HJ-2",
+            "2 szt. złącza HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Krok 2 z 5",
+          "title": "Górna rama i centralny grzbiet 30°",
+          "desc": "Na pionowe słupki nałóż poprzeczkę 750 mm za pomocą złączy HJ-1. Zamontuj 2 centralne rury skośne 580 mm pod kątem 30°, mocując je z obu stron 4 złączami HJ-1.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": {
+            "x": -200,
+            "y": 220,
+            "z": 280,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "1 szt. × 750 mm (górna belka)",
+            "2 szt. × 580 mm (skośne 30°)",
+            "6 szt. złączy HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Krok 3 z 5",
+          "title": "Montaż ograniczników pod kątem 90° do łoża",
+          "desc": "Na końcach przedniej belki zamocuj 2 złącza HJ-1, obracając je tak, aby ograniczniki 100 mm były ŚCIŚLE PROSTOPADŁE do skośnego łoża. Załóż czerwone gumowe zaślepki.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": {
+            "x": 0,
+            "y": 120,
+            "z": 320,
+            "tx": 0,
+            "ty": 35,
+            "tz": 50
+          },
+          "parts": [
+            "2 szt. × 100 mm (ograniczniki)",
+            "2 szt. złącza HJ-1",
+            "2 szt. miękkie czerwone zaślepki Ø28 mm"
+          ]
+        },
+        "4": {
+          "badge": "Krok 4 z 5",
+          "title": "Mocowanie płyty wiórowej i gumowej maty",
+          "desc": "Płyta wiórowa (700×550×16 mm) z przyklejoną matą gumową jest układana NA GÓRZE dwóch skośnych rur i przykręcana 6 wkrętami samowiercącymi z podkładką bezpośrednio do rur.",
+          "torque": "6.0 N·m (bit PH2)",
+          "cam": {
+            "x": 180,
+            "y": 260,
+            "z": 220,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Płyta wiórowa 700×550×16 mm",
+            "Guma techniczna 2-3 mm",
+            "6 szt. wkrętów z podkładką"
+          ]
+        },
+        "5": {
+          "badge": "Krok 5 z 5",
+          "title": "Umieszczenie obudowy serwerowej Compute Shelf",
+          "desc": "Srebrna obudowa serwerowa Compute Shelf (685×565×120 mm) zostaje ułożona siatką do dołu na gumowym łożu aż do oporu. Strefa 3 naklejek na górnej belce jest odsłonięta do skanowania i naklejania etykiet.",
+          "torque": "Montaż grawitacyjny",
+          "cam": {
+            "x": -70,
+            "y": 210,
+            "z": 270,
+            "tx": 0,
+            "ty": 55,
+            "tz": -10
+          },
+          "parts": [
+            "Srebrna obudowa serwerowa Compute Shelf",
+            "3 paski kodów kreskowych"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Poprzeczki (przód / tył / góra)",
+            "len": "750 mm",
+            "qty": "3 szt."
+          },
+          {
+            "name": "Rury skośne łoża (kąt 30°)",
+            "len": "580 мм",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Podłużnice podstawy",
+            "len": "500 mm",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Tylne słupki pionowe 90°",
+            "len": "290 mm",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Ograniczniki (90° do łoża)",
+            "len": "100 mm",
+            "qty": "2 szt."
+          }
+        ],
+        "totalLen": "5.19 m (2 laski po 3.0 m)",
+        "hardware": [
+          {
+            "name": "Złącza HJ-1 (teowe)",
+            "qty": "10 szt."
+          },
+          {
+            "name": "Złącza HJ-2 (narożne 3D)",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Czerwone miękkie zaślepki Ø28 mm",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Płyta wiórowa 700×550×16 mm + guma",
+            "qty": "1 szt."
+          },
+          {
+            "name": "Wkręty do blachy z podkładką PH2",
+            "qty": "6 szt."
+          }
+        ]
+      }
+    },
+    "lean_workstation": {
+      "title": "Stanowisko montażowe Lean Workstation",
+      "sopSubtitle": "Procedura technologiczna • Stół montażowy 1200×600 mm",
+      "libDesc": "Stół montażowy 1200×600 mm z ukośnymi zastrzałami usztywniającymi, blatem ESD i górną belką oświetleniową.",
+      "steps": {
+        "0": {
+          "badge": "Stanowisko w całości",
+          "title": "Stół montażowy gotowy do pracy",
+          "desc": "W pełni funkcjonalne, ergonomiczne stanowisko pracy z blatem antystatycznym ESD i wysięgnikiem na oświetlenie i narzędzia.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 260,
+            "y": 220,
+            "z": 300,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Rama 1200×600 mm",
+            "Słupki 1200 mm",
+            "Blat ESD",
+            "Belka oświetleniowa"
+          ]
+        },
+        "1": {
+          "badge": "Krok 1 z 5",
+          "title": "Podstawa ramy roboczej",
+          "desc": "Montaż prostokątnej ramy podstawy 1200×600 mm na stopkach przy użyciu złączy stalowych HJ-1.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 220,
+            "y": 160,
+            "z": 270,
+            "tx": 0,
+            "ty": 30,
+            "tz": 0
+          },
+          "parts": [
+            "2 szt. × 1200 mm",
+            "2 szt. × 600 mm",
+            "4 szt. złączy HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Krok 2 z 5",
+          "title": "Montaż pionowych słupków 1200 mm",
+          "desc": "Instalacja słupków pionowych pod oświetlenie i podwieszenie narzędzi z kontrolą kąta 90°.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 0,
+            "y": 150,
+            "z": 300,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "2 szt. × 1200 mm słupki",
+            "4 szt. złączy HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Krok 3 z 5",
+          "title": "Zastrzały ukośne usztywniające",
+          "desc": "Mocowanie dwóch ukośnych rur pod kątem 45° na złączach obrotowych HJ-2 dla eliminacji luzów poprzecznych.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -200,
+            "y": 180,
+            "z": 240,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "2 szt. × 550 mm zastrzały",
+            "4 szt. złączy HJ-2"
+          ]
+        },
+        "4": {
+          "badge": "Krok 4 z 5",
+          "title": "Montaż blatu roboczego ESD",
+          "desc": "Instalacja blatu 1200×600 mm z uchwytami mocującymi do poprzecznych belek ramy.",
+          "torque": "6.0 N·m",
+          "cam": {
+            "x": 0,
+            "y": 280,
+            "z": 180,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Blat 1200×600×16 mm",
+            "4 uchwyty mocujące"
+          ]
+        },
+        "5": {
+          "badge": "Krok 5 z 5",
+          "title": "Górna belka oświetleniowa",
+          "desc": "Mocowanie górnej belki poprzecznej 1200 mm do podłączenia lampy LED nad stanowiskiem.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 180,
+            "y": 220,
+            "z": 260,
+            "tx": 0,
+            "ty": 80,
+            "tz": 0
+          },
+          "parts": [
+            "1 szt. × 1200 mm",
+            "2 złącza HJ-1"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Belki wzdłużne",
+            "len": "1200 mm",
+            "qty": "3 szt."
+          },
+          {
+            "name": "Słupki pionowe",
+            "len": "1200 mm",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Belki poprzeczne",
+            "len": "600 mm",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Zastrzały ukośne",
+            "len": "550 mm",
+            "qty": "2 szt."
+          }
+        ],
+        "totalLen": "9.50 m (4 laski po 3.0 m)",
+        "hardware": [
+          {
+            "name": "Złącza HJ-1 (teowe)",
+            "qty": "14 szt."
+          },
+          {
+            "name": "Złącza HJ-2 (narożne/obrotowe)",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Blat roboczy ESD 1200×600",
+            "qty": "1 szt."
+          }
+        ]
+      }
+    },
+    "klt_cart": {
+      "title": "Mobilny wózek na pojemniki KLT",
+      "sopSubtitle": "Procedura technologiczna • 3-poziomowy wózek na pojemniki KLT",
+      "libDesc": "3-poziomowy wózek z rur na kołach skrętnych Ø75 mm z hamulcem do transportu komponentów.",
+      "steps": {
+        "0": {
+          "badge": "Wózek w całości",
+          "title": "Wózek KLT gotowy do eksploatacji",
+          "desc": "3-poziomowy wózek transportowy na kołach skrętnych Ø75 mm z uchwytem i ogranicznikami pojemników.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 240,
+            "y": 190,
+            "z": 280,
+            "tx": 0,
+            "ty": 45,
+            "tz": 0
+          },
+          "parts": [
+            "Rama 800×500 mm",
+            "4 słupki 1000 mm",
+            "4 koła Ø75 mm",
+            "3 pojemniki KLT"
+          ]
+        },
+        "1": {
+          "badge": "Krok 1 z 4",
+          "title": "Montaż podstawy i kół skrętnych",
+          "desc": "Złożenie obwodu dolnego 800×500 mm i montaż 4 kół skrętnych Ø75 mm z nakrętkami zabezpieczającymi M12.",
+          "torque": "12.0 N·m (koła M12)",
+          "cam": {
+            "x": 180,
+            "y": 120,
+            "z": 220,
+            "tx": 0,
+            "ty": 20,
+            "tz": 0
+          },
+          "parts": [
+            "2 szt. × 800 mm",
+            "2 szt. × 500 mm",
+            "4 koła skrętne",
+            "4 złącza HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Krok 2 z 4",
+          "title": "Instalacja 4 słupków pionowych 1000 mm",
+          "desc": "Montaż słupków narożnych za pomocą złączy 3D HJ-2 z kontrolą geometrii i kątów.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -160,
+            "y": 180,
+            "z": 260,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "4 szt. × 1000 mm słupki",
+            "4 złącza HJ-2"
+          ]
+        },
+        "3": {
+          "badge": "Krok 3 z 4",
+          "title": "Półki środkowa i górna",
+          "desc": "Montaż 4 poprzeczek i 4 rur podłużnych tworzących poziomy pod pojemniki magazynowe KLT 400×300 mm.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 200,
+            "y": 220,
+            "z": 240,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "4 szt. × 800 mm",
+            "4 szt. × 500 mm",
+            "8 złączy HJ-1"
+          ]
+        },
+        "4": {
+          "badge": "Krok 4 z 4",
+          "title": "Uchwyt do pchania i zaślepki",
+          "desc": "Montaż ergonomicznego uchwytu na wysokości 900 mm i nałożenie gumowych zaślepek ochronnych Ø28 mm.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -120,
+            "y": 200,
+            "z": 250,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "1 uchwyt 500 mm",
+            "2 złącza HJ-1",
+            "4 zaślepki gumowe",
+            "3 pojemniki KLT"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Rury wzdłużne półek",
+            "len": "800 mm",
+            "qty": "6 szt."
+          },
+          {
+            "name": "Słupki pionowe narożne",
+            "len": "1000 mm",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Poprzeczki i uchwyt",
+            "len": "500 mm",
+            "qty": "7 szt."
+          }
+        ],
+        "totalLen": "12.3 m (5 lasek po 3.0 m)",
+        "hardware": [
+          {
+            "name": "Złącza HJ-1 (teowe)",
+            "qty": "18 szt."
+          },
+          {
+            "name": "Złącza HJ-2 (narożne 3D)",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Koła skrętne Ø75 mm z hamulcem",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Zaślepki ochronne rury Ø28 mm",
+            "qty": "4 szt."
+          }
+        ]
+      }
+    },
+    "fifo_rack": {
+      "title": "Regał grawitacyjny Flow Rack (FIFO)",
+      "sopSubtitle": "Procedura technologiczna • Regał rolkowy FIFO",
+      "libDesc": "Regał z listwami rolkowymi do grawitacyjnego podawania pojemników zgodnie z zasadą First-In First-Out.",
+      "steps": {
+        "0": {
+          "badge": "Regał w całości",
+          "title": "Regał grawitacyjny gotowy do załadunku",
+          "desc": "Regał z pochylonymi bieżniami rolkowymi do płynnego, grawitacyjnego zasilania linii zgodnie ze standardem Lean FIFO.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 260,
+            "y": 220,
+            "z": 320,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "Konstrukcja 1200×800 mm",
+            "4 listwy rolkowe",
+            "Stopki M12",
+            "Ograniczniki"
+          ]
+        },
+        "1": {
+          "badge": "Krok 1 z 4",
+          "title": "Podstawa ze stopkami regulacyjnymi M12",
+          "desc": "Montaż obwodu ramy 1200×800 mm i wkręcenie 4 regulowanych stopek M12 do poziomowania konstrukcji.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": 190,
+            "y": 130,
+            "z": 240,
+            "tx": 0,
+            "ty": 20,
+            "tz": 0
+          },
+          "parts": [
+            "2 szt. × 1200 mm",
+            "2 szt. × 800 mm",
+            "4 stopki M12",
+            "4 złącza HJ-1"
+          ]
+        },
+        "2": {
+          "badge": "Krok 2 z 4",
+          "title": "Słupki pionowe z uskokiem wysokości",
+          "desc": "Montaż słupków przednich 1100 mm i tylnych 1350 mm w celu uzyskania kąta zjazdu grawitacyjnego 3.5°.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -200,
+            "y": 190,
+            "z": 270,
+            "tx": 0,
+            "ty": 55,
+            "tz": 0
+          },
+          "parts": [
+            "2 słupki przednie 1100 mm",
+            "2 słupki tylne 1350 mm",
+            "4 złącza HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Krok 3 z 4",
+          "title": "Montaż listew rolkowych Placon",
+          "desc": "Mocowanie ocynkowanych prowadnic rolkowych z rolkami poliamidowymi do belek poprzecznych.",
+          "torque": "6.0 N·m",
+          "cam": {
+            "x": 170,
+            "y": 240,
+            "z": 250,
+            "tx": 0,
+            "ty": 60,
+            "tz": 0
+          },
+          "parts": [
+            "4 listwy rolkowe 1200 mm",
+            "8 wsporników zawieszenia"
+          ]
+        },
+        "4": {
+          "badge": "Krok 4 z 4",
+          "title": "Ograniczniki czołowe i oznaczenie torów",
+          "desc": "Montaż ograniczników zabezpieczających przed zsunięciem pojemników oraz tabliczek adresowych torów FIFO.",
+          "torque": "9.8 N·m",
+          "cam": {
+            "x": -100,
+            "y": 180,
+            "z": 280,
+            "tx": 0,
+            "ty": 50,
+            "tz": 0
+          },
+          "parts": [
+            "4 ograniczniki rolkowe",
+            "Oznaczenia kolorystyczne",
+            "Pojemniki KLT"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          {
+            "name": "Belki wzdłużne ramy",
+            "len": "1200 mm",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Tylne słupki wysokie",
+            "len": "1350 mm",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Przednie słupki",
+            "len": "1100 mm",
+            "qty": "2 szt."
+          },
+          {
+            "name": "Trawersy poprzeczne",
+            "len": "800 mm",
+            "qty": "6 szt."
+          }
+        ],
+        "totalLen": "14.3 m (5 lasek po 3.0 m)",
+        "hardware": [
+          {
+            "name": "Złącza HJ-1 (teowe)",
+            "qty": "16 szt."
+          },
+          {
+            "name": "Złącza HJ-2 (narożne 3D)",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Listwy rolkowe 1200 mm",
+            "qty": "4 szt."
+          },
+          {
+            "name": "Stopki regulacyjne M12",
+            "qty": "4 szt."
+          }
+        ]
+      }
+    }
+  }
+};
+
+    const projectsDB = JSON.parse(JSON.stringify(projectsLocale[currentLang] || projectsLocale["ru"]));
+
+    function t(key, fallback = '') {
+      if (i18n[currentLang] && i18n[currentLang][key]) {
+        return i18n[currentLang][key];
+      }
+      if (i18n['ru'] && i18n['ru'][key]) {
+        return i18n['ru'][key];
+      }
+      return fallback || key;
+    }
+
+    function toggleLangMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('dropdownLangMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function setLanguage(lang) {
+      if (!i18n[lang]) lang = 'ru';
+      currentLang = lang;
+      localStorage.setItem('debuilder_lang', lang);
+      document.documentElement.lang = lang;
+
+      // Update Desktop Dropdown Button
+      const flagMap = { ru: '🇷🇺 RU ▾', en: '🇬🇧 EN ▾', pl: '🇵🇱 PL ▾' };
+      const btnLang = document.getElementById('btnLangToggle');
+      if (btnLang) {
+        btnLang.innerHTML = `<span>🌐</span> <span class="font-bold">${flagMap[lang] || 'RU ▾'}</span>`;
+      }
+
+      // Update Desktop Dropdown Active Highlight
+      ['ru', 'en', 'pl'].forEach(l => {
+        const item = document.getElementById('langOpt' + l.charAt(0).toUpperCase() + l.slice(1));
+        if (item) {
+          if (l === lang) {
+            item.classList.add('text-bybit-gold', 'bg-bybit-surface');
+            item.classList.remove('text-slate-300');
+          } else {
+            item.classList.remove('text-bybit-gold', 'bg-bybit-surface');
+            item.classList.add('text-slate-300');
+          }
+        }
+      });
+
+      // Close Dropdown Menu
+      const menu = document.getElementById('dropdownLangMenu');
+      if (menu) menu.classList.add('hidden');
+
+      // Update Mobile Drawer Pills
+      ['ru', 'en', 'pl'].forEach(l => {
+        const p = document.getElementById('btnMobileLang' + l.charAt(0).toUpperCase() + l.slice(1));
+        if (p) {
+          if (l === lang) {
+            p.className = "py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold text-center transition";
+          } else {
+            p.className = "py-1.5 rounded-lg bg-bybit-card text-bybit-lightGray hover:text-white text-center transition";
+          }
+        }
+      });
+
+      // Apply UI text translations
+      applyTranslations();
+
+      // Sync projectsDB localized metadata for built-in projects
+      if (projectsLocale[lang]) {
+        for (const pid of ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack']) {
+          if (projectsLocale[lang][pid]) {
+            if (!projectsDB[pid]) {
+              projectsDB[pid] = JSON.parse(JSON.stringify(projectsLocale[lang][pid]));
+            } else {
+              projectsDB[pid].title = projectsLocale[lang][pid].title;
+              projectsDB[pid].sopSubtitle = projectsLocale[lang][pid].sopSubtitle;
+              projectsDB[pid].bom = JSON.parse(JSON.stringify(projectsLocale[lang][pid].bom));
+              for (const sNum in projectsLocale[lang][pid].steps) {
+                if (projectsDB[pid].steps[sNum]) {
+                  projectsDB[pid].steps[sNum].badge = projectsLocale[lang][pid].steps[sNum].badge;
+                  projectsDB[pid].steps[sNum].title = projectsLocale[lang][pid].steps[sNum].title;
+                  projectsDB[pid].steps[sNum].desc = projectsLocale[lang][pid].steps[sNum].desc;
+                  projectsDB[pid].steps[sNum].torque = projectsLocale[lang][pid].steps[sNum].torque;
+                  projectsDB[pid].steps[sNum].parts = [...projectsLocale[lang][pid].steps[sNum].parts];
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // Update Active Project UI
+      const activeProj = projectsDB[activeProjectId] || projectsDB['fixture_shelf'];
+      if (activeProj) {
+        const titleEl = document.getElementById('headerProjectTitle');
+        if (titleEl) titleEl.innerText = activeProj.title;
+        const subEl = document.getElementById('sopSubTitle');
+        if (subEl) subEl.innerText = activeProj.sopSubtitle;
+        renderStepPills(activeProj);
+        setStep(currentStep);
+        buildBOMDrawer(activeProj.bom);
+        buildSOPDocument(activeProj);
+        buildGraphNodes(activeProj);
+      }
+
+      renderLibraryGrid();
+    }
+
+    function applyTranslations() {
+      // Elements with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const translated = t(key);
+        if (translated) {
+          if (el.children.length === 2 && el.children[0].tagName === 'SPAN' && el.children[1].tagName === 'SPAN') {
+            el.children[1].innerText = translated;
+          } else {
+            el.innerText = translated;
+          }
+        }
+      });
+
+      // Elements with data-i18n-title
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        const translated = t(key);
+        if (translated) el.setAttribute('title', translated);
+      });
+
+      // Elements with data-i18n-placeholder
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const translated = t(key);
+        if (translated) el.setAttribute('placeholder', translated);
+      });
+
+      // Dynamic badge
+      const userModeBadge = document.getElementById('authorModeBadge');
+      if (userModeBadge) {
+        userModeBadge.innerText = t('authorBadge', 'РЕЖИМ АВТОРА');
+      }
+    }
+
+    function renderLibraryGrid() {
+      const container = document.getElementById('libraryGrid');
+      if (!container) return;
+
+      const projectConfigs = [
+        {
+          id: 'fixture_shelf',
+          cat: t('statsFixture', '5 шагов • 11 труб • 12 зажимов'),
+          tag: 'LEAN FIXTURE',
+          icon: '📐',
+          statusText: t('libReady', 'Готово')
+        },
+        {
+          id: 'lean_workstation',
+          cat: t('catWorkstation', 'Верстак сборщика'),
+          tag: 'WORKSTATION',
+          icon: '🛠️',
+          statusText: t('libReady', 'Готово')
+        },
+        {
+          id: 'klt_cart',
+          cat: t('catCart', 'Межоперационная тара'),
+          tag: 'LOGISTICS',
+          icon: '🛒',
+          statusText: t('libReady', 'Готово')
+        },
+        {
+          id: 'fifo_rack',
+          cat: t('catFlowRack', 'Гравитационный склад'),
+          tag: 'GRAVITY FIFO',
+          icon: '📦',
+          statusText: t('libReady', 'Готово')
+        }
+      ];
+
+      for (const pid in projectsDB) {
+        if (!projectConfigs.find(p => p.id === pid)) {
+          projectConfigs.push({
+            id: pid,
+            cat: t('libDraft', 'Черновик'),
+            tag: 'CUSTOM',
+            icon: '✨',
+            statusText: t('libDev', 'В разработке')
+          });
+        }
+      }
+
+      let html = '';
+      projectConfigs.forEach(cfg => {
+        const p = projectsDB[cfg.id] || {};
+        const isActive = (cfg.id === activeProjectId);
+        const activeBadge = isActive ? `<span class="px-2 py-0.5 rounded bg-bybit-gold/20 text-bybit-gold border border-bybit-gold/40 text-[9px] font-bold">${t('libActiveBadge', '★ Активный проект')}</span>` : '';
+        const borderClass = isActive ? 'border-bybit-gold shadow-lg shadow-bybit-gold/10' : 'border-bybit-border/80 hover:border-bybit-gold/60';
+
+        html += `
+        <div class="p-3.5 rounded-xl bg-bybit-surface border ${borderClass} transition flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[9px] font-mono uppercase tracking-wider text-bybit-gold bg-bybit-gold/10 px-1.5 py-0.5 rounded border border-bybit-gold/20">${cfg.tag}</span>
+              <div class="flex items-center gap-1.5">
+                ${activeBadge}
+                <span class="text-[10px] text-slate-400 font-mono">${cfg.cat}</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 mb-2">
+              <div class="text-2xl p-2 rounded-lg bg-bybit-card border border-bybit-border/60 flex-shrink-0 group-hover:scale-105 transition">${cfg.icon}</div>
+              <div>
+                <h4 class="font-bold text-white text-xs leading-snug group-hover:text-bybit-gold transition">${p.title || cfg.id}</h4>
+                <p class="text-[11px] text-bybit-lightGray leading-relaxed line-clamp-2 mt-0.5">${p.sopSubtitle || ''}</p>
+              </div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-bybit-border/50 flex items-center justify-between mt-2">
+            <span class="text-[10px] text-bybit-green flex items-center gap-1">
+              <span>●</span> <span>${cfg.statusText} • ${t('libBOMReady', 'BOM готов')}</span>
+            </span>
+            <button onclick="selectProjectFromLib('${cfg.id}')" class="px-3 py-1 rounded bg-bybit-gold text-bybit-black font-bold text-[11px] hover:brightness-110 active-scale shadow-sm">
+              ${t('libOpenBtn', 'Открыть →')}
+            </button>
+          </div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+    }
 
     // ----------------------------------------------------------
     // Three.js Initialization
@@ -1405,7 +3805,7 @@
       initMaterials();
 
       // Groups for Steps
-      for (let i = 1; i <= 8; i++) {
+      for (let i = 0; i <= 8; i++) {
         stepGroups[i] = new THREE.Group();
         scene.add(stepGroups[i]);
       }
@@ -3626,9 +6026,9 @@
         btn.id = 'pillStep' + sNum;
         btn.className = "step-pill px-2.5 py-1 rounded-full text-xs font-semibold text-bybit-lightGray hover:text-white transition";
         if (sNum === 0) {
-          btn.innerText = '🌟 В сборе';
+          btn.innerText = '🌟 ' + t('stepAllBadge', 'В сборе');
         } else {
-          btn.innerText = sNum + '. ' + (proj.steps[sNum].title.split(' ')[0] || ('Шаг ' + sNum));
+          btn.innerText = sNum + '. ' + (proj.steps[sNum].title.split(' ')[0] || (t('stepWord', 'Шаг') + ' ' + sNum));
         }
         btn.onclick = () => setStep(sNum);
         pillsContainer.appendChild(btn);
@@ -3639,14 +6039,14 @@
       const container = document.getElementById('drawerBOMContent');
       if (!container) return;
       if (!bom) {
-        container.innerHTML = `<div class="text-bybit-gray italic">Спецификация пока не заполнена</div>`;
+        container.innerHTML = `<div class="text-bybit-gray italic">${t('bomEmpty', 'Спецификация пока не заполнена')}</div>`;
         return;
       }
       let html = '';
       if (bom.pipes && bom.pipes.length > 0) {
         html += `<div>
           <div class="flex items-center justify-between mb-2">
-            <span class="text-bybit-gold font-bold uppercase tracking-wider text-[10px]">1. Трубы Lean Pipe Ø28:</span>
+            <span class="text-bybit-gold font-bold uppercase tracking-wider text-[10px]">${t('bomPipesHeader', '1. Трубы Lean Pipe Ø28:')}</span>
             <span class="text-[10px] text-bybit-lightGray font-mono">${bom.totalLen || ''}</span>
           </div>
           <div class="space-y-1">`;
@@ -3682,7 +6082,7 @@
         const s = proj.steps[sNum];
         html += `<div class="p-4 rounded-xl bg-bybit-card border border-bybit-border/80 hover:border-bybit-gold/60 transition cursor-pointer" onclick="setStep(${sNum}); setAppMode('cad');">
           <div class="flex items-center justify-between mb-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-bybit-gold/15 text-bybit-gold border border-bybit-gold/30">Шаг ${sNum}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-bybit-gold/15 text-bybit-gold border border-bybit-gold/30">${t('sopStepBadge', 'Шаг')} ${sNum}</span>
             <span class="text-[10px] font-mono text-bybit-gray">🔩 ${s.torque || '9.8 Н·м'}</span>
           </div>
           <h4 class="font-bold text-white text-xs mb-1">${s.title}</h4>
@@ -3711,7 +6111,7 @@
           <div class="w-56 p-4 rounded-2xl bg-bybit-card border-2 border-bybit-border hover:border-bybit-gold transition shadow-xl cursor-pointer" onclick="setStep(${sNum}); setAppMode('cad');">
             <div class="flex items-center justify-between mb-2">
               <span class="w-6 h-6 rounded-full bg-bybit-gold text-bybit-black font-bold flex items-center justify-center text-xs">${sNum}</span>
-              <span class="text-[10px] text-bybit-green bg-bybit-green/10 px-1.5 py-0.5 rounded font-mono">ОТК ✓</span>
+              <span class="text-[10px] text-bybit-green bg-bybit-green/10 px-1.5 py-0.5 rounded font-mono">${t('graphQC', 'ОТК ✓')}</span>
             </div>
             <h4 class="font-bold text-white text-xs mb-1 line-clamp-2">${s.title}</h4>
             <p class="text-[10px] text-bybit-lightGray line-clamp-2 mb-2">${s.desc}</p>
@@ -3757,10 +6157,20 @@
         buildComputeShelfFixture();
       } else if (projId === 'lean_workstation') {
         buildLeanWorkstation();
+      } else if (projId === 'klt_cart') {
+        buildKLTCart();
+      } else if (projId === 'fifo_rack') {
+        buildFIFORack();
       }
 
       // Build BOM Drawer Content
       buildBOMDrawer(proj.bom);
+
+      // Build SOP Document
+      buildSOPDocument(proj);
+
+      // Build Process Graph Nodes
+      buildGraphNodes(proj);
 
       // Build SOP Document Steps
       buildSOPDocument(proj);
@@ -4157,6 +6567,107 @@
       stepGroups[5].add(gantry);
       registerScenePart("Верхняя балка светильника 1200 мм", "pipe", 5, gantry, 1200);
     }
+    function buildKLTCart() {
+      // Step 1: Base rectangular frame 800x600 mm + 4 casters
+      const b1 = createPipeMesh(new THREE.Vector3(-80, 12, 60), new THREE.Vector3(80, 12, 60), chromePipeMat);
+      const b2 = createPipeMesh(new THREE.Vector3(-80, 12, -60), new THREE.Vector3(80, 12, -60), chromePipeMat);
+      const b3 = createPipeMesh(new THREE.Vector3(-80, 12, 60), new THREE.Vector3(-80, 12, -60), chromePipeMat);
+      const b4 = createPipeMesh(new THREE.Vector3(80, 12, 60), new THREE.Vector3(80, 12, -60), chromePipeMat);
+      stepGroups[1].add(b1, b2, b3, b4);
+      registerScenePart("Рама основания 800x600 мм", "pipe", 1, b1, 800);
+
+      // 4 Castor wheels
+      const castorPositions = [[-75, 5, 55], [75, 5, 55], [-75, 5, -55], [75, 5, -55]];
+      castorPositions.forEach((pos) => {
+        const wheelGroup = new THREE.Group();
+        const wheelMesh = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 5, 16), rubberCapBlackMat);
+        wheelMesh.rotation.z = Math.PI / 2;
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(6, 8, 6), clampMetalMat);
+        bracket.position.y = 5;
+        wheelGroup.add(wheelMesh, bracket);
+        wheelGroup.position.set(pos[0], pos[1], pos[2]);
+        stepGroups[1].add(wheelGroup);
+      });
+
+      // Step 2: 4 Vertical posts (H=950mm)
+      const p1 = createPipeMesh(new THREE.Vector3(-80, 12, 60), new THREE.Vector3(-80, 160, 60), chromePipeMat);
+      const p2 = createPipeMesh(new THREE.Vector3(80, 12, 60), new THREE.Vector3(80, 160, 60), chromePipeMat);
+      const p3 = createPipeMesh(new THREE.Vector3(-80, 12, -60), new THREE.Vector3(-80, 160, -60), chromePipeMat);
+      const p4 = createPipeMesh(new THREE.Vector3(80, 12, -60), new THREE.Vector3(80, 160, -60), chromePipeMat);
+      stepGroups[2].add(p1, p2, p3, p4);
+      registerScenePart("Стойки вертикальные 950 мм", "pipe", 2, p1, 950);
+
+      // Step 3: Tier 1 shelf (Y=85)
+      const m1 = createPipeMesh(new THREE.Vector3(-80, 85, 60), new THREE.Vector3(80, 85, 60), chromePipeMat);
+      const m2 = createPipeMesh(new THREE.Vector3(-80, 85, -60), new THREE.Vector3(80, 85, -60), chromePipeMat);
+      const m3 = createPipeMesh(new THREE.Vector3(-80, 85, 60), new THREE.Vector3(-80, 85, -60), chromePipeMat);
+      const m4 = createPipeMesh(new THREE.Vector3(80, 85, 60), new THREE.Vector3(80, 85, -60), chromePipeMat);
+      stepGroups[3].add(m1, m2, m3, m4);
+      registerScenePart("Полка 1 яруса", "pipe", 3, m1, 800);
+
+      // Step 4: Tier 2 shelf (Y=155) + Push handle (Y=175)
+      const t1 = createPipeMesh(new THREE.Vector3(-80, 155, 60), new THREE.Vector3(80, 155, 60), chromePipeMat);
+      const t2 = createPipeMesh(new THREE.Vector3(-80, 155, -60), new THREE.Vector3(80, 155, -60), chromePipeMat);
+      const t3 = createPipeMesh(new THREE.Vector3(-80, 155, 60), new THREE.Vector3(-80, 155, -60), chromePipeMat);
+      const t4 = createPipeMesh(new THREE.Vector3(80, 155, 60), new THREE.Vector3(80, 155, -60), chromePipeMat);
+      const handle = createPipeMesh(new THREE.Vector3(80, 175, 45), new THREE.Vector3(105, 175, 0), chromePipeMat);
+      stepGroups[4].add(t1, t2, t3, t4, handle);
+      registerScenePart("Полка 2 яруса и ручка", "pipe", 4, t1, 800);
+
+      // Step 5: 4 KLT Euro-boxes
+      const boxGeo = new THREE.BoxGeometry(60, 25, 45);
+      const boxMat = new THREE.MeshStandardMaterial({ color: 0x1E40AF, roughness: 0.35, metalness: 0.1 });
+      const bA = new THREE.Mesh(boxGeo, boxMat); bA.position.set(-35, 98, 0);
+      const bB = new THREE.Mesh(boxGeo, boxMat); bB.position.set(35, 98, 0);
+      const bC = new THREE.Mesh(boxGeo, boxMat); bC.position.set(-35, 168, 0);
+      const bD = new THREE.Mesh(boxGeo, boxMat); bD.position.set(35, 168, 0);
+      stepGroups[5].add(bA, bB, bC, bD);
+      registerScenePart("Ящики KLT 400x300", "part", 5, bA);
+    }
+
+    function buildFIFORack() {
+      // Step 1: Base footprint frame 1000x800 mm
+      const f1 = createPipeMesh(new THREE.Vector3(-100, R_pipe, 70), new THREE.Vector3(100, R_pipe, 70), chromePipeMat);
+      const f2 = createPipeMesh(new THREE.Vector3(-100, R_pipe, -70), new THREE.Vector3(100, R_pipe, -70), chromePipeMat);
+      const f3 = createPipeMesh(new THREE.Vector3(-100, R_pipe, 70), new THREE.Vector3(-100, R_pipe, -70), chromePipeMat);
+      const f4 = createPipeMesh(new THREE.Vector3(100, R_pipe, 70), new THREE.Vector3(100, R_pipe, -70), chromePipeMat);
+      stepGroups[1].add(f1, f2, f3, f4);
+      registerScenePart("Рама основания FIFO", "pipe", 1, f1, 1000);
+
+      // Step 2: Vertical posts (Front H=130, Rear H=175 for slope)
+      const upF1 = createPipeMesh(new THREE.Vector3(-100, R_pipe, 70), new THREE.Vector3(-100, 130, 70), chromePipeMat);
+      const upF2 = createPipeMesh(new THREE.Vector3(100, R_pipe, 70), new THREE.Vector3(100, 130, 70), chromePipeMat);
+      const upR1 = createPipeMesh(new THREE.Vector3(-100, R_pipe, -70), new THREE.Vector3(-100, 175, -70), chromePipeMat);
+      const upR2 = createPipeMesh(new THREE.Vector3(100, R_pipe, -70), new THREE.Vector3(100, 175, -70), chromePipeMat);
+      stepGroups[2].add(upF1, upF2, upR1, upR2);
+      registerScenePart("Стойки стеллажа (наклон)", "pipe", 2, upF1, 1500);
+
+      // Step 3: Inclined roller track supports
+      const inc1 = createPipeMesh(new THREE.Vector3(-70, 160, -70), new THREE.Vector3(-70, 115, 70), centralPipeMat);
+      const inc2 = createPipeMesh(new THREE.Vector3(0, 160, -70), new THREE.Vector3(0, 115, 70), centralPipeMat);
+      const inc3 = createPipeMesh(new THREE.Vector3(70, 160, -70), new THREE.Vector3(70, 115, 70), centralPipeMat);
+      stepGroups[3].add(inc1, inc2, inc3);
+      registerScenePart("Рольганг гравитационный", "pipe", 3, inc1, 1200);
+
+      // Step 4: Side guide rails and end stoppers
+      const gL = createPipeMesh(new THREE.Vector3(-95, 170, -70), new THREE.Vector3(-95, 125, 70), chromePipeMat);
+      const gR = createPipeMesh(new THREE.Vector3(95, 170, -70), new THREE.Vector3(95, 125, 70), chromePipeMat);
+      const stopPipe = createPipeMesh(new THREE.Vector3(-95, 128, 70), new THREE.Vector3(95, 128, 70), centralPipeMat);
+      stepGroups[4].add(gL, gR, stopPipe);
+      registerScenePart("Направляющие и стопор", "pipe", 4, stopPipe, 800);
+
+      // Step 5: Bins flowing down the track
+      const binGeo = new THREE.BoxGeometry(45, 22, 35);
+      const binMatA = new THREE.MeshStandardMaterial({ color: 0xF7A600, roughness: 0.4 });
+      const binMatB = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.4 });
+      const b1 = new THREE.Mesh(binGeo, binMatA); b1.position.set(-35, 128, 45); b1.rotation.x = 0.32;
+      const b2 = new THREE.Mesh(binGeo, binMatB); b2.position.set(35, 128, 45); b2.rotation.x = 0.32;
+      const b3 = new THREE.Mesh(binGeo, binMatA); b3.position.set(-35, 146, -10); b3.rotation.x = 0.32;
+      const b4 = new THREE.Mesh(binGeo, binMatB); b4.position.set(35, 146, -10); b4.rotation.x = 0.32;
+      stepGroups[5].add(b1, b2, b3, b4);
+      registerScenePart("Контейнеры на рольганге", "part", 5, b1);
+    }
+
 
     function createPipeMesh(p1, p2, mat) {
       const v = new THREE.Vector3().subVectors(p2, p1);
@@ -4812,6 +7323,7 @@
     }
 
     function openLibraryModal() {
+      renderLibraryGrid();
       document.getElementById('modalLibrary').classList.remove('hidden');
     }
 
@@ -4867,6 +7379,13 @@
       if (menu && !menu.classList.contains('hidden')) {
         if (!menu.contains(e.target) && !btn.contains(e.target)) {
           menu.classList.add('hidden');
+        }
+      }
+      const langMenu = document.getElementById('dropdownLangMenu');
+      const langBtn = document.getElementById('btnLangToggle');
+      if (langMenu && !langMenu.classList.contains('hidden')) {
+        if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) {
+          langMenu.classList.add('hidden');
         }
       }
     });
