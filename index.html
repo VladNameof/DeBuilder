@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>DeBuilder — Платформа 3D-инструкций и сборок</title>
+  <title data-i18n="appTitle">DeBuilder — Платформа 3D-инструкций и сборок</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js + OrbitControls + TransformControls -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -168,12 +168,12 @@
       <div class="h-4 w-[1px] bg-bybit-border hidden lg:block"></div>
 
       <!-- Library of Assemblies Button -->
-      <button onclick="openLibraryModal()" title="Библиотека сборок и инструкций" class="hidden lg:flex px-2.5 py-1 rounded-md bg-bybit-card/70 hover:bg-slate-800 text-xs text-slate-200 border border-bybit-border/70 transition items-center gap-1.5 active-scale">
+      <button onclick="openLibraryModal()" title="Библиотека сборок и инструкций" data-i18n-title="tooltipLibrary" class="hidden lg:flex px-2.5 py-1 rounded-md bg-bybit-card/70 hover:bg-slate-800 text-xs text-slate-200 border border-bybit-border/70 transition items-center gap-1.5 active-scale">
         <span>📚</span> <span data-i18n="btnLibrary" class="hidden md:inline text-[11px] font-semibold">Библиотека</span>
       </button>
 
       <!-- Toggle 3D Dimensions Button -->
-      <button onclick="toggleDimensions()" id="btnDims" title="Показать/скрыть 3D размеры (D)" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-gold border border-bybit-gold/40 transition items-center gap-1">
+      <button onclick="toggleDimensions()" id="btnDims" title="Показать/скрыть 3D размеры (D)" data-i18n-title="tooltipDims" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-gold border border-bybit-gold/40 transition items-center gap-1">
         <span>📏</span> <span data-i18n="btnDims" class="text-[11px]">Размеры</span>
       </button>
 
@@ -262,10 +262,10 @@
       <button onclick="setCameraPreset('top')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
         <span data-i18n="camTop">Верх</span>
       </button>
-      <button onclick="setCameraPreset('stickers')" id="btnCamStickers" class="glass-panel px-1.5 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-bybit-gold hover:border-bybit-gold transition active-scale hidden sm:inline-block" title="Фокус на зону 3 наклеек">
+      <button onclick="setCameraPreset('stickers')" id="btnCamStickers" data-i18n-title="tooltipCamStickers" class="glass-panel px-1.5 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-bybit-gold hover:border-bybit-gold transition active-scale hidden sm:inline-block" title="Фокус на зону 3 наклеек">
         🏷️
       </button>
-      <button onclick="resetCamera()" title="Сброс камеры" class="glass-panel px-2 py-1 rounded-lg text-[11px] md:text-xs text-bybit-gray hover:text-white active-scale">
+      <button onclick="resetCamera()" title="Сброс камеры" data-i18n-title="tooltipCamReset" class="glass-panel px-2 py-1 rounded-lg text-[11px] md:text-xs text-bybit-gray hover:text-white active-scale">
         ⟲
       </button>
 
@@ -287,53 +287,53 @@
     <!-- ======================================================== -->
     <div id="transformGizmoToolbar" class="hidden absolute top-12 md:top-4 left-1/2 transform -translate-x-1/2 z-20 glass-panel rounded-xl px-2 py-1 md:px-2.5 md:py-1.5 flex items-center gap-1 md:gap-1.5 shadow-2xl text-[11px] md:text-xs max-w-[96vw] overflow-x-auto custom-scroll">
       <!-- Mode Selection -->
-      <button onclick="setGizmoMode('translate')" id="btnGizmoTranslate" class="px-2 py-1 rounded bg-bybit-gold text-bybit-black font-bold flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Перемещение детали по осям X/Y/Z (Клавиша W или T)">
+      <button onclick="setGizmoMode('translate')" id="btnGizmoTranslate" class="px-2 py-1 rounded bg-bybit-gold text-bybit-black font-bold flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Перемещение детали по осям X/Y/Z (Клавиша W или T)" data-i18n-title="tooltipTranslate">
         <span>✥</span> <span class="hidden md:inline" data-i18n="gizmoTranslate">Сдвиг</span>
       </button>
-      <button onclick="setGizmoMode('rotate')" id="btnGizmoRotate" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Вращение детали по осям (Клавиша E или R)">
+      <button onclick="setGizmoMode('rotate')" id="btnGizmoRotate" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Вращение детали по осям (Клавиша E или R)" data-i18n-title="tooltipRotate">
         <span>⟳</span> <span class="hidden md:inline" data-i18n="gizmoRotate">Поворот</span>
       </button>
-      <button onclick="setGizmoMode('scale')" id="btnGizmoScale" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Масштабирование длины (Клавиша S)">
+      <button onclick="setGizmoMode('scale')" id="btnGizmoScale" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Масштабирование длины (Клавиша S)" data-i18n-title="tooltipScale">
         <span>⤢</span> <span class="hidden md:inline" data-i18n="gizmoScale">Размер</span>
       </button>
 
       <div class="h-4 w-[1px] bg-bybit-border mx-0.5 flex-shrink-0"></div>
 
       <!-- Coord Space: World vs Local -->
-      <button onclick="toggleGizmoSpace()" id="btnGizmoSpace" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0" title="Система координат: Мировая / Локальная (Клавиша Q)">
+      <button onclick="toggleGizmoSpace()" id="btnGizmoSpace" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0" title="Система координат: Мировая / Локальная (Клавиша Q)" data-i18n-title="tooltipSpace">
         <span data-i18n="gizmoWorld">🌐 Мир</span>
       </button>
 
       <!-- Snapping Toggle -->
-      <button onclick="toggleGizmoSnap()" id="btnGizmoSnap" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 font-mono text-[10px] flex-shrink-0" title="Привязка к шагу сетки 10 мм / 15°">
+      <button onclick="toggleGizmoSnap()" id="btnGizmoSnap" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 font-mono text-[10px] flex-shrink-0" title="Привязка к шагу сетки 10 мм / 15°" data-i18n-title="tooltipSnap">
         ▦ 10мм
       </button>
 
       <!-- Smart 3D Magnet Toggle -->
-      <button onclick="toggleSmartMagnet()" id="btnSmartMagnet" class="px-2 py-1 rounded bg-bybit-green/15 text-bybit-green border border-bybit-green/40 font-mono text-[10px] flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Умное 3D-примагничивание деталей к узлам и торцам (Клавиша M)">
+      <button onclick="toggleSmartMagnet()" id="btnSmartMagnet" class="px-2 py-1 rounded bg-bybit-green/15 text-bybit-green border border-bybit-green/40 font-mono text-[10px] flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Умное 3D-примагничивание деталей к узлам и торцам (Клавиша M)" data-i18n-title="tooltipMagnet">
         <span>🧲</span> <span id="btnSmartMagnetText" data-i18n="gizmoMagnet">Магнит</span>
       </button>
-      <button onclick="cycleMagnetRadius()" id="btnMagnetRadius" class="px-1.5 py-1 rounded bg-bybit-card hover:bg-slate-800 text-bybit-green/80 font-mono text-[9px] flex-shrink-0" title="Изменить радиус притяжения (15мм / 35мм / 60мм)">
+      <button onclick="cycleMagnetRadius()" id="btnMagnetRadius" class="px-1.5 py-1 rounded bg-bybit-card hover:bg-slate-800 text-bybit-green/80 font-mono text-[9px] flex-shrink-0" title="Изменить радиус притяжения (15мм / 35мм / 60мм)" data-i18n-title="tooltipMagnetRadius">
         ±35
       </button>
 
       <!-- Floor Grid Toggle -->
-      <button onclick="toggleGridFloor()" id="btnGridToggle" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0 hidden sm:inline-block" title="Скрыть / показать сетку пола">
+      <button onclick="toggleGridFloor()" id="btnGridToggle" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0 hidden sm:inline-block" title="Скрыть / показать сетку пола" data-i18n-title="tooltipFloor">
         <span data-i18n="gizmoFloor">Пол</span>
       </button>
 
       <div class="h-4 w-[1px] bg-bybit-border mx-0.5 flex-shrink-0"></div>
 
       <!-- Undo / Redo -->
-      <button onclick="undo()" id="btnUndo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30 flex-shrink-0" title="Отменить (Ctrl+Z)">
+      <button onclick="undo()" id="btnUndo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30 flex-shrink-0" title="Отменить (Ctrl+Z)" data-i18n-title="tooltipUndo">
         ↩
       </button>
-      <button onclick="redo()" id="btnRedo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30 flex-shrink-0" title="Повторить (Ctrl+Y)">
+      <button onclick="redo()" id="btnRedo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30 flex-shrink-0" title="Повторить (Ctrl+Y)" data-i18n-title="tooltipRedo">
         ↪
       </button>
 
       <!-- Focus on Selected -->
-      <button onclick="focusSelectedPart()" class="p-1 rounded hover:bg-slate-700 text-bybit-gold flex-shrink-0" title="Сфокусировать камеру на выбранной детали (F)">
+      <button onclick="focusSelectedPart()" class="p-1 rounded hover:bg-slate-700 text-bybit-gold flex-shrink-0" title="Сфокусировать камеру на выбранной детали (F)" data-i18n-title="tooltipFocus">
         🎯
       </button>
     </div>
@@ -375,11 +375,11 @@
 
         <!-- 5 Category Pills -->
         <div class="grid grid-cols-5 gap-1 text-[10px] bg-bybit-black/60 p-1 rounded-lg border border-bybit-border/60">
-          <button onclick="setPaletteTab('pipes')" id="tabPipes" data-i18n="tabPipes" data-i18n-title="tooltipTabPipes" class="py-1 rounded bg-bybit-gold text-bybit-black font-bold text-center transition" title="Трубы Ø28 мм">Трубы</button>
-          <button onclick="setPaletteTab('joints')" id="tabJoints" data-i18n="tabJoints" data-i18n-title="tooltipTabJoints" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Зажимы HJ">Узлы</button>
-          <button onclick="setPaletteTab('hardware')" id="tabHardware" data-i18n="tabHardware" data-i18n-title="tooltipTabHardware" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Опоры, колеса, заглушки">Опоры</button>
-          <button onclick="setPaletteTab('surfaces')" id="tabSurfaces" data-i18n="tabSurfaces" data-i18n-title="tooltipTabSurfaces" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="Настилы, полки, ящики">Настилы</button>
-          <button onclick="setPaletteTab('callouts')" id="tabCallouts" data-i18n="tabCallouts" data-i18n-title="tooltipTabCallouts" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" title="3D-выноски и замеры">Инфо</button>
+          <button onclick="setPaletteTab('pipes')" id="tabPipes" data-i18n="tabPipes" data-i18n-title="tooltipTabPipes" class="py-1 rounded bg-bybit-gold text-bybit-black font-bold text-center transition" data-i18n="tabPipes" data-i18n-title="tooltipTabPipes" title="Трубы Ø28 мм">Трубы</button>
+          <button onclick="setPaletteTab('joints')" id="tabJoints" data-i18n="tabJoints" data-i18n-title="tooltipTabJoints" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" data-i18n="tabJoints" data-i18n-title="tooltipTabJoints" title="Зажимы HJ">Узлы</button>
+          <button onclick="setPaletteTab('hardware')" id="tabHardware" data-i18n="tabHardware" data-i18n-title="tooltipTabHardware" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" data-i18n="tabHardware" data-i18n-title="tooltipTabHardware" title="Опоры, колеса, заглушки">Опоры</button>
+          <button onclick="setPaletteTab('surfaces')" id="tabSurfaces" data-i18n="tabSurfaces" data-i18n-title="tooltipTabSurfaces" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" data-i18n="tabSurfaces" data-i18n-title="tooltipTabSurfaces" title="Настилы, полки, ящики">Настилы</button>
+          <button onclick="setPaletteTab('callouts')" id="tabCallouts" data-i18n="tabCallouts" data-i18n-title="tooltipTabCallouts" class="py-1 rounded text-bybit-gray hover:text-white font-medium text-center transition" data-i18n="tabCallouts" data-i18n-title="tooltipTabCallouts" title="3D-выноски и замеры">Инфо</button>
         </div>
 
         <!-- Auto-Magnetic Attachment Checkbox -->
@@ -401,7 +401,7 @@
         
         <!-- Length presets -->
         <div>
-          <label class="text-[10px] text-bybit-gray block mb-1">Стандартная длина заготовки (мм):</label>
+          <label class="text-[10px] text-bybit-gray block mb-1" data-i18n="cadStdPipeLen">Стандартная длина заготовки (мм):</label>
           <div class="grid grid-cols-4 gap-1 text-[10px]">
             <button onclick="setQuickPipeLen(100)" class="p-1 rounded bg-bybit-card hover:bg-slate-700 text-slate-300 border border-bybit-border text-center">100</button>
             <button onclick="setQuickPipeLen(200)" class="p-1 rounded bg-bybit-card hover:bg-slate-700 text-slate-300 border border-bybit-border text-center">200</button>
@@ -418,7 +418,7 @@
 
         <!-- Axis & Direction -->
         <div>
-          <label class="text-[10px] text-bybit-gray block mb-1">Ориентация в пространстве:</label>
+          <label class="text-[10px] text-bybit-gray block mb-1" data-i18n="cadOrientation">Ориентация в пространстве:</label>
           <div class="flex items-center gap-1 text-[10px]">
             <button onclick="setPipeAxis('x')" id="btnAxisX" class="flex-1 py-1 rounded bg-bybit-gold text-bybit-black font-bold border border-bybit-gold">↔ X</button>
             <button onclick="setPipeAxis('y')" id="btnAxisY" class="flex-1 py-1 rounded bg-bybit-card text-slate-300 border border-bybit-border font-medium">↕ Y</button>
@@ -428,14 +428,14 @@
 
         <!-- Color Finishes -->
         <div>
-          <label class="text-[10px] text-bybit-gray block mb-1">Покрытие и цвет трубы:</label>
+          <label class="text-[10px] text-bybit-gray block mb-1" data-i18n="cadFinishColor">Покрытие и цвет трубы:</label>
           <div class="grid grid-cols-3 gap-1 text-[10px]">
-            <button onclick="setPipeColor('burgundy')" id="btnColBurgundy" class="py-1 rounded bg-red-950 border border-red-600 text-white font-bold text-center">Бордо</button>
-            <button onclick="setPipeColor('chrome')" id="btnColChrome" class="py-1 rounded bg-slate-700 border border-slate-500 text-slate-200 font-medium text-center">Сталь</button>
-            <button onclick="setPipeColor('black')" id="btnColBlack" class="py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 font-medium text-center">ESD Черн.</button>
-            <button onclick="setPipeColor('blue')" id="btnColBlue" class="py-1 rounded bg-blue-900 border border-blue-600 text-blue-200 font-medium text-center">Синий</button>
-            <button onclick="setPipeColor('yellow')" id="btnColYellow" class="py-1 rounded bg-amber-900 border border-amber-500 text-amber-200 font-medium text-center">Желтый</button>
-            <button onclick="setPipeColor('white')" id="btnColWhite" class="py-1 rounded bg-slate-100 border border-slate-300 text-slate-900 font-bold text-center">Белый</button>
+            <button onclick="setPipeColor('burgundy')" id="btnColBurgundy" data-i18n="colBurgundy" class="py-1 rounded bg-red-950 border border-red-600 text-white font-bold text-center">Бордо</button>
+            <button onclick="setPipeColor('chrome')" id="btnColChrome" data-i18n="colChrome" class="py-1 rounded bg-slate-700 border border-slate-500 text-slate-200 font-medium text-center">Сталь</button>
+            <button onclick="setPipeColor('black')" id="btnColBlack" data-i18n="colBlack" class="py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 font-medium text-center">ESD Черн.</button>
+            <button onclick="setPipeColor('blue')" id="btnColBlue" data-i18n="colBlue" class="py-1 rounded bg-blue-900 border border-blue-600 text-blue-200 font-medium text-center">Синий</button>
+            <button onclick="setPipeColor('yellow')" id="btnColYellow" data-i18n="colYellow" class="py-1 rounded bg-amber-900 border border-amber-500 text-amber-200 font-medium text-center">Желтый</button>
+            <button onclick="setPipeColor('white')" id="btnColWhite" data-i18n="colWhite" class="py-1 rounded bg-slate-100 border border-slate-300 text-slate-900 font-bold text-center">Белый</button>
           </div>
         </div>
 
@@ -450,36 +450,36 @@
         <div class="space-y-1.5 text-xs">
           <button onclick="spawnCustomClamp('hj1')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Узел HJ-1 (Т-стык / 90°)</div>
-              <div class="text-[9px] text-bybit-gray">2 полухомута + M6 болт с пазом</div>
+              <div class="font-bold text-slate-200" data-i18n="hj1Title">Узел HJ-1 (Т-стык / 90°)</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="hj1Sub">2 полухомута + M6 болт с пазом</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomClamp('hj2')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Узел HJ-2 (3D-угол трех труб)</div>
-              <div class="text-[9px] text-bybit-gray">Сферический апекс + 2 болта в пазы</div>
+              <div class="font-bold text-slate-200" data-i18n="hj2Title">Узел HJ-2 (3D-угол трех труб)</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="hj2Sub">Сферический апекс + 2 болта в пазы</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomClamp('hj3')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Узел HJ-3 (Крестовой 4-лучевой)</div>
-              <div class="text-[9px] text-bybit-gray">Перекрестье двух труб под 90°</div>
+              <div class="font-bold text-slate-200" data-i18n="hj3Title">Узел HJ-3 (Крестовой 4-лучевой)</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="hj3Sub">Перекрестье двух труб под 90°</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomClamp('hj4')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Узел HJ-4 (Параллельный двойной)</div>
-              <div class="text-[9px] text-bybit-gray">Связка двух параллельных труб</div>
+              <div class="font-bold text-slate-200" data-i18n="hj4Title">Узел HJ-4 (Параллельный двойной)</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="hj4Sub">Связка двух параллельных труб</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomClamp('hj7')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Узел HJ-7 (Односторонний шарнир)</div>
-              <div class="text-[9px] text-bybit-gray">Поворотный кронштейн свободного угла</div>
+              <div class="font-bold text-slate-200" data-i18n="hj7Title">Узел HJ-7 (Односторонний шарнир)</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="hj7Sub">Поворотный кронштейн свободного угла</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
@@ -492,36 +492,36 @@
         <div class="space-y-1.5 text-xs">
           <button onclick="spawnCustomHardware('cap_red')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-red-400">Красная заглушка Ø28 мм</div>
-              <div class="text-[9px] text-bybit-gray">Мягкая резина для стопоров</div>
+              <div class="font-bold text-red-400" data-i18n="capRedTitle">Красная заглушка Ø28 мм</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="capRedSub">Мягкая резина для стопоров</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomHardware('cap_black')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-300">Черная заглушка ESD Ø28 мм</div>
-              <div class="text-[9px] text-bybit-gray">Антистатический пластик торцов</div>
+              <div class="font-bold text-slate-300" data-i18n="capBlackTitle">Черная заглушка ESD Ø28 мм</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="capBlackSub">Антистатический пластик торцов</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomHardware('foot_m12')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Опора регулируемая M12</div>
-              <div class="text-[9px] text-bybit-gray">Резьбовой шток + круглая пятка</div>
+              <div class="font-bold text-slate-200" data-i18n="footM12Title">Опора регулируемая M12</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="footM12Sub">Резьбовой шток + круглая пятка</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomHardware('caster_wheel')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Поворотное колесо Ø75 мм</div>
-              <div class="text-[9px] text-bybit-gray">Ролик со стопорным тормозом</div>
+              <div class="font-bold text-slate-200" data-i18n="wheelTitle">Поворотное колесо Ø75 мм</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="wheelSub">Ролик со стопорным тормозом</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomHardware('roller_track')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-200">Роликовый трек (рольганг) 400 мм</div>
-              <div class="text-[9px] text-bybit-gray">Гравитационная направляющая FIFO</div>
+              <div class="font-bold text-slate-200" data-i18n="rollerTitle">Роликовый трек (рольганг) 400 мм</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="rollerSub">Гравитационная направляющая FIFO</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
@@ -534,36 +534,36 @@
         <div class="space-y-1.5 text-xs">
           <button onclick="spawnCustomSurface('wood')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-amber-500">Плита ДСП 16 мм</div>
-              <div class="text-[9px] text-bybit-gray">700 × 550 мм опорное ложе</div>
+              <div class="font-bold text-amber-500" data-i18n="woodTitle">Плита ДСП 16 мм</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="woodSub">700 × 550 мм опорное ложе</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomSurface('rubber')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-300">Резиновый коврик ТМКЩ 3 мм</div>
-              <div class="text-[9px] text-bybit-gray">Антискользящий демпфер</div>
+              <div class="font-bold text-slate-300" data-i18n="rubberTitle">Резиновый коврик ТМКЩ 3 мм</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="rubberSub">Антискользящий демпфер</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomSurface('shelf')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-slate-100">Шасси Compute Shelf</div>
-              <div class="text-[9px] text-bybit-gray">Перфорация, сетка, 3 наклейки</div>
+              <div class="font-bold text-slate-100" data-i18n="shelfTitle">Шасси Compute Shelf</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="shelfSub">Перфорация, сетка, 3 наклейки</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomSurface('klt_bin')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-blue-400">Пластиковый бокс KLT</div>
-              <div class="text-[9px] text-bybit-gray">Лоток для метизов и инструмента</div>
+              <div class="font-bold text-blue-400" data-i18n="kltTitle">Пластиковый бокс KLT</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="kltSub">Лоток для метизов и инструмента</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
           <button onclick="spawnCustomSurface('sop_clipboard')" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
             <div>
-              <div class="font-bold text-amber-200">Планшет SOP А4 на трубу</div>
-              <div class="text-[9px] text-bybit-gray">Клипборд с картой регламента</div>
+              <div class="font-bold text-amber-200" data-i18n="clipboardTitle">Планшет SOP А4 на трубу</div>
+              <div class="text-[9px] text-bybit-gray" data-i18n="clipboardSub">Клипборд с картой регламента</div>
             </div>
             <span class="text-xs text-bybit-gold font-bold">➕</span>
           </button>
@@ -574,26 +574,26 @@
       <div id="paneCallouts" class="hidden space-y-2.5 text-xs">
         <span data-i18n="cadCalloutsSection" class="text-[11px] font-bold text-bybit-gold uppercase tracking-wider block">5. 3D-Выноски и измеритель:</span>
         <p class="text-[10px] text-bybit-gray leading-relaxed">
-          Добавляйте 3D-указатели с технологическими требованиями к конкретным деталям сборки:
+          <span data-i18n="calloutsDesc">Добавляйте 3D-указатели с технологическими требованиями к конкретным деталям сборки:</span>
         </p>
         <button onclick="add3DCalloutPrompt()" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
           <div>
-            <div class="font-bold text-bybit-gold">💬 Добавить 3D-выноску</div>
-            <div class="text-[9px] text-bybit-gray">Текст регламента к выделенной детали</div>
+            <div class="font-bold text-bybit-gold" data-i18n="btnAddCallout">💬 Добавить 3D-выноску</div>
+            <div class="text-[9px] text-bybit-gray" data-i18n="btnAddCalloutSub">Текст регламента к выделенной детали</div>
           </div>
           <span>➕</span>
         </button>
         <button onclick="toggleGridFloor()" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
           <div>
-            <div class="font-bold text-slate-200">▦ Сетка пола (1000×1000 мм)</div>
-            <div class="text-[9px] text-bybit-gray">Включить / скрыть координатную сетку</div>
+            <div class="font-bold text-slate-200" data-i18n="btnFloorGrid">▦ Сетка пола (1000×1000 мм)</div>
+            <div class="text-[9px] text-bybit-gray" data-i18n="btnFloorGridSub">Включить / скрыть координатную сетку</div>
           </div>
           <span>👁️</span>
         </button>
         <button onclick="resetAllExplode()" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-left hover:border-bybit-gold transition flex items-center justify-between">
           <div>
-            <div class="font-bold text-slate-200">💥 Сбросить разнесение (Взрыв)</div>
-            <div class="text-[9px] text-bybit-gray">Вернуть детали в исходное CAD-положение</div>
+            <div class="font-bold text-slate-200" data-i18n="btnResetExplode">💥 Сбросить разнесение (Взрыв)</div>
+            <div class="text-[9px] text-bybit-gray" data-i18n="btnResetExplodeSub">Вернуть детали в исходное CAD-положение</div>
           </div>
           <span>⟲</span>
         </button>
@@ -650,13 +650,13 @@
           <div id="cardEditModeContent" class="hidden space-y-2">
             <!-- Step Operations Toolbar -->
             <div class="p-1.5 rounded-lg bg-bybit-black/60 border border-bybit-border flex items-center justify-between text-[10px]">
-              <span class="text-bybit-gray font-bold">Шаг:</span>
+              <span class="text-bybit-gray font-bold" data-i18n="stepOpLabel">Шаг:</span>
               <div class="flex items-center gap-1">
-                <button onclick="moveCurrentStep(-1)" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white" title="Сдвинуть шаг левее в последовательности">◀ Сдвиг</button>
-                <button onclick="moveCurrentStep(1)" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white" title="Сдвинуть шаг правее в последовательности">Сдвиг ▶</button>
-                <button onclick="duplicateCurrentStep()" class="px-1.5 py-0.5 rounded bg-slate-800 text-bybit-gold hover:text-white" title="Дублировать этот шаг">📋 Копия</button>
-                <button onclick="addNewStep()" class="px-1.5 py-0.5 rounded bg-bybit-gold text-bybit-black font-bold" title="Добавить новый шаг">➕ Новый</button>
-                <button onclick="deleteCurrentStep()" class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500/40" title="Удалить шаг">🗑️</button>
+                <button onclick="moveCurrentStep(-1)" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white" title="Сдвинуть шаг левее в последовательности" data-i18n="btnShiftLeft">◀ Сдвиг</button>
+                <button onclick="moveCurrentStep(1)" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white" title="Сдвинуть шаг правее в последовательности" data-i18n="btnShiftRight">Сдвиг ▶</button>
+                <button onclick="duplicateCurrentStep()" class="px-1.5 py-0.5 rounded bg-slate-800 text-bybit-gold hover:text-white" title="Дублировать этот шаг" data-i18n="btnDuplicateStep">📋 Копия</button>
+                <button onclick="addNewStep()" class="px-1.5 py-0.5 rounded bg-bybit-gold text-bybit-black font-bold" title="Добавить новый шаг" data-i18n="btnNewStep">➕ Новый</button>
+                <button onclick="deleteCurrentStep()" class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 hover:bg-red-500/40" title="Удалить шаг" data-i18n="btnDeleteStep">🗑️</button>
               </div>
             </div>
 
@@ -674,11 +674,11 @@
               <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1">Инструмент и оснастка этапа:</label>
               <div class="grid grid-cols-3 gap-1 text-[9px]">
                 <button onclick="setStepTool('HEX 5mm')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🔩 HEX 5mm</button>
-                <button onclick="setStepTool('PH2 бита')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🪛 PH2 бита</button>
-                <button onclick="setStepTool('Ключ 10мм')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🔧 Ключ 10</button>
-                <button onclick="setStepTool('Молоток')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🔨 Молоток</button>
-                <button onclick="setStepTool('Рулетка')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">📏 Рулетка</button>
-                <button onclick="setStepTool('Уровень')" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">📐 Уровень</button>
+                <button onclick="setStepTool('ph2')" data-i18n="toolPH2" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🪛 PH2 бита</button>
+                <button onclick="setStepTool('wrench10')" data-i18n="toolWrench10" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🔧 Ключ 10</button>
+                <button onclick="setStepTool('hammer')" data-i18n="toolHammer" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">🔨 Молоток</button>
+                <button onclick="setStepTool('tape')" data-i18n="toolTape" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">📏 Рулетка</button>
+                <button onclick="setStepTool('level')" data-i18n="toolLevel" class="py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-bybit-border">📐 Уровень</button>
               </div>
             </div>
           </div>
@@ -688,7 +688,7 @@
             <div class="flex items-center gap-2">
               <span class="text-base">🔩</span>
               <div>
-                <div class="text-[10px] text-bybit-gray uppercase tracking-wider">Момент затяжки:</div>
+                <div class="text-[10px] text-bybit-gray uppercase tracking-wider" data-i18n="torqueLabel">Момент затяжки:</div>
                 <div id="stepCardTorque" class="font-mono font-bold text-bybit-gold text-xs">9.8 Н·м (HEX 5mm)</div>
               </div>
             </div>
@@ -704,8 +704,8 @@
           <!-- Step Parts List -->
           <div>
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-semibold">Детали этапа:</span>
-              <span id="editHintClick3D" class="hidden text-[10px] text-bybit-gold">💡 Кликните деталь в 3D</span>
+              <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-semibold" data-i18n="partsListHeader">Детали этапа:</span>
+              <span id="editHintClick3D" data-i18n="editHintClick3D" class="hidden text-[10px] text-bybit-gold">💡 Кликните деталь в 3D</span>
             </div>
             <div id="stepCardParts" class="space-y-1 text-[11px] text-slate-300 max-h-40 overflow-y-auto custom-scroll pr-1">
               <!-- Dynamically populated with delete buttons in edit mode -->
@@ -717,7 +717,7 @@
             <button onclick="captureStepView()" class="hover:text-bybit-gold flex items-center gap-1 transition active-scale font-semibold" title="Сохранить текущую позицию камеры для этого шага">
               <span>📸</span> <span data-i18n="captureAngleBtn">Зафиксировать ракурс</span>
             </button>
-            <span id="editSaveHint" class="hidden text-bybit-green font-mono">Автосохранение</span>
+            <span id="editSaveHint" data-i18n="autoSaveHint" class="hidden text-bybit-green font-mono">Автосохранение</span>
           </div>
         </div>
       </div>
@@ -727,7 +727,7 @@
         <div class="flex items-center justify-between pb-2 border-b border-bybit-border/60">
           <div class="flex items-center gap-2">
             <span class="text-base">🎯</span>
-            <span class="font-bold text-bybit-gold uppercase tracking-wider text-[11px]">Выбранный элемент</span>
+            <span class="font-bold text-bybit-gold uppercase tracking-wider text-[11px]" data-i18n="selectedPartTitle">Выбранный элемент</span>
           </div>
           <button onclick="deselectPart()" class="text-bybit-gray hover:text-white text-xs px-1.5 py-0.5 rounded bg-bybit-card">
             ✕ Закрыть
@@ -736,26 +736,26 @@
 
         <div class="space-y-2.5">
           <div>
-            <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1">Название элемента:</label>
+            <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1" data-i18n="partNameLabel">Название элемента:</label>
             <input type="text" id="selectedPartName" oninput="onSelectedPartNameChange(this.value)" class="w-full bg-bybit-black text-xs px-2.5 py-1.5 rounded border border-bybit-border text-white font-semibold focus:outline-none focus:border-bybit-gold">
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1">Привязка к шагу:</label>
+              <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1" data-i18n="partStepLabel">Привязка к шагу:</label>
               <select id="selectedPartStepSelect" onchange="onSelectedPartStepChange(this.value)" class="w-full bg-bybit-black text-xs px-2 py-1.5 rounded border border-bybit-border text-bybit-gold font-bold">
                 <!-- Dynamically filled -->
               </select>
             </div>
             <div>
-              <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1">Длина (если труба):</label>
+              <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1" data-i18n="partLengthLabel">Длина (если труба):</label>
               <input type="number" id="selectedPartLength" oninput="onSelectedPartLengthChange(this.value)" class="w-full bg-bybit-black text-xs px-2 py-1.5 rounded border border-bybit-border text-slate-200 font-mono">
             </div>
           </div>
 
           <!-- Color / Finish Changer -->
           <div id="selectedPartColorRow">
-            <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1">Цвет / Покрытие детали:</label>
+            <label class="text-[10px] text-bybit-gray uppercase tracking-wider block mb-1" data-i18n="partColorLabel">Цвет / Покрытие детали:</label>
             <div class="grid grid-cols-6 gap-1">
               <button onclick="changeSelectedPartColor('burgundy')" class="h-5 rounded bg-[#82182B] border border-red-500 hover:scale-105 transition" title="Бордовый"></button>
               <button onclick="changeSelectedPartColor('chrome')" class="h-5 rounded bg-[#CBD5E1] border border-slate-400 hover:scale-105 transition" title="Хром / Сталь"></button>
@@ -769,10 +769,10 @@
           <!-- Position Coordinates & Nudge -->
           <div class="p-2.5 rounded-xl bg-bybit-black/60 border border-bybit-border/60 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-semibold">Позиция детали (мм):</span>
+              <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-semibold" data-i18n="partPosLabel">Позиция детали (мм):</span>
               <div class="flex gap-1.5 text-[9px]">
-                <button onclick="nudgeSelectedToFloor()" class="text-bybit-gold hover:underline" title="Опустить на уровень пола Y=0">На пол</button>
-                <button onclick="centerSelectedPart()" class="text-slate-400 hover:text-white" title="Центрировать по X и Z">Центр</button>
+                <button onclick="nudgeSelectedToFloor()" data-i18n="nudgeFloor" class="text-bybit-gold hover:underline" title="Опустить на уровень пола Y=0">На пол</button>
+                <button onclick="centerSelectedPart()" data-i18n="nudgeCenter" class="text-slate-400 hover:text-white" title="Центрировать по X и Z">Центр</button>
               </div>
             </div>
             
@@ -811,7 +811,7 @@
 
             <!-- Rotation 90 degrees -->
             <div class="flex items-center justify-between text-[10px] pt-1.5 border-t border-bybit-border/40">
-              <span class="text-bybit-gray">Поворот 90°:</span>
+              <span class="text-bybit-gray" data-i18n="rotate90Label">Поворот 90°:</span>
               <div class="flex gap-1">
                 <button onclick="rotateSelected('x')" class="px-2 py-0.5 rounded bg-bybit-card hover:bg-slate-700 text-slate-200 border border-bybit-border active-scale">⟲ X</button>
                 <button onclick="rotateSelected('y')" class="px-2 py-0.5 rounded bg-bybit-card hover:bg-slate-700 text-slate-200 border border-bybit-border active-scale">⟲ Y</button>
@@ -824,28 +824,28 @@
           <div class="p-2.5 rounded-xl bg-bybit-black/60 border border-bybit-green/40 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[10px] text-bybit-green uppercase tracking-wider font-bold flex items-center gap-1">
-                <span>🧲</span> <span>Магнитная сборка деталей:</span>
+                <span>🧲</span> <span data-i18n="magneticPanelTitle">Магнитная сборка деталей:</span>
               </span>
               <button onclick="startInteractiveMagneticPick()" id="btnPickMagnet" class="text-[9px] bg-bybit-green/20 hover:bg-bybit-green/30 text-bybit-green px-2 py-0.5 rounded border border-bybit-green/40 font-bold active-scale transition" title="Кликните любую деталь в 3D, чтобы примагнититься к ней">
-                🎯 Выбрать цель
+                <span data-i18n="btnPickMagnet">🎯 Выбрать цель</span>
               </button>
             </div>
             
             <div class="grid grid-cols-2 gap-1.5 text-[9px]">
               <button onclick="snapSelectedPipeEndToEnd()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Стыковать торец к торцу (продолжение трубы или угол 90°)">
-                <div class="font-bold text-bybit-green">Торцом к торцу</div>
+                <div class="font-bold text-bybit-green" data-i18n="btnSnapEndToEnd">Торцом к торцу</div>
                 <div data-i18n="btnSnapEndToEndSub" class="text-[8px] text-slate-400">Удлинение / Угол 90°</div>
               </button>
               <button onclick="snapSelectedPipeTJunction()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Пристыковать торец к боковой стенке трубы под 90° (Т-стык)">
-                <div class="font-bold text-bybit-green">Т-образный стык</div>
+                <div class="font-bold text-bybit-green" data-i18n="btnSnapTJunction">Т-образный стык</div>
                 <div data-i18n="btnSnapTJunctionSub" class="text-[8px] text-slate-400">Перпендикулярно оси</div>
               </button>
               <button onclick="snapSelectedToPipeAxis()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Посадить хомут/узел/заглушку прямо на трубу">
-                <div class="font-bold text-bybit-gold">Посадить на трубу</div>
+                <div class="font-bold text-bybit-gold" data-i18n="btnSnapToAxis">Посадить на трубу</div>
                 <div data-i18n="btnSnapToAxisSub" class="text-[8px] text-slate-400">Узлы HJ и хомуты</div>
               </button>
               <button onclick="snapSelectedAsBottomSupport()" class="p-1.5 rounded bg-bybit-card hover:bg-slate-800 border border-bybit-border hover:border-bybit-green text-slate-200 font-medium transition active-scale text-left" title="Примагнитить колесо или опору М12 к нижнему срезу стойки">
-                <div class="font-bold text-amber-400">Опора снизу</div>
+                <div class="font-bold text-amber-400" data-i18n="btnSnapBottom">Опора снизу</div>
                 <div data-i18n="btnSnapBottomSub" class="text-[8px] text-slate-400">Колеса / Ножки M12</div>
               </button>
             </div>
@@ -862,16 +862,16 @@
 
           <!-- Actions: Duplicate, Focus, Callout, Delete -->
           <div class="pt-1 grid grid-cols-2 gap-1.5 text-xs">
-            <button onclick="duplicateSelectedPart()" class="py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-slate-200 font-semibold transition active-scale flex items-center justify-center gap-1" title="Дублировать деталь (Ctrl+D)">
+            <button onclick="duplicateSelectedPart()" class="py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-slate-200 font-semibold transition active-scale flex items-center justify-center gap-1" title="Дублировать деталь (Ctrl+D)" data-i18n-title="btnPartCopy">
               <span>📋</span> <span data-i18n="btnPartCopy">Копия</span>
             </button>
-            <button onclick="focusSelectedPart()" class="py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-slate-200 font-semibold transition active-scale flex items-center justify-center gap-1" title="Навести камеру (F)">
+            <button onclick="focusSelectedPart()" class="py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 border border-bybit-border text-slate-200 font-semibold transition active-scale flex items-center justify-center gap-1" title="Навести камеру (F)" data-i18n-title="btnPartFocus">
               <span>🎯</span> <span data-i18n="btnPartFocus">Фокус</span>
             </button>
-            <button onclick="add3DCalloutPrompt()" class="py-1.5 px-2 rounded-lg bg-bybit-gold/15 hover:bg-bybit-gold/25 border border-bybit-gold/40 text-bybit-gold font-semibold transition active-scale flex items-center justify-center gap-1 col-span-1" title="Добавить 3D-выноску к детали">
+            <button onclick="add3DCalloutPrompt()" class="py-1.5 px-2 rounded-lg bg-bybit-gold/15 hover:bg-bybit-gold/25 border border-bybit-gold/40 text-bybit-gold font-semibold transition active-scale flex items-center justify-center gap-1 col-span-1" title="Добавить 3D-выноску к детали" data-i18n-title="btnPartCallout">
               <span>💬</span> <span data-i18n="btnPartCallout">Выноска</span>
             </button>
-            <button onclick="deleteSelectedPart()" class="py-1.5 px-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 text-red-400 font-semibold transition active-scale flex items-center justify-center gap-1 col-span-1" title="Удалить деталь (Delete)">
+            <button onclick="deleteSelectedPart()" class="py-1.5 px-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/50 text-red-400 font-semibold transition active-scale flex items-center justify-center gap-1 col-span-1" title="Удалить деталь (Delete)" data-i18n-title="btnPartDelete">
               <span>🗑️</span> <span data-i18n="btnPartDelete">Удалить</span>
             </button>
           </div>
@@ -885,7 +885,7 @@
     <!-- ======================================================== -->
     <div class="hidden md:flex absolute bottom-5 left-1/2 transform -translate-x-1/2 z-10 glass-panel rounded-full px-3 py-1.5 items-center gap-1.5 shadow-2xl">
       <!-- Prev Step -->
-      <button onclick="prevStep()" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-xs active-scale transition" title="Предыдущий шаг (←)">
+      <button onclick="prevStep()" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-xs active-scale transition" title="Предыдущий шаг (←)" data-i18n-title="tooltipPrevStep">
         ‹
       </button>
 
@@ -895,19 +895,19 @@
       </div>
 
       <!-- Add New Step Button (Visible in Edit Mode) -->
-      <button onclick="addNewStep()" id="btnAddStepBtn" class="hidden w-7 h-7 rounded-full bg-bybit-gold/20 hover:bg-bybit-gold/40 text-bybit-gold flex items-center justify-center text-xs active-scale transition font-bold" title="Добавить новый шаг сборки">
+      <button onclick="addNewStep()" id="btnAddStepBtn" class="hidden w-7 h-7 rounded-full bg-bybit-gold/20 hover:bg-bybit-gold/40 text-bybit-gold flex items-center justify-center text-xs active-scale transition font-bold" title="Добавить новый шаг сборки" data-i18n-title="tooltipAddStep">
         +
       </button>
 
       <!-- Next Step -->
-      <button onclick="nextStep()" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-xs active-scale transition" title="Следующий шаг (→)">
+      <button onclick="nextStep()" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-xs active-scale transition" title="Следующий шаг (→)" data-i18n-title="tooltipNextStep">
         ›
       </button>
 
       <div class="h-4 w-[1px] bg-bybit-border mx-0.5"></div>
 
       <!-- Play / Pause Auto-Show -->
-      <button onclick="togglePlay()" id="btnPlay" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-bybit-gold flex items-center justify-center text-xs active-scale transition" title="Автоматический показ (Пробел)">
+      <button onclick="togglePlay()" id="btnPlay" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-bybit-gold flex items-center justify-center text-xs active-scale transition" title="Автоматический показ (Пробел)" data-i18n-title="tooltipPlay">
         ▶
       </button>
     </div>
@@ -1114,6 +1114,7 @@
     // Global State
     let currentLang = localStorage.getItem('debuilder_lang') || 'ru';
     let activeProjectId = 'fixture_shelf';
+    let projectsDB = {};
     let userMode = 'view'; // 'view' (Operator) or 'edit' (Author)
     let currentStep = 1;
     let currentAppMode = 'cad';
@@ -1176,10 +1177,11 @@
     // ----------------------------------------------------------
     const i18n = {
   "ru": {
+    "appTitle": "DeBuilder — Платформа 3D-инструкций и сборок",
     "brandTitle": "DeBuilder",
-    "tabModeCAD": "<span>📐</span> <span>3D Студия</span>",
-    "tabModeSOP": "<span>📄</span> <span>SOP Регламент</span>",
-    "tabModeGraph": "<span>🗂️</span> <span>Граф процесса</span>",
+    "tabModeCAD": "3D Студия",
+    "tabModeSOP": "SOP Регламент",
+    "tabModeGraph": "Граф процесса",
     "userModeView": "Просмотр",
     "userModeEdit": "Редактор",
     "btnLibrary": "Библиотека",
@@ -1200,46 +1202,110 @@
     "camFront": "Перед",
     "camTop": "Верх",
     "camExplode": "Взрыв:",
+    "btnMobileCadPalette": "Палитра",
+    "tooltipCamFront": "Вид спереди",
+    "tooltipCamReset": "Сброс камеры",
     "gizmoTranslate": "Сдвиг",
     "gizmoRotate": "Поворот",
     "gizmoScale": "Размер",
     "gizmoWorld": "🌐 Мир",
-    "gizmoLocal": "📍 Локал",
+    "gizmoLocal": "📦 Локал",
+    "gizmoSnap": "▦ 10мм",
     "gizmoMagnet": "Магнит",
     "gizmoFloor": "Пол",
-    "btnMobileCad": "Палитра",
-    "btnMobileCadClose": "✕ Закрыть",
-    "cadPaletteTitle": "CAD-Палитра компонентов",
-    "cadTabPipes": "Трубы",
-    "cadTabJoints": "Узлы",
-    "cadTabHardware": "Опоры",
-    "cadTabSurfaces": "Настилы",
-    "cadTabCallouts": "Инфо",
-    "cadAutoMagnet": "Авто-магнит при спавне",
-    "cadAutoMagnetSub": "Стыковать новую деталь к выбранной",
-    "cadPipeSection": "1. Lean-труба Ø28 мм:",
+    "tooltipTranslate": "Перемещение по осям X/Y/Z (W/T)",
+    "tooltipRotate": "Вращение по осям (E/R)",
+    "tooltipScale": "Масштабирование длины (S)",
+    "tooltipSpace": "Система координат: Мировая / Локальная (Q)",
+    "tooltipSnap": "Привязка к шагу сетки 10 мм / 15°",
+    "tooltipMagnet": "Умное 3D-примагничивание деталей (M)",
+    "tooltipMagnetRadius": "Изменить радиус притяжения",
+    "tooltipFloor": "Скрыть / показать сетку пола",
+    "tooltipUndo": "Отменить (Ctrl+Z)",
+    "tooltipRedo": "Повторить (Ctrl+Y)",
+    "tooltipFocus": "Фокус на деталь (F)",
+    "tooltipDelete": "Удалить выбранную деталь (Del)",
+    "cadTitle": "CAD-Палитра компонентов",
+    "tabPipes": "Трубы",
+    "tabJoints": "Узлы",
+    "tabHardware": "Опоры",
+    "tabSurfaces": "Настилы",
+    "tabCallouts": "Инфо",
+    "tooltipTabPipes": "Трубы Ø28 мм",
+    "tooltipTabJoints": "Зажимы HJ",
+    "tooltipTabHardware": "Опоры, колеса, заглушки",
+    "tooltipTabSurfaces": "Настилы, полки, тара",
+    "tooltipTabCallouts": "3D-выноски и замеры",
+    "cadAutoMagnetSpawn": "Авто-магнит при спавне",
+    "cadAutoMagnetSpawnSub": "Стыковать новую деталь к выбранной",
+    "cadPipesSection": "1. Lean-труба Ø28 мм:",
     "cadStdPipeLen": "Стандартная длина заготовки (мм):",
     "cadOrientation": "Ориентация в пространстве:",
     "cadFinishColor": "Покрытие и цвет трубы:",
+    "cadAddPipeBtn": "Добавить трубу в Шаг",
     "colBurgundy": "Бордо",
     "colChrome": "Сталь",
     "colBlack": "ESD Черн.",
     "colBlue": "Синий",
     "colYellow": "Желтый",
     "colWhite": "Белый",
-    "cadAddPipeBtn": "Добавить трубу в Шаг",
-    "cadJointsSection": "2. Стальные соединители HJ:",
-    "cadSupportsSection": "3. Опоры, колеса и заглушки:",
-    "cadSurfacesSection": "4. Столешницы, лотки и тара:",
-    "cadCalloutsSection": "5. 3D-Выноски и аннотации:",
+    "cadJointsSection": "2. Металлические зажимы HJ:",
+    "hj1Title": "Узел HJ-1 (Т-стык / 90°)",
+    "hj1Sub": "2 полухомута + M6 болт с пазом",
+    "hj2Title": "Узел HJ-2 (3D-угол трех труб)",
+    "hj2Sub": "Сферический апекс + 2 болта в пазы",
+    "hj3Title": "Узел HJ-3 (Крестовой 4-лучевой)",
+    "hj3Sub": "Перекрестье двух труб под 90°",
+    "hj4Title": "Узел HJ-4 (Параллельный двойной)",
+    "hj4Sub": "Связка двух параллельных труб",
+    "hj7Title": "Узел HJ-7 (Односторонний шарнир)",
+    "hj7Sub": "Поворотный кронштейн свободного угла",
+    "cadHardwareSection": "3. Опоры, колеса и заглушки:",
+    "capRedTitle": "Красная заглушка Ø28 мм",
+    "capRedSub": "Мягкая резина для стопоров",
+    "capBlackTitle": "Черная заглушка ESD Ø28 мм",
+    "capBlackSub": "Антистатический пластик торцов",
+    "footM12Title": "Опора регулируемая M12",
+    "footM12Sub": "Резьбовой шток + круглая пятка",
+    "wheelTitle": "Поворотное колесо Ø75 мм",
+    "wheelSub": "Ролик со стопорным тормозом",
+    "rollerTitle": "Роликовый трек (рольганг) 400 мм",
+    "rollerSub": "Гравитационная направляющая FIFO",
+    "cadSurfacesSection": "4. Настилы и технологическая тара:",
+    "woodTitle": "Плита ДСП 16 мм",
+    "woodSub": "700 × 550 мм опорное ложе",
+    "rubberTitle": "Резиновый коврик ТМКЩ 3 мм",
+    "rubberSub": "Антискользящий демпфер",
+    "shelfTitle": "Шасси Compute Shelf",
+    "shelfSub": "Перфорация, сетка, 3 наклейки",
+    "kltTitle": "Пластиковый бокс KLT",
+    "kltSub": "Лоток для метизов и инструмента",
+    "clipboardTitle": "Планшет SOP А4 на трубу",
+    "clipboardSub": "Клипборд с картой регламента",
+    "cadCalloutsSection": "5. 3D-Выноски и измеритель:",
+    "calloutsDesc": "Добавляйте 3D-указатели с технологическими требованиями к конкретным деталям сборки:",
+    "btnAddCallout": "💬 Добавить 3D-выноску",
+    "btnAddCalloutSub": "Текст регламента к выделенной детали",
+    "btnFloorGrid": "▦ Сетка пола (1000×1000 мм)",
+    "btnFloorGridSub": "Включить / скрыть координатную сетку",
+    "btnResetExplode": "💥 Сбросить разнесение (Взрыв)",
+    "btnResetExplodeSub": "Вернуть детали в исходное CAD-положение",
     "authorBadge": "РЕЖИМ АВТОРА",
-    "editStepTitleLabel": "Название шага:",
-    "editStepDescLabel": "Текст регламента / инструкции:",
-    "stepToolsLabel": "Инструмент и оснастка этапа:",
+    "stepOpLabel": "Шаг:",
     "btnShiftLeft": "◀ Сдвиг",
     "btnShiftRight": "Сдвиг ▶",
     "btnDuplicateStep": "📋 Копия",
     "btnNewStep": "➕ Новый",
+    "btnDeleteStep": "🗑️ Удалить",
+    "editStepTitleLabel": "Название шага:",
+    "editStepDescLabel": "Текст регламента / инструкции:",
+    "stepToolsLabel": "Инструмент и оснастка этапа:",
+    "toolPH2": "🪛 PH2 бита",
+    "toolWrench10": "🔧 Ключ 10",
+    "toolHammer": "🔨 Молоток",
+    "toolTape": "📏 Рулетка",
+    "toolLevel": "📐 Уровень",
+    "btnStepQC": "ОТК ✓",
     "torqueLabel": "Момент затяжки:",
     "partsListHeader": "Детали этапа:",
     "editHintClick3D": "💡 Кликните деталь в 3D",
@@ -1254,6 +1320,7 @@
     "partPosLabel": "Позиция детали (мм):",
     "nudgeFloor": "На пол",
     "nudgeCenter": "Центр",
+    "rotate90Label": "Поворот 90°:",
     "magneticPanelTitle": "Магнитная сборка деталей:",
     "btnPickMagnet": "🎯 Выбрать цель",
     "btnSnapEndToEnd": "Торцом к торцу",
@@ -1321,25 +1388,35 @@
     "stepWord": "Шаг",
     "stepAllBadge": "В сборе",
     "noPartsInStep": "Нет новых деталей на этом шаге",
-    "btnMobileCadPalette": "Палитра",
-    "cadTitle": "CAD-Палитра компонентов",
-    "tabPipes": "Трубы",
-    "tabJoints": "Узлы",
-    "tabHardware": "Опоры",
-    "tabSurfaces": "Настилы",
-    "tabCallouts": "Инфо",
-    "cadAutoMagnetSpawn": "Авто-магнит при спавне",
-    "cadAutoMagnetSpawnSub": "Стыковать новую деталь к выбранной",
-    "cadPipesSection": "1. Lean-труба Ø28 мм:",
-    "cadHardwareSection": "3. Опоры, колеса и заглушки:"
+    "unitMm": "мм",
+    "tooltipCamStickers": "Фокус на зону наклеек",
+    "bomSurfacesHeader": "3. Настилы, полки и тара:",
+    "sopStageParts": "Комплектующие этапа:",
+    "tooltipPrevStep": "Предыдущий шаг (←)",
+    "tooltipNextStep": "Следующий шаг (→)",
+    "tooltipAddStep": "Добавить новый шаг сборки",
+    "tooltipPlay": "Автоматический показ (Пробел)",
+    "tooltipCardMinimize": "Свернуть/Развернуть карточку",
+    "tooltipLibrary": "Библиотека сборок и инструкций",
+    "tooltipDims": "Показать/скрыть 3D размеры (D)",
+    "tooltipBOM": "Спецификация и дерево компонентов",
+    "tooltipProjectMenu": "Управление проектом и экспорт",
+    "toastStepDeleted": "🗑️ Шаг удален!",
+    "toastSavedLocal": "💾 Проект сохранен в локальную память!",
+    "toastExportedJSON": "💾 Проект экспортирован в JSON!",
+    "toastExportedHTML": "🌐 Автономная 3D-инструкция скачана!",
+    "toastExportedCSV": "📊 Спецификация BOM экспортирована в CSV!",
+    "toastCameraCaptured": "📸 Ракурс камеры зафиксирован для шага!",
+    "toastResetExplode": "💥 Разнесение деталей сброшено!"
   },
   "en": {
+    "appTitle": "DeBuilder — 3D Work Instructions & Assembly Platform",
     "brandTitle": "DeBuilder",
-    "tabModeCAD": "<span>📐</span> <span>3D Studio</span>",
-    "tabModeSOP": "<span>📄</span> <span>SOP Manual</span>",
-    "tabModeGraph": "<span>🗂️</span> <span>Process Graph</span>",
+    "tabModeCAD": "3D Studio",
+    "tabModeSOP": "SOP Manual",
+    "tabModeGraph": "Process Graph",
     "userModeView": "View",
-    "userModeEdit": "Editor",
+    "userModeEdit": "Author",
     "btnLibrary": "Library",
     "btnDims": "Dimensions",
     "btnBOM": "BOM Parts",
@@ -1350,54 +1427,118 @@
     "menuImportJSONDesc": "Load existing assembly",
     "menuExportJSON": "Download .debuilder",
     "menuExportJSONDesc": "Export assembly & steps",
-    "menuExportHTML": "Standalone 3D Manual",
-    "menuExportHTMLDesc": "Single HTML for shopfloor/tablet",
+    "menuExportHTML": "Standalone 3D Guide",
+    "menuExportHTMLDesc": "Single HTML file for shopfloor",
     "menuExportCSV": "Export BOM to CSV",
-    "menuExportCSVDesc": "Cutting list & hardware",
-    "camIso": "ISO",
+    "menuExportCSVDesc": "Cutting list & fasteners",
+    "camIso": "Iso",
     "camFront": "Front",
     "camTop": "Top",
     "camExplode": "Explode:",
+    "btnMobileCadPalette": "Palette",
+    "tooltipCamFront": "Front view",
+    "tooltipCamReset": "Reset camera view",
     "gizmoTranslate": "Move",
     "gizmoRotate": "Rotate",
     "gizmoScale": "Scale",
     "gizmoWorld": "🌐 World",
-    "gizmoLocal": "📍 Local",
+    "gizmoLocal": "📦 Local",
+    "gizmoSnap": "▦ 10mm",
     "gizmoMagnet": "Magnet",
     "gizmoFloor": "Floor",
-    "btnMobileCad": "Palette",
-    "btnMobileCadClose": "✕ Close",
-    "cadPaletteTitle": "CAD Component Palette",
-    "cadTabPipes": "Pipes",
-    "cadTabJoints": "Joints",
-    "cadTabHardware": "Supports",
-    "cadTabSurfaces": "Panels",
-    "cadTabCallouts": "Info",
-    "cadAutoMagnet": "Auto-magnet on spawn",
-    "cadAutoMagnetSub": "Attach new part to selected",
-    "cadPipeSection": "1. Lean Pipe Ø28 mm:",
-    "cadStdPipeLen": "Standard cut length (mm):",
+    "tooltipTranslate": "Translate along X/Y/Z axes (W/T)",
+    "tooltipRotate": "Rotate around axes (E/R)",
+    "tooltipScale": "Scale length (S)",
+    "tooltipSpace": "Coordinate system: World / Local (Q)",
+    "tooltipSnap": "Grid snap: 10 mm / 15°",
+    "tooltipMagnet": "Smart 3D snapping to joints (M)",
+    "tooltipMagnetRadius": "Change snap radius",
+    "tooltipFloor": "Toggle floor grid",
+    "tooltipUndo": "Undo (Ctrl+Z)",
+    "tooltipRedo": "Redo (Ctrl+Y)",
+    "tooltipFocus": "Focus on part (F)",
+    "tooltipDelete": "Delete selected part (Del)",
+    "cadTitle": "CAD Component Palette",
+    "tabPipes": "Pipes",
+    "tabJoints": "Joints",
+    "tabHardware": "Hardware",
+    "tabSurfaces": "Surfaces",
+    "tabCallouts": "Info",
+    "tooltipTabPipes": "Lean Pipes Ø28 mm",
+    "tooltipTabJoints": "HJ Metal Clamps",
+    "tooltipTabHardware": "Feet, casters, end caps",
+    "tooltipTabSurfaces": "Panels, shelves, bins",
+    "tooltipTabCallouts": "3D callouts & tools",
+    "cadAutoMagnetSpawn": "Auto-magnet on spawn",
+    "cadAutoMagnetSpawnSub": "Snap new part to active selection",
+    "cadPipesSection": "1. Lean Pipe Ø28 mm:",
+    "cadStdPipeLen": "Standard stock length (mm):",
     "cadOrientation": "Spatial orientation:",
     "cadFinishColor": "Pipe finish & color:",
+    "cadAddPipeBtn": "Add Pipe to Step",
     "colBurgundy": "Burgundy",
     "colChrome": "Steel",
     "colBlack": "ESD Black",
     "colBlue": "Blue",
     "colYellow": "Yellow",
     "colWhite": "White",
-    "cadAddPipeBtn": "Add Pipe to Step",
-    "cadJointsSection": "2. Steel HJ Connectors:",
-    "cadSupportsSection": "3. Supports, Casters & Caps:",
-    "cadSurfacesSection": "4. Tabletops, Bins & Trays:",
-    "cadCalloutsSection": "5. 3D Callouts & Notes:",
+    "cadJointsSection": "2. Metal Clamps (HJ Joints):",
+    "hj1Title": "HJ-1 Joint (T-junction / 90°)",
+    "hj1Sub": "2 clamp halves + M6 bolt with slot",
+    "hj2Title": "HJ-2 Joint (3D 3-pipe corner)",
+    "hj2Sub": "Spherical apex + 2 bolts in slots",
+    "hj3Title": "HJ-3 Joint (Cross 4-way)",
+    "hj3Sub": "Crossing of 2 pipes at 90°",
+    "hj4Title": "HJ-4 Joint (Parallel dual)",
+    "hj4Sub": "Coupling of 2 parallel pipes",
+    "hj7Title": "HJ-7 Joint (One-way hinge)",
+    "hj7Sub": "Swivel bracket for free angle",
+    "cadHardwareSection": "3. Feet, Casters & End Caps:",
+    "capRedTitle": "Red End Cap Ø28 mm",
+    "capRedSub": "Soft rubber for stoppers",
+    "capBlackTitle": "Black ESD Cap Ø28 mm",
+    "capBlackSub": "Antistatic pipe end plastic",
+    "footM12Title": "Adjustable Foot M12",
+    "footM12Sub": "Threaded stem + base pad",
+    "wheelTitle": "Swivel Caster Wheel Ø75 mm",
+    "wheelSub": "Caster with locking brake",
+    "rollerTitle": "Roller Track (Flow Lane) 400 mm",
+    "rollerSub": "Gravity FIFO guide rail",
+    "cadSurfacesSection": "4. Panels, Surfaces & Bins:",
+    "woodTitle": "Chipboard Panel 16 mm",
+    "woodSub": "700 × 550 mm support bed",
+    "rubberTitle": "Rubber Mat 3 mm",
+    "rubberSub": "Anti-slip damper",
+    "shelfTitle": "Compute Shelf Chassis",
+    "shelfSub": "Perforation, mesh, 3 labels",
+    "kltTitle": "Plastic KLT Box",
+    "kltSub": "Tray for hardware & tools",
+    "clipboardTitle": "SOP Clipboard A4 on Pipe",
+    "clipboardSub": "Clipboard with standard procedure",
+    "cadCalloutsSection": "5. 3D Callouts & Annotations:",
+    "calloutsDesc": "Add 3D pointers with technical requirements to specific assembly parts:",
+    "btnAddCallout": "💬 Add 3D Callout",
+    "btnAddCalloutSub": "Procedure text attached to part",
+    "btnFloorGrid": "▦ Floor Grid (1000×1000 mm)",
+    "btnFloorGridSub": "Toggle floor coordinate grid",
+    "btnResetExplode": "💥 Reset Exploded View",
+    "btnResetExplodeSub": "Return parts to original CAD layout",
     "authorBadge": "AUTHOR MODE",
-    "editStepTitleLabel": "Step Title:",
-    "editStepDescLabel": "Assembly Instructions / SOP:",
-    "stepToolsLabel": "Step Tooling & Fasteners:",
+    "stepOpLabel": "Step:",
     "btnShiftLeft": "◀ Shift",
     "btnShiftRight": "Shift ▶",
     "btnDuplicateStep": "📋 Copy",
     "btnNewStep": "➕ New",
+    "btnDeleteStep": "🗑️ Delete",
+    "editStepTitleLabel": "Step Title:",
+    "editStepDescLabel": "Assembly Instructions / SOP:",
+    "stepToolsLabel": "Step Tooling & Fasteners:",
+    "toolPH2": "🪛 PH2 Bit",
+    "toolWrench10": "🔧 Wrench 10",
+    "toolHammer": "🔨 Hammer",
+    "toolTape": "📏 Tape Measure",
+    "toolLevel": "📐 Spirit Level",
+    "btnStepQC": "QC ✓",
     "torqueLabel": "Tightening Torque:",
     "partsListHeader": "Step Components:",
     "editHintClick3D": "💡 Click part in 3D",
@@ -1412,6 +1553,7 @@
     "partPosLabel": "Part Position (mm):",
     "nudgeFloor": "To floor",
     "nudgeCenter": "Center",
+    "rotate90Label": "Rotate 90°:",
     "magneticPanelTitle": "Magnetic Assembly Snapping:",
     "btnPickMagnet": "🎯 Pick Target",
     "btnSnapEndToEnd": "End-to-End",
@@ -1479,83 +1621,157 @@
     "stepWord": "Step",
     "stepAllBadge": "Assembled",
     "noPartsInStep": "No new parts on this step",
-    "btnMobileCadPalette": "Palette",
-    "cadTitle": "CAD Component Palette",
-    "tabPipes": "Pipes",
-    "tabJoints": "Joints",
-    "tabHardware": "Supports",
-    "tabSurfaces": "Panels",
-    "tabCallouts": "Info",
-    "cadAutoMagnetSpawn": "Auto-magnet on spawn",
-    "cadAutoMagnetSpawnSub": "Attach new part to selected",
-    "cadPipesSection": "1. Lean Pipe Ø28 mm:",
-    "cadHardwareSection": "3. Supports, Casters & Caps:"
+    "unitMm": "mm",
+    "tooltipCamStickers": "Focus on sticker zone",
+    "bomSurfacesHeader": "3. Surfaces, Shelves & Containers:",
+    "sopStageParts": "Stage components:",
+    "tooltipPrevStep": "Previous step (←)",
+    "tooltipNextStep": "Next step (→)",
+    "tooltipAddStep": "Add new assembly step",
+    "tooltipPlay": "Autoplay presentation (Space)",
+    "tooltipCardMinimize": "Collapse/Expand card",
+    "tooltipLibrary": "Assemblies & instructions library",
+    "tooltipDims": "Show/hide 3D dimensions (D)",
+    "tooltipBOM": "Bill of materials & parts tree",
+    "tooltipProjectMenu": "Project management & export",
+    "toastStepDeleted": "🗑️ Step deleted!",
+    "toastSavedLocal": "💾 Project saved to local storage!",
+    "toastExportedJSON": "💾 Project exported to JSON!",
+    "toastExportedHTML": "🌐 Standalone 3D instruction downloaded!",
+    "toastExportedCSV": "📊 BOM specification exported to CSV!",
+    "toastCameraCaptured": "📸 Camera viewpoint saved for step!",
+    "toastResetExplode": "💥 Exploded view reset!"
   },
   "pl": {
+    "appTitle": "DeBuilder — Platforma instrukcji 3D i montażu",
     "brandTitle": "DeBuilder",
-    "tabModeCAD": "<span>📐</span> <span>Studio 3D</span>",
-    "tabModeSOP": "<span>📄</span> <span>Karta SOP</span>",
-    "tabModeGraph": "<span>🗂️</span> <span>Graf procesu</span>",
+    "tabModeCAD": "Studio 3D",
+    "tabModeSOP": "Karta SOP",
+    "tabModeGraph": "Graf procesu",
     "userModeView": "Podgląd",
-    "userModeEdit": "Edytor",
+    "userModeEdit": "Autor",
     "btnLibrary": "Biblioteka",
     "btnDims": "Wymiary",
-    "btnBOM": "Zestawienie BOM",
+    "btnBOM": "BOM części",
     "btnProjectMenu": "Projekt",
     "menuSaveLocal": "Zapisz projekt",
     "menuSaveLocalDesc": "W przeglądarce (LocalStorage)",
     "menuImportJSON": "Otwórz plik .json",
     "menuImportJSONDesc": "Wczytaj gotowy model",
     "menuExportJSON": "Pobierz .debuilder",
-    "menuExportJSONDesc": "Eksport złożeń i kroków",
+    "menuExportJSONDesc": "Eksport modelu i kroków",
     "menuExportHTML": "Autonomiczna instrukcja 3D",
-    "menuExportHTMLDesc": "Pojedynczy HTML na tablet/halę",
+    "menuExportHTMLDesc": "Jeden plik HTML dla produkcji",
     "menuExportCSV": "Eksport BOM do CSV",
-    "menuExportCSVDesc": "Karta cięcia i elementy",
+    "menuExportCSVDesc": "Karta cięcia i elementy złączne",
     "camIso": "Izo",
     "camFront": "Przód",
     "camTop": "Góra",
-    "camExplode": "Rozstrzel:",
+    "camExplode": "Rozstrzelenie:",
+    "btnMobileCadPalette": "Paleta",
+    "tooltipCamFront": "Widok z przodu",
+    "tooltipCamReset": "Resetuj widok kamery",
     "gizmoTranslate": "Przesuń",
     "gizmoRotate": "Obróć",
-    "gizmoScale": "Skala",
+    "gizmoScale": "Rozmiar",
     "gizmoWorld": "🌐 Świat",
-    "gizmoLocal": "📍 Lokalny",
+    "gizmoLocal": "📦 Lokalny",
+    "gizmoSnap": "▦ 10mm",
     "gizmoMagnet": "Magnes",
     "gizmoFloor": "Podłoga",
-    "btnMobileCad": "Paleta",
-    "btnMobileCadClose": "✕ Zamknij",
-    "cadPaletteTitle": "Paleta komponentów CAD",
-    "cadTabPipes": "Rury",
-    "cadTabJoints": "Złącza",
-    "cadTabHardware": "Podpory",
-    "cadTabSurfaces": "Panele",
-    "cadTabCallouts": "Info",
-    "cadAutoMagnet": "Auto-magnes przy tworzeniu",
-    "cadAutoMagnetSub": "Dołącz nowy element do zaznaczonego",
-    "cadPipeSection": "1. Rura Lean Pipe Ø28 mm:",
-    "cadStdPipeLen": "Standardowa długość cięcia (mm):",
+    "tooltipTranslate": "Przesuwanie w osiach X/Y/Z (W/T)",
+    "tooltipRotate": "Obrót wokół osi (E/R)",
+    "tooltipScale": "Skalowanie długości (S)",
+    "tooltipSpace": "Układ współrzędnych: Świat / Lokalny (Q)",
+    "tooltipSnap": "Przyciąganie do siatki: 10 mm / 15°",
+    "tooltipMagnet": "Inteligentne przyciąganie magnetyczne 3D (M)",
+    "tooltipMagnetRadius": "Zmień promień przyciągania",
+    "tooltipFloor": "Włącz / wyłącz siatkę podłogi",
+    "tooltipUndo": "Cofnij (Ctrl+Z)",
+    "tooltipRedo": "Ponów (Ctrl+Y)",
+    "tooltipFocus": "Fokus na elemencie (F)",
+    "tooltipDelete": "Usuń wybrany element (Del)",
+    "cadTitle": "Paleta komponentów CAD",
+    "tabPipes": "Rury",
+    "tabJoints": "Złącza",
+    "tabHardware": "Akcesoria",
+    "tabSurfaces": "Płyty",
+    "tabCallouts": "Info",
+    "tooltipTabPipes": "Rury Lean Pipe Ø28 mm",
+    "tooltipTabJoints": "Złącza metalowe HJ",
+    "tooltipTabHardware": "Stopki, koła, zaślepki",
+    "tooltipTabSurfaces": "Blaty, półki, pojemniki",
+    "tooltipTabCallouts": "Odnośniki 3D i pomiary",
+    "cadAutoMagnetSpawn": "Auto-magnes przy wstawianiu",
+    "cadAutoMagnetSpawnSub": "Dołącz nowy element do wybranego",
+    "cadPipesSection": "1. Rura Lean Pipe Ø28 mm:",
+    "cadStdPipeLen": "Standardowa długość rury (mm):",
     "cadOrientation": "Orientacja w przestrzeni:",
-    "cadFinishColor": "Pokrycie i kolor rury:",
-    "colBurgundy": "Bordowy",
-    "colChrome": "Stalowy",
-    "colBlack": "Czarny ESD",
+    "cadFinishColor": "Powłoka i kolor rury:",
+    "cadAddPipeBtn": "Dodaj rurę do Kroku",
+    "colBurgundy": "Bordo",
+    "colChrome": "Stal",
+    "colBlack": "ESD Czarny",
     "colBlue": "Niebieski",
     "colYellow": "Żółty",
     "colWhite": "Biały",
-    "cadAddPipeBtn": "Dodaj rurę do Kroku",
-    "cadJointsSection": "2. Stalowe złącza HJ:",
-    "cadSupportsSection": "3. Stopki, koła i zaślepki:",
-    "cadSurfacesSection": "4. Blaty, półki i pojemniki:",
+    "cadJointsSection": "2. Złącza metalowe (złączki HJ):",
+    "hj1Title": "Złącze HJ-1 (Trójnik / 90°)",
+    "hj1Sub": "2 obejmy + śruba M6 z wpustem",
+    "hj2Title": "Złącze HJ-2 (Narożnik 3D 3 rur)",
+    "hj2Sub": "Wierzchołek kulisty + 2 śruby",
+    "hj3Title": "Złącze HJ-3 (Krzyżakowe 4-kierunkowe)",
+    "hj3Sub": "Skrzyżowanie dwóch rur pod kątem 90°",
+    "hj4Title": "Złącze HJ-4 (Równoległe podwójne)",
+    "hj4Sub": "Połączenie 2 równoległych rur",
+    "hj7Title": "Złącze HJ-7 (Zawias jednostronny)",
+    "hj7Sub": "Wspornik obrotowy dowolnego kąta",
+    "cadHardwareSection": "3. Stopki, koła i zaślepki:",
+    "capRedTitle": "Czerwona zaślepka Ø28 mm",
+    "capRedSub": "Miękka guma do zderzaków",
+    "capBlackTitle": "Czarna zaślepka ESD Ø28 mm",
+    "capBlackSub": "Tworzywo antystatyczne na końce",
+    "footM12Title": "Stopka regulacyjna M12",
+    "footM12Sub": "Trzpień gwintowany + stopka",
+    "wheelTitle": "Koło skrętne Ø75 mm",
+    "wheelSub": "Kółko z hamulcem blokującym",
+    "rollerTitle": "Listwa rolkowa (przenośnik) 400 mm",
+    "rollerSub": "Prowadnica grawitacyjna FIFO",
+    "cadSurfacesSection": "4. Blaty, płyty i pojemniki:",
+    "woodTitle": "Płyta wiórowa 16 mm",
+    "woodSub": "700 × 550 mm blat podtrzymujący",
+    "rubberTitle": "Mata gumowa 3 mm",
+    "rubberSub": "Tłumik antypoślizgowy",
+    "shelfTitle": "Chassis Compute Shelf",
+    "shelfSub": "Perforacja, siatka, 3 etykiety",
+    "kltTitle": "Pojemnik plastikowy KLT",
+    "kltSub": "Kuweta na elementy i narzędzia",
+    "clipboardTitle": "Podkładka SOP A4 na rurę",
+    "clipboardSub": "Klips ze standardem pracy",
     "cadCalloutsSection": "5. Odnośniki 3D i notatki:",
+    "calloutsDesc": "Dodawaj odnośniki 3D z wymaganiami technologicznymi do elementów montażu:",
+    "btnAddCallout": "💬 Dodaj odnośnik 3D",
+    "btnAddCalloutSub": "Tekst procedury do wybranego elementu",
+    "btnFloorGrid": "▦ Siatka podłogi (1000×1000 mm)",
+    "btnFloorGridSub": "Włącz / wyłącz siatkę podłogi",
+    "btnResetExplode": "💥 Resetuj widok rozstrzelony",
+    "btnResetExplodeSub": "Przywróć elementy do pozycji CAD",
     "authorBadge": "TRYB AUTORA",
-    "editStepTitleLabel": "Tytuł kroku:",
-    "editStepDescLabel": "Instrukcja montażu / SOP:",
-    "stepToolsLabel": "Narzędzia i wyposażenie etapu:",
+    "stepOpLabel": "Krok:",
     "btnShiftLeft": "◀ Przesuń",
     "btnShiftRight": "Przesuń ▶",
     "btnDuplicateStep": "📋 Kopia",
     "btnNewStep": "➕ Nowy",
+    "btnDeleteStep": "🗑️ Usuń",
+    "editStepTitleLabel": "Tytuł kroku:",
+    "editStepDescLabel": "Instrukcja montażu / SOP:",
+    "stepToolsLabel": "Narzędzia i wyposażenie etapu:",
+    "toolPH2": "🪛 Bit PH2",
+    "toolWrench10": "🔧 Klucz 10",
+    "toolHammer": "🔨 Młotek",
+    "toolTape": "📏 Miarka",
+    "toolLevel": "📐 Poziomica",
+    "btnStepQC": "KJ ✓",
     "torqueLabel": "Moment dokręcania:",
     "partsListHeader": "Elementy tego etapu:",
     "editHintClick3D": "💡 Kliknij element w 3D",
@@ -1570,6 +1786,7 @@
     "partPosLabel": "Pozycja elementu (mm):",
     "nudgeFloor": "Na podłogę",
     "nudgeCenter": "Środek",
+    "rotate90Label": "Obrót 90°:",
     "magneticPanelTitle": "Magnetyczne dopasowanie części:",
     "btnPickMagnet": "🎯 Wybierz cel",
     "btnSnapEndToEnd": "Czoło do czoła",
@@ -1637,17 +1854,26 @@
     "stepWord": "Krok",
     "stepAllBadge": "Zmontowane",
     "noPartsInStep": "Brak nowych elementów na tym etapie",
-    "btnMobileCadPalette": "Paleta",
-    "cadTitle": "Paleta komponentów CAD",
-    "tabPipes": "Rury",
-    "tabJoints": "Złącza",
-    "tabHardware": "Podpory",
-    "tabSurfaces": "Panele",
-    "tabCallouts": "Info",
-    "cadAutoMagnetSpawn": "Auto-magnes przy tworzeniu",
-    "cadAutoMagnetSpawnSub": "Dołącz nowy element do zaznaczonego",
-    "cadPipesSection": "1. Rura Lean Pipe Ø28 mm:",
-    "cadHardwareSection": "3. Stopki, koła i zaślepki:"
+    "unitMm": "mm",
+    "tooltipCamStickers": "Fokus na strefę naklejek",
+    "bomSurfacesHeader": "3. Płyty, półki i pojemniki:",
+    "sopStageParts": "Komponenty etapu:",
+    "tooltipPrevStep": "Poprzedni krok (←)",
+    "tooltipNextStep": "Następny krok (→)",
+    "tooltipAddStep": "Dodaj nowy krok montażu",
+    "tooltipPlay": "Automatyczny pokaz (Spacja)",
+    "tooltipCardMinimize": "Zwiń/Rozwiń kartę",
+    "tooltipLibrary": "Biblioteka modeli i instrukcji",
+    "tooltipDims": "Pokaż/ukryj wymiary 3D (D)",
+    "tooltipBOM": "Zestawienie materiałów i drzewo części",
+    "tooltipProjectMenu": "Zarządzanie projektem i eksport",
+    "toastStepDeleted": "🗑️ Krok usunięty!",
+    "toastSavedLocal": "💾 Projekt zapisany w pamięci lokalnej!",
+    "toastExportedJSON": "💾 Projekt wyeksportowany do JSON!",
+    "toastExportedHTML": "🌐 Samodzielna instrukcja 3D pobrana!",
+    "toastExportedCSV": "📊 Specyfikacja BOM wyeksportowana do CSV!",
+    "toastCameraCaptured": "📸 Kąt kamery zapisany dla kroku!",
+    "toastResetExplode": "💥 Rozstrzelenie zresetowane!"
   }
 };
 
@@ -3520,8 +3746,6 @@
   }
 };
 
-    const projectsDB = JSON.parse(JSON.stringify(projectsLocale[currentLang] || projectsLocale["ru"]));
-
     function t(key, fallback = '') {
       if (i18n[currentLang] && i18n[currentLang][key]) {
         return i18n[currentLang][key];
@@ -3584,8 +3808,8 @@
       // Apply UI text translations
       applyTranslations();
 
-      // Sync projectsDB localized metadata for built-in projects
-      if (projectsLocale[lang]) {
+      // Sync projectsDB localized metadata for all library models
+      if (projectsLocale && projectsLocale[lang]) {
         for (const pid of ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack']) {
           if (projectsLocale[lang][pid]) {
             if (!projectsDB[pid]) {
@@ -3623,6 +3847,7 @@
       }
 
       renderLibraryGrid();
+      rebuildDimensionsForProject(activeProjectId);
     }
 
     function applyTranslations() {
@@ -5979,17 +6204,32 @@
       if (!partsEl) return;
       partsEl.innerHTML = '';
 
-      // Get parts belonging to current step (or all parts if Step 0 - all assembled)
+      const proj = projectsDB[activeProjectId] || projectsDB['fixture_shelf'];
+      const curStepData = proj && proj.steps && proj.steps[currentStep];
+
+      // In Operator/View mode: display translated parts specification from active project step
+      if (userMode === 'view' && curStepData && curStepData.parts && curStepData.parts.length > 0) {
+        curStepData.parts.forEach(partName => {
+          const item = document.createElement('div');
+          item.className = "flex items-center gap-1.5 p-1 rounded hover:bg-bybit-card/80 transition text-xs";
+          item.innerHTML = `<span class="text-bybit-gold font-bold">●</span><span class="text-slate-200">${partName}</span>`;
+          partsEl.appendChild(item);
+        });
+        return;
+      }
+
+      // In Author/Edit mode: display CAD scene registered parts with delete button
       const stepParts = currentStep === 0 ? allSceneParts : allSceneParts.filter(p => p.step === currentStep);
 
       if (stepParts.length === 0) {
-        partsEl.innerHTML = `<span class="text-bybit-gray italic">Нет добавленных деталей на этом шаге</span>`;
+        const emptyText = (i18n[currentLang] && i18n[currentLang].noPartsInStep) || 'Нет добавленных деталей на этом шаге';
+        partsEl.innerHTML = `<span class="text-bybit-gray italic text-xs">${emptyText}</span>`;
         return;
       }
 
       stepParts.forEach(part => {
         const item = document.createElement('div');
-        item.className = "flex items-center justify-between p-1 rounded hover:bg-bybit-card/80 transition cursor-pointer group";
+        item.className = "flex items-center justify-between p-1 rounded hover:bg-bybit-card/80 transition cursor-pointer group text-xs";
 
         const left = document.createElement('div');
         left.className = "flex items-center gap-1.5 flex-1 line-clamp-1";
@@ -5998,15 +6238,14 @@
 
         item.appendChild(left);
 
-        // Delete button in edit mode
         if (userMode === 'edit') {
           const btnDel = document.createElement('button');
           btnDel.className = "text-bybit-gray hover:text-red-400 text-xs px-1 opacity-60 group-hover:opacity-100 transition";
           btnDel.innerHTML = "🗑️";
-          btnDel.title = "Удалить эту деталь";
+          btnDel.title = (i18n[currentLang] && i18n[currentLang].btnDeleteStep) || "Удалить";
           btnDel.onclick = (e) => {
             e.stopPropagation();
-            deletePartById(part.id);
+            deleteScenePart(part);
           };
           item.appendChild(btnDel);
         }
@@ -6089,7 +6328,7 @@
           <p class="text-[11px] text-bybit-lightGray leading-relaxed mb-2">${s.desc}</p>`;
         if (s.parts && s.parts.length > 0) {
           html += `<div class="pt-2 border-t border-bybit-border/40 text-[10px] text-slate-400 space-y-0.5">
-            <span class="text-[9px] text-bybit-gray uppercase block">Комплектующие этапа:</span>`;
+            <span class="text-[9px] text-bybit-gray uppercase block">${t('sopStageParts', 'Комплектующие этапа:')}</span>`;
           s.parts.forEach(pt => {
             html += `<div class="flex items-center gap-1.5"><span class="text-bybit-gold">●</span><span>${pt}</span></div>`;
           });
@@ -6116,7 +6355,7 @@
             <h4 class="font-bold text-white text-xs mb-1 line-clamp-2">${s.title}</h4>
             <p class="text-[10px] text-bybit-lightGray line-clamp-2 mb-2">${s.desc}</p>
             <div class="text-[10px] font-mono text-bybit-gold pt-2 border-t border-bybit-border/60 flex items-center justify-between">
-              <span>Момент:</span> <span>${s.torque || '9.8 Н·м'}</span>
+              <span>${t('graphTorque', 'Момент:')}</span> <span>${s.torque || '9.8 Н·м'}</span>
             </div>
           </div>`;
         if (idx < stepKeys.length - 1) {
@@ -6145,7 +6384,7 @@
       allSceneParts = [];
       deselectPart();
 
-      // Update Header Title (clean, no degrees)
+      // Update Header Title & SOP Subtitle
       document.getElementById('headerProjectTitle').innerText = proj.title;
       document.getElementById('sopSubTitle').innerText = proj.sopSubtitle;
 
@@ -6166,23 +6405,19 @@
       // Build BOM Drawer Content
       buildBOMDrawer(proj.bom);
 
-      // Build SOP Document
-      buildSOPDocument(proj);
-
-      // Build Process Graph Nodes
-      buildGraphNodes(proj);
-
       // Build SOP Document Steps
       buildSOPDocument(proj);
 
       // Build Storyboard Graph Nodes
       buildGraphNodes(proj);
 
+      // Rebuild 3D Dimension Billboard Badges for active project
+      rebuildDimensionsForProject(projId);
+
       // Default to Step 1
       setStep(1);
     }
 
-    // Helper to register parts into allSceneParts
     function registerScenePart(name, type, step, mesh, lenMm = 0) {
       const part = {
         id: 'part_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
@@ -6539,135 +6774,699 @@
       registerScenePart("Серверное шасси Compute Shelf (серебро)", "shelf", 5, shelfRoot);
     }
 
-    function buildLeanWorkstation() {
-      // Base Frame 1200x600 mm (X=240, Z=120)
-      const p1 = createPipeMesh(new THREE.Vector3(-120, R_pipe, 60), new THREE.Vector3(120, R_pipe, 60), chromePipeMat);
-      const p2 = createPipeMesh(new THREE.Vector3(-120, R_pipe, -60), new THREE.Vector3(120, R_pipe, -60), chromePipeMat);
-      const p3 = createPipeMesh(new THREE.Vector3(-120, R_pipe, 60), new THREE.Vector3(-120, R_pipe, -60), chromePipeMat);
-      const p4 = createPipeMesh(new THREE.Vector3(120, R_pipe, 60), new THREE.Vector3(120, R_pipe, -60), chromePipeMat);
-      stepGroups[1].add(p1, p2, p3, p4);
-      registerScenePart("Продольная балка 1200 мм", "pipe", 1, p1, 1200);
-      registerScenePart("Поперечная опора 600 мм", "pipe", 1, p3, 600);
+    // =============================================================
+    // 3D DIMENSION BILLBOARD SYSTEM (BYBIT GOLD PALETTE)
+    // =============================================================
+    const dimLabels = {
+      ru: {
+        crossbar: "Поперечина",
+        topBeam: "Верхняя балка",
+        spine30: "Хребет 30°",
+        baseSupport: "Опора стола",
+        uprightPost: "Стойка-опора",
+        stopper90: "Стопор 90°",
+        longBeam: "Продольная балка",
+        sideSupport: "Боковая опора",
+        workstationPost: "Стойка верстака",
+        worktopHeight: "Высота столешницы",
+        lightGantry: "Балка светильника",
+        cartLength: "Длина тележки",
+        cartWidth: "Ширина тележки",
+        cartUpright: "Стойка тележки",
+        tier1Shelf: "Ярус 1 (Полка)",
+        cartHandle: "Ручка тележки",
+        rackLength: "Длина стеллажа",
+        rackWidth: "Ширина стеллажа",
+        rearUpright: "Задняя стойка",
+        frontUpright: "Передняя стойка",
+        rollerTrack: "Роликовый трек"
+      },
+      en: {
+        crossbar: "Crossbar",
+        topBeam: "Top Beam",
+        spine30: "30° Spine",
+        baseSupport: "Base Support",
+        uprightPost: "Upright Post",
+        stopper90: "90° Stopper",
+        longBeam: "Longitudinal Beam",
+        sideSupport: "Side Support",
+        workstationPost: "Workstation Post",
+        worktopHeight: "Worktop Height",
+        lightGantry: "Lighting Gantry",
+        cartLength: "Cart Length",
+        cartWidth: "Cart Width",
+        cartUpright: "Cart Upright",
+        tier1Shelf: "Tier 1 Shelf",
+        cartHandle: "Push Handle",
+        rackLength: "Rack Length",
+        rackWidth: "Rack Width",
+        rearUpright: "Rear Upright",
+        frontUpright: "Front Upright",
+        rollerTrack: "Roller Track"
+      },
+      pl: {
+        crossbar: "Poprzeczka",
+        topBeam: "Belka górna",
+        spine30: "Belka 30°",
+        baseSupport: "Podstawa stołu",
+        uprightPost: "Słupek pionowy",
+        stopper90: "Ogranicznik 90°",
+        longBeam: "Belka wzdłużna",
+        sideSupport: "Podpora boczna",
+        workstationPost: "Słupek stanowiska",
+        worktopHeight: "Wysokość blatu",
+        lightGantry: "Belka oświetlenia",
+        cartLength: "Długość wózka",
+        cartWidth: "Szerokość wózka",
+        cartUpright: "Słupek wózka",
+        tier1Shelf: "Poziom 1 (Półka)",
+        cartHandle: "Uchwyt wózka",
+        rackLength: "Długość regału",
+        rackWidth: "Szerokość regału",
+        rearUpright: "Tylny słupek",
+        frontUpright: "Przedni słupek",
+        rollerTrack: "Tor rolkowy"
+      }
+    };
 
-      // Uprights
-      const upL = createPipeMesh(new THREE.Vector3(-120, R_pipe, -60), new THREE.Vector3(-120, 180, -60), chromePipeMat);
-      const upR = createPipeMesh(new THREE.Vector3(120, R_pipe, -60), new THREE.Vector3(120, 180, -60), chromePipeMat);
-      stepGroups[2].add(upL, upR);
-      registerScenePart("Стойка вертикальная левая 1200 мм", "pipe", 2, upL, 1200);
-      registerScenePart("Стойка вертикальная правая 1200 мм", "pipe", 2, upR, 1200);
+    function createDimensionTexture(text, sub = "") {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256; canvas.height = 96;
+      const ctx = canvas.getContext('2d');
 
-      // Tabletop
-      const table = new THREE.Mesh(new THREE.BoxGeometry(260, 6, 140), woodMat);
-      table.position.set(0, 90, 0);
-      stepGroups[4].add(table);
-      registerScenePart("Столешница ESD 1200×600", "board", 4, table);
+      const r = 16;
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = 'rgba(11, 14, 20, 0.92)';
+      ctx.strokeStyle = '#F7A600'; // Bybit Gold
+      ctx.lineWidth = 4;
 
-      // Top Gantry
-      const gantry = createPipeMesh(new THREE.Vector3(-120, 180, -60), new THREE.Vector3(120, 180, -60), chromePipeMat);
-      stepGroups[5].add(gantry);
-      registerScenePart("Верхняя балка светильника 1200 мм", "pipe", 5, gantry, 1200);
+      ctx.beginPath();
+      ctx.moveTo(r, 4);
+      ctx.lineTo(w - r, 4);
+      ctx.quadraticCurveTo(w - 4, 4, w - 4, r);
+      ctx.lineTo(w - 4, h - r);
+      ctx.quadraticCurveTo(w - 4, h - 4, w - r, h - 4);
+      ctx.lineTo(r, h - 4);
+      ctx.quadraticCurveTo(4, h - 4, 4, h - r);
+      ctx.lineTo(4, r);
+      ctx.quadraticCurveTo(4, 4, r, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 36px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, w / 2, sub ? h / 2 - 12 : h / 2);
+
+      if (sub) {
+        ctx.fillStyle = '#F7A600';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(sub, w / 2, h / 2 + 22);
+      }
+
+      return new THREE.CanvasTexture(canvas);
     }
-    function buildKLTCart() {
-      // Step 1: Base rectangular frame 800x600 mm + 4 casters
-      const b1 = createPipeMesh(new THREE.Vector3(-80, 12, 60), new THREE.Vector3(80, 12, 60), chromePipeMat);
-      const b2 = createPipeMesh(new THREE.Vector3(-80, 12, -60), new THREE.Vector3(80, 12, -60), chromePipeMat);
-      const b3 = createPipeMesh(new THREE.Vector3(-80, 12, 60), new THREE.Vector3(-80, 12, -60), chromePipeMat);
-      const b4 = createPipeMesh(new THREE.Vector3(80, 12, 60), new THREE.Vector3(80, 12, -60), chromePipeMat);
-      stepGroups[1].add(b1, b2, b3, b4);
-      registerScenePart("Рама основания 800x600 мм", "pipe", 1, b1, 800);
 
-      // 4 Castor wheels
-      const castorPositions = [[-75, 5, 55], [75, 5, 55], [-75, 5, -55], [75, 5, -55]];
-      castorPositions.forEach((pos) => {
-        const wheelGroup = new THREE.Group();
-        const wheelMesh = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 5, 16), rubberCapBlackMat);
-        wheelMesh.rotation.z = Math.PI / 2;
-        const bracket = new THREE.Mesh(new THREE.BoxGeometry(6, 8, 6), clampMetalMat);
-        bracket.position.y = 5;
-        wheelGroup.add(wheelMesh, bracket);
-        wheelGroup.position.set(pos[0], pos[1], pos[2]);
-        stepGroups[1].add(wheelGroup);
+    function createDimensionSprite(text, sub = "") {
+      const tex = createDimensionTexture(text, sub);
+      const spriteMat = new THREE.SpriteMaterial({ map: tex, depthTest: false, depthWrite: false });
+      const sprite = new THREE.Sprite(spriteMat);
+      sprite.scale.set(36, 13.5, 1);
+      return sprite;
+    }
+
+    function createDimLine(p1, p2, offset) {
+      const g = new THREE.Group();
+      const a = p1.clone().add(offset);
+      const b = p2.clone().add(offset);
+
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xF7A600, depthTest: false, transparent: true, opacity: 0.85 });
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([a, b]);
+      g.add(new THREE.Line(lineGeo, lineMat));
+
+      const w1Geo = new THREE.BufferGeometry().setFromPoints([p1, a]);
+      const w2Geo = new THREE.BufferGeometry().setFromPoints([p2, b]);
+      const wMat = new THREE.LineDashedMaterial({ color: 0xB87A00, dashSize: 4, gapSize: 3, depthTest: false, transparent: true, opacity: 0.65 });
+      const w1 = new THREE.Line(w1Geo, wMat); w1.computeLineDistances();
+      const w2 = new THREE.Line(w2Geo, wMat); w2.computeLineDistances();
+      g.add(w1, w2);
+
+      return g;
+    }
+
+    function rebuildDimensionsForProject(projId) {
+      if (!dimensionsGroup) return;
+      while (dimensionsGroup.children.length > 0) {
+        dimensionsGroup.remove(dimensionsGroup.children[0]);
+      }
+
+      const lang = currentLang || 'ru';
+      const unit = (i18n[lang] && i18n[lang].unitMm) || (lang === 'ru' ? 'мм' : 'mm');
+      const d = dimLabels[lang] || dimLabels.ru;
+
+      if (projId === 'fixture_shelf') {
+        const W_f = 234.375, D_b = 156.25, H_b = 90.625;
+        const FL = new THREE.Vector3(-W_f/2, R_pipe, D_b/2);
+        const FR = new THREE.Vector3(W_f/2, R_pipe, D_b/2);
+        const BL = new THREE.Vector3(-W_f/2, R_pipe, -D_b/2);
+        const BR = new THREE.Vector3(W_f/2, R_pipe, -D_b/2);
+        const TL = new THREE.Vector3(-W_f/2, H_b + R_pipe, -D_b/2);
+        const TR = new THREE.Vector3(W_f/2, H_b + R_pipe, -D_b/2);
+
+        const sFront = createDimensionSprite(`750 ${unit}`, d.crossbar);
+        sFront.position.set(0, R_pipe + 16, D_b/2 + 18);
+        dimensionsGroup.add(sFront);
+        dimensionsGroup.add(createDimLine(FL, FR, new THREE.Vector3(0, 10, 16)));
+
+        const sTop = createDimensionSprite(`750 ${unit}`, d.topBeam);
+        sTop.position.set(0, H_b + R_pipe + 18, -D_b/2);
+        dimensionsGroup.add(sTop);
+        dimensionsGroup.add(createDimLine(TL, TR, new THREE.Vector3(0, 14, 0)));
+
+        const sBase = createDimensionSprite(`500 ${unit}`, d.baseSupport);
+        sBase.position.set(-W_f/2 - 24, R_pipe + 12, 0);
+        dimensionsGroup.add(sBase);
+        dimensionsGroup.add(createDimLine(FL, BL, new THREE.Vector3(-16, 8, 0)));
+
+        const sPost = createDimensionSprite(`290 ${unit}`, d.uprightPost);
+        sPost.position.set(W_f/2 + 24, (R_pipe + H_b + R_pipe)/2, -D_b/2 - 12);
+        dimensionsGroup.add(sPost);
+        dimensionsGroup.add(createDimLine(BR, TR, new THREE.Vector3(16, 0, -10)));
+
+        const sSpine = createDimensionSprite(`580 ${unit}`, d.spine30);
+        sSpine.position.set(24, (R_pipe + H_b)/2 + 14, 0);
+        dimensionsGroup.add(sSpine);
+
+      } else if (projId === 'lean_workstation') {
+        const sLen = createDimensionSprite(`1200 ${unit}`, d.longBeam);
+        sLen.position.set(0, 20, 78);
+        dimensionsGroup.add(sLen);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-120, 10, 60), new THREE.Vector3(120, 10, 60), new THREE.Vector3(0, 0, 18)));
+
+        const sDepth = createDimensionSprite(`600 ${unit}`, d.sideSupport);
+        sDepth.position.set(-138, 20, 0);
+        dimensionsGroup.add(sDepth);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-120, 10, 60), new THREE.Vector3(-120, 10, -60), new THREE.Vector3(-18, 0, 0)));
+
+        const sPost = createDimensionSprite(`1750 ${unit}`, d.workstationPost);
+        sPost.position.set(138, 95, -60);
+        dimensionsGroup.add(sPost);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(120, 10, -60), new THREE.Vector3(120, 175, -60), new THREE.Vector3(18, 0, 0)));
+
+        const sTable = createDimensionSprite(`850 ${unit}`, d.worktopHeight);
+        sTable.position.set(138, 48, 60);
+        dimensionsGroup.add(sTable);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(120, 10, 60), new THREE.Vector3(120, 85, 60), new THREE.Vector3(18, 0, 0)));
+
+      } else if (projId === 'klt_cart') {
+        const sLen = createDimensionSprite(`800 ${unit}`, d.cartLength);
+        sLen.position.set(0, 28, 78);
+        dimensionsGroup.add(sLen);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-80, 18, 60), new THREE.Vector3(80, 18, 60), new THREE.Vector3(0, 0, 18)));
+
+        const sDepth = createDimensionSprite(`600 ${unit}`, d.cartWidth);
+        sDepth.position.set(-98, 28, 0);
+        dimensionsGroup.add(sDepth);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-80, 18, 60), new THREE.Vector3(-80, 18, -60), new THREE.Vector3(-18, 0, 0)));
+
+        const sPost = createDimensionSprite(`950 ${unit}`, d.cartUpright);
+        sPost.position.set(98, 85, -60);
+        dimensionsGroup.add(sPost);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(80, 18, -60), new THREE.Vector3(80, 155, -60), new THREE.Vector3(18, 0, 0)));
+
+      } else if (projId === 'fifo_rack') {
+        const sLen = createDimensionSprite(`1000 ${unit}`, d.rackLength);
+        sLen.position.set(0, 25, 88);
+        dimensionsGroup.add(sLen);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-100, 10, 70), new THREE.Vector3(100, 10, 70), new THREE.Vector3(0, 0, 18)));
+
+        const sDepth = createDimensionSprite(`800 ${unit}`, d.rackWidth);
+        sDepth.position.set(-118, 25, 0);
+        dimensionsGroup.add(sDepth);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-100, 10, 70), new THREE.Vector3(-100, 10, -70), new THREE.Vector3(-18, 0, 0)));
+
+        const sRear = createDimensionSprite(`1500 ${unit}`, d.rearUpright);
+        sRear.position.set(118, 85, -70);
+        dimensionsGroup.add(sRear);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(100, 10, -70), new THREE.Vector3(100, 160, -70), new THREE.Vector3(18, 0, 0)));
+
+        const sFront = createDimensionSprite(`1100 ${unit}`, d.frontUpright);
+        sFront.position.set(118, 65, 70);
+        dimensionsGroup.add(sFront);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(100, 10, 70), new THREE.Vector3(100, 120, 70), new THREE.Vector3(18, 0, 0)));
+      }
+
+      dimensionsGroup.visible = showDimensions;
+    }
+
+    // =============================================================
+    // 4. PROCEDURAL 3D MODELS WITH FULL FIXTURE FEATURE PARITY
+    // =============================================================
+
+    function buildLeanWorkstation() {
+      // Step 1: Base Frame (1200x600 mm) + 4 HJ-2 Clamps + 4 M12 Feet + Center Pipe
+      const FL = new THREE.Vector3(-120, 10, 60);
+      const FR = new THREE.Vector3(120, 10, 60);
+      const BL = new THREE.Vector3(-120, 10, -60);
+      const BR = new THREE.Vector3(120, 10, -60);
+
+      const pFront = createPipeMesh(FL, FR, chromePipeMat);
+      const pBack = createPipeMesh(BL, BR, chromePipeMat);
+      const pLeft = createPipeMesh(FL, BL, chromePipeMat);
+      const pRight = createPipeMesh(FR, BR, chromePipeMat);
+      const pMid = createPipeMesh(new THREE.Vector3(0, 10, 60), new THREE.Vector3(0, 10, -60), chromePipeMat);
+
+      stepGroups[1].add(pFront, pBack, pLeft, pRight, pMid);
+      registerScenePart("Продольная балка передняя 1200 мм", "pipe", 1, pFront, 1200);
+      registerScenePart("Продольная балка задняя 1200 мм", "pipe", 1, pBack, 1200);
+      registerScenePart("Поперечная опора левая 600 мм", "pipe", 1, pLeft, 600);
+      registerScenePart("Поперечная опора правая 600 мм", "pipe", 1, pRight, 600);
+      registerScenePart("Центральная стяжка 600 мм", "pipe", 1, pMid, 600);
+
+      // 4 HJ-2 3D-corner clamps
+      const hj2_FL = createHJ2GroupMesh(FL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_FR = createHJ2GroupMesh(FR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_BL = createHJ2GroupMesh(BL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj2_BR = createHJ2GroupMesh(BR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[1].add(hj2_FL, hj2_FR, hj2_BL, hj2_BR);
+      registerScenePart("Зажим HJ-2 передний левый", "clamp", 1, hj2_FL);
+      registerScenePart("Зажим HJ-2 передний правый", "clamp", 1, hj2_FR);
+      registerScenePart("Зажим HJ-2 задний левый", "clamp", 1, hj2_BL);
+      registerScenePart("Зажим HJ-2 задний правый", "clamp", 1, hj2_BR);
+
+      // 2 HJ-1 clamps for center pipe
+      const hj1_mF = createHJ1GroupMesh(new THREE.Vector3(0, 10, 60), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1));
+      const hj1_mB = createHJ1GroupMesh(new THREE.Vector3(0, 10, -60), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[1].add(hj1_mF, hj1_mB);
+      registerScenePart("Зажим HJ-1 передней стяжки", "clamp", 1, hj1_mF);
+      registerScenePart("Зажим HJ-1 задней стяжки", "clamp", 1, hj1_mB);
+
+      // 4 Leveling feet M12
+      const footFL = createM12FootMesh(new THREE.Vector3(-120, 0, 60));
+      const footFR = createM12FootMesh(new THREE.Vector3(120, 0, 60));
+      const footBL = createM12FootMesh(new THREE.Vector3(-120, 0, -60));
+      const footBR = createM12FootMesh(new THREE.Vector3(120, 0, -60));
+      stepGroups[1].add(footFL, footFR, footBL, footBR);
+      registerScenePart("Опора M12 передняя левая", "hardware", 1, footFL);
+      registerScenePart("Опора M12 передняя правая", "hardware", 1, footFR);
+      registerScenePart("Опора M12 задняя левая", "hardware", 1, footBL);
+      registerScenePart("Опора M12 задняя правая", "hardware", 1, footBR);
+
+      // Step 2: 4 Vertical Uprights (2 front 850 mm + 2 rear 1750 mm) + Rear Reinforcing Beam
+      const FL_top = new THREE.Vector3(-120, 85, 60);
+      const FR_top = new THREE.Vector3(120, 85, 60);
+      const BL_top = new THREE.Vector3(-120, 175, -60);
+      const BR_top = new THREE.Vector3(120, 175, -60);
+
+      const upFL = createPipeMesh(FL, FL_top, chromePipeMat);
+      const upFR = createPipeMesh(FR, FR_top, chromePipeMat);
+      const upBL = createPipeMesh(BL, BL_top, chromePipeMat);
+      const upBR = createPipeMesh(BR, BR_top, chromePipeMat);
+      const rearMid = createPipeMesh(new THREE.Vector3(-120, 85, -60), new THREE.Vector3(120, 85, -60), chromePipeMat);
+
+      stepGroups[2].add(upFL, upFR, upBL, upBR, rearMid);
+      registerScenePart("Стойка передняя левая 850 мм", "pipe", 2, upFL, 850);
+      registerScenePart("Стойка передняя правая 850 мм", "pipe", 2, upFR, 850);
+      registerScenePart("Стойка задняя левая 1750 мм", "pipe", 2, upBL, 1750);
+      registerScenePart("Стойка задняя правая 1750 мм", "pipe", 2, upBR, 1750);
+      registerScenePart("Задняя связь жесткости 1200 мм", "pipe", 2, rearMid, 1200);
+
+      // 2 HJ-1 clamps on rear mid beam
+      const hj1_rL = createHJ1GroupMesh(new THREE.Vector3(-120, 85, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_rR = createHJ1GroupMesh(new THREE.Vector3(120, 85, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      stepGroups[2].add(hj1_rL, hj1_rR);
+      registerScenePart("Зажим HJ-1 задней связи левый", "clamp", 2, hj1_rL);
+      registerScenePart("Зажим HJ-1 задней связи правый", "clamp", 2, hj1_rR);
+
+      // Step 3: Tabletop Support Frame & Lower Tool Shelf
+      const tFront = createPipeMesh(FL_top, FR_top, chromePipeMat);
+      const tLeft = createPipeMesh(FL_top, new THREE.Vector3(-120, 85, -60), chromePipeMat);
+      const tRight = createPipeMesh(FR_top, new THREE.Vector3(120, 85, -60), chromePipeMat);
+      stepGroups[3].add(tFront, tLeft, tRight);
+      registerScenePart("Подстолье переднее 1200 мм", "pipe", 3, tFront, 1200);
+      registerScenePart("Подстолье боковое левое 600 мм", "pipe", 3, tLeft, 600);
+      registerScenePart("Подстолье боковое правое 600 мм", "pipe", 3, tRight, 600);
+
+      // 4 HJ-1 clamps at tabletop frame corners
+      const hj1_tFL = createHJ1GroupMesh(FL_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_tFR = createHJ1GroupMesh(FR_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      const hj1_tBL = createHJ1GroupMesh(new THREE.Vector3(-120, 85, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj1_tBR = createHJ1GroupMesh(new THREE.Vector3(120, 85, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[3].add(hj1_tFL, hj1_tFR, hj1_tBL, hj1_tBR);
+      registerScenePart("Зажим HJ-1 подстолья передний левый", "clamp", 3, hj1_tFL);
+      registerScenePart("Зажим HJ-1 подстолья передний правый", "clamp", 3, hj1_tFR);
+      registerScenePart("Зажим HJ-1 подстолья задний левый", "clamp", 3, hj1_tBL);
+      registerScenePart("Зажим HJ-1 подстолья задний правый", "clamp", 3, hj1_tBR);
+
+      // Lower storage shelf plate
+      const shelfGeo = new THREE.BoxGeometry(220, 4, 100);
+      const shelfMesh = new THREE.Mesh(shelfGeo, shelfMetalMat);
+      shelfMesh.position.set(0, 22, 0);
+      stepGroups[3].add(shelfMesh);
+      registerScenePart("Нижняя полка для оснастки 1100×500", "board", 3, shelfMesh);
+
+      // Step 4: ESD Tabletop & Grounding Bus
+      const tableGeo = new THREE.BoxGeometry(260, 8, 140);
+      const tableMesh = new THREE.Mesh(tableGeo, woodMat);
+      tableMesh.position.set(0, 89, 0);
+      tableMesh.castShadow = true;
+      tableMesh.receiveShadow = true;
+      stepGroups[4].add(tableMesh);
+      registerScenePart("Столешница ESD 1300×700 мм", "board", 4, tableMesh);
+
+      // ESD Wrist Strap Socket & Power Block
+      const esdSocket = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 8), clampMetalMat);
+      esdSocket.position.set(122, 86, 62);
+      const pwrBlock = new THREE.Mesh(new THREE.BoxGeometry(60, 6, 12), clampMetalMat);
+      pwrBlock.position.set(0, 93, -56);
+      stepGroups[4].add(esdSocket, pwrBlock);
+      registerScenePart("ESD разъем браслета", "hardware", 4, esdSocket);
+      registerScenePart("Блок розеток 220V", "hardware", 4, pwrBlock);
+
+      // Step 5: Upper Lighting Gantry, LED Module & SOP Clipboard
+      const boomL = createPipeMesh(BL_top, new THREE.Vector3(-120, 175, -10), chromePipeMat);
+      const boomR = createPipeMesh(BR_top, new THREE.Vector3(120, 175, -10), chromePipeMat);
+      const gantryTop = createPipeMesh(new THREE.Vector3(-120, 175, -10), new THREE.Vector3(120, 175, -10), chromePipeMat);
+      stepGroups[5].add(boomL, boomR, gantryTop);
+      registerScenePart("Консоль светильника левая 400 мм", "pipe", 5, boomL, 400);
+      registerScenePart("Консоль светильника правая 400 мм", "pipe", 5, boomR, 400);
+      registerScenePart("Верхняя балка подвеса 1200 мм", "pipe", 5, gantryTop, 1200);
+
+      // 4 HJ-1 clamps for gantry
+      const hj1_gBL = createHJ1GroupMesh(BL_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj1_gBR = createHJ1GroupMesh(BR_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj1_gFL = createHJ1GroupMesh(new THREE.Vector3(-120, 175, -10), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1));
+      const hj1_gFR = createHJ1GroupMesh(new THREE.Vector3(120, 175, -10), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, -1));
+      stepGroups[5].add(hj1_gBL, hj1_gBR, hj1_gFL, hj1_gFR);
+      registerScenePart("Зажим HJ-1 консоли левый", "clamp", 5, hj1_gBL);
+      registerScenePart("Зажим HJ-1 консоли правый", "clamp", 5, hj1_gBR);
+      registerScenePart("Зажим HJ-1 балки левый", "clamp", 5, hj1_gFL);
+      registerScenePart("Зажим HJ-1 балки правый", "clamp", 5, hj1_gFR);
+
+      // LED Luminaire Lamp
+      const lampHousing = new THREE.Mesh(new THREE.BoxGeometry(160, 4, 10), clampMetalMat);
+      lampHousing.position.set(0, 173, -10);
+      const ledFaceMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffee, emissiveIntensity: 0.9 });
+      const ledFace = new THREE.Mesh(new THREE.BoxGeometry(156, 1, 8), ledFaceMat);
+      ledFace.position.set(0, 170.5, -10);
+      stepGroups[5].add(lampHousing, ledFace);
+      registerScenePart("Светодиодный светильник 1200 мм", "part", 5, lampHousing);
+
+      // SOP Clipboard A4
+      const clipBoard = new THREE.Mesh(new THREE.BoxGeometry(35, 45, 2), woodMat);
+      clipBoard.position.set(-60, 130, -58);
+      stepGroups[5].add(clipBoard);
+      registerScenePart("Планшет SOP А4 на трубу", "part", 5, clipBoard);
+    }
+
+    function buildKLTCart() {
+      // Step 1: Base Frame (800x600 mm) + 4 HJ-2 Clamps + 4 Heavy-Duty Casters
+      const FL = new THREE.Vector3(-80, 18, 60);
+      const FR = new THREE.Vector3(80, 18, 60);
+      const BL = new THREE.Vector3(-80, 18, -60);
+      const BR = new THREE.Vector3(80, 18, -60);
+
+      const b1 = createPipeMesh(FL, FR, chromePipeMat);
+      const b2 = createPipeMesh(BL, BR, chromePipeMat);
+      const b3 = createPipeMesh(FL, BL, chromePipeMat);
+      const b4 = createPipeMesh(FR, BR, chromePipeMat);
+      stepGroups[1].add(b1, b2, b3, b4);
+      registerScenePart("Продольная балка основания 800 мм", "pipe", 1, b1, 800);
+      registerScenePart("Продольная балка задняя 800 мм", "pipe", 1, b2, 800);
+      registerScenePart("Поперечина основания левая 600 мм", "pipe", 1, b3, 600);
+      registerScenePart("Поперечина основания правая 600 мм", "pipe", 1, b4, 600);
+
+      // 4 HJ-2 3D-clamps at the 4 corners
+      const hj2_FL = createHJ2GroupMesh(FL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_FR = createHJ2GroupMesh(FR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_BL = createHJ2GroupMesh(BL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj2_BR = createHJ2GroupMesh(BR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[1].add(hj2_FL, hj2_FR, hj2_BL, hj2_BR);
+      registerScenePart("Зажим HJ-2 передний левый", "clamp", 1, hj2_FL);
+      registerScenePart("Зажим HJ-2 передний правый", "clamp", 1, hj2_FR);
+      registerScenePart("Зажим HJ-2 задний левый", "clamp", 1, hj2_BL);
+      registerScenePart("Зажим HJ-2 задний правый", "clamp", 1, hj2_BR);
+
+      // 4 Heavy-Duty Casters Ø75 mm with Swivel Brackets
+      const cFL = createCasterWheelMesh(new THREE.Vector3(-75, 5, 55));
+      const cFR = createCasterWheelMesh(new THREE.Vector3(75, 5, 55));
+      const cBL = createCasterWheelMesh(new THREE.Vector3(-75, 5, -55));
+      const cBR = createCasterWheelMesh(new THREE.Vector3(75, 5, -55));
+      stepGroups[1].add(cFL, cFR, cBL, cBR);
+      registerScenePart("Колесо поворотное Ø75 переднее левое", "hardware", 1, cFL);
+      registerScenePart("Колесо поворотное Ø75 переднее правое", "hardware", 1, cFR);
+      registerScenePart("Колесо поворотное Ø75 заднее левое", "hardware", 1, cBL);
+      registerScenePart("Колесо поворотное Ø75 заднее правое", "hardware", 1, cBR);
+
+      // Step 2: 4 Vertical Posts 950 mm + Protective Caps
+      const pFL = createPipeMesh(FL, new THREE.Vector3(-80, 155, 60), chromePipeMat);
+      const pFR = createPipeMesh(FR, new THREE.Vector3(80, 155, 60), chromePipeMat);
+      const pBL = createPipeMesh(BL, new THREE.Vector3(-80, 155, -60), chromePipeMat);
+      const pBR = createPipeMesh(BR, new THREE.Vector3(80, 155, -60), chromePipeMat);
+      stepGroups[2].add(pFL, pFR, pBL, pBR);
+      registerScenePart("Стойка вертикальная передняя левая 950 мм", "pipe", 2, pFL, 950);
+      registerScenePart("Стойка вертикальная передняя правая 950 мм", "pipe", 2, pFR, 950);
+      registerScenePart("Стойка вертикальная задняя левая 950 мм", "pipe", 2, pBL, 950);
+      registerScenePart("Стойка вертикальная задняя правая 950 мм", "pipe", 2, pBR, 950);
+
+      // 4 Black ESD End Caps on posts
+      const capGeo = new THREE.CylinderGeometry(R_pipe * 1.15, R_pipe * 1.15, 6, 24);
+      [[-80, 157, 60], [80, 157, 60], [-80, 157, -60], [80, 157, -60]].forEach((pos, idx) => {
+        const cap = new THREE.Mesh(capGeo, rubberCapBlackMat);
+        cap.position.set(pos[0], pos[1], pos[2]);
+        stepGroups[2].add(cap);
+        registerScenePart("Заглушка ESD стойки " + (idx + 1), "hardware", 2, cap);
       });
 
-      // Step 2: 4 Vertical posts (H=950mm)
-      const p1 = createPipeMesh(new THREE.Vector3(-80, 12, 60), new THREE.Vector3(-80, 160, 60), chromePipeMat);
-      const p2 = createPipeMesh(new THREE.Vector3(80, 12, 60), new THREE.Vector3(80, 160, 60), chromePipeMat);
-      const p3 = createPipeMesh(new THREE.Vector3(-80, 12, -60), new THREE.Vector3(-80, 160, -60), chromePipeMat);
-      const p4 = createPipeMesh(new THREE.Vector3(80, 12, -60), new THREE.Vector3(80, 160, -60), chromePipeMat);
-      stepGroups[2].add(p1, p2, p3, p4);
-      registerScenePart("Стойки вертикальные 950 мм", "pipe", 2, p1, 950);
+      // Step 3: Tier 1 Shelf Frame (Y=70) + 4 HJ-1 Clamps + Deck Plate
+      const s1F = createPipeMesh(new THREE.Vector3(-80, 70, 60), new THREE.Vector3(80, 70, 60), chromePipeMat);
+      const s1B = createPipeMesh(new THREE.Vector3(-80, 70, -60), new THREE.Vector3(80, 70, -60), chromePipeMat);
+      const s1L = createPipeMesh(new THREE.Vector3(-80, 70, 60), new THREE.Vector3(-80, 70, -60), chromePipeMat);
+      const s1R = createPipeMesh(new THREE.Vector3(80, 70, 60), new THREE.Vector3(80, 70, -60), chromePipeMat);
+      stepGroups[3].add(s1F, s1B, s1L, s1R);
+      registerScenePart("Балка яруса 1 передняя 800 мм", "pipe", 3, s1F, 800);
+      registerScenePart("Балка яруса 1 задняя 800 мм", "pipe", 3, s1B, 800);
+      registerScenePart("Поперечина яруса 1 левая 600 мм", "pipe", 3, s1L, 600);
+      registerScenePart("Поперечина яруса 1 правая 600 мм", "pipe", 3, s1R, 600);
 
-      // Step 3: Tier 1 shelf (Y=85)
-      const m1 = createPipeMesh(new THREE.Vector3(-80, 85, 60), new THREE.Vector3(80, 85, 60), chromePipeMat);
-      const m2 = createPipeMesh(new THREE.Vector3(-80, 85, -60), new THREE.Vector3(80, 85, -60), chromePipeMat);
-      const m3 = createPipeMesh(new THREE.Vector3(-80, 85, 60), new THREE.Vector3(-80, 85, -60), chromePipeMat);
-      const m4 = createPipeMesh(new THREE.Vector3(80, 85, 60), new THREE.Vector3(80, 85, -60), chromePipeMat);
-      stepGroups[3].add(m1, m2, m3, m4);
-      registerScenePart("Полка 1 яруса", "pipe", 3, m1, 800);
+      // 4 HJ-1 clamps at Tier 1 corners
+      const hj1_1FL = createHJ1GroupMesh(new THREE.Vector3(-80, 70, 60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_1FR = createHJ1GroupMesh(new THREE.Vector3(80, 70, 60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      const hj1_1BL = createHJ1GroupMesh(new THREE.Vector3(-80, 70, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_1BR = createHJ1GroupMesh(new THREE.Vector3(80, 70, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      stepGroups[3].add(hj1_1FL, hj1_1FR, hj1_1BL, hj1_1BR);
+      registerScenePart("Зажим HJ-1 яруса 1 передний левый", "clamp", 3, hj1_1FL);
+      registerScenePart("Зажим HJ-1 яруса 1 передний правый", "clamp", 3, hj1_1FR);
+      registerScenePart("Зажим HJ-1 яруса 1 задний левый", "clamp", 3, hj1_1BL);
+      registerScenePart("Зажим HJ-1 яруса 1 задний правый", "clamp", 3, hj1_1BR);
 
-      // Step 4: Tier 2 shelf (Y=155) + Push handle (Y=175)
-      const t1 = createPipeMesh(new THREE.Vector3(-80, 155, 60), new THREE.Vector3(80, 155, 60), chromePipeMat);
-      const t2 = createPipeMesh(new THREE.Vector3(-80, 155, -60), new THREE.Vector3(80, 155, -60), chromePipeMat);
-      const t3 = createPipeMesh(new THREE.Vector3(-80, 155, 60), new THREE.Vector3(-80, 155, -60), chromePipeMat);
-      const t4 = createPipeMesh(new THREE.Vector3(80, 155, 60), new THREE.Vector3(80, 155, -60), chromePipeMat);
-      const handle = createPipeMesh(new THREE.Vector3(80, 175, 45), new THREE.Vector3(105, 175, 0), chromePipeMat);
-      stepGroups[4].add(t1, t2, t3, t4, handle);
-      registerScenePart("Полка 2 яруса и ручка", "pipe", 4, t1, 800);
+      // Tier 1 Deck Plate
+      const deck1 = new THREE.Mesh(new THREE.BoxGeometry(150, 4, 110), shelfMetalMat);
+      deck1.position.set(0, 72, 0);
+      stepGroups[3].add(deck1);
+      registerScenePart("Настил полки 1 яруса", "board", 3, deck1);
 
-      // Step 5: 4 KLT Euro-boxes
-      const boxGeo = new THREE.BoxGeometry(60, 25, 45);
-      const boxMat = new THREE.MeshStandardMaterial({ color: 0x1E40AF, roughness: 0.35, metalness: 0.1 });
-      const bA = new THREE.Mesh(boxGeo, boxMat); bA.position.set(-35, 98, 0);
-      const bB = new THREE.Mesh(boxGeo, boxMat); bB.position.set(35, 98, 0);
-      const bC = new THREE.Mesh(boxGeo, boxMat); bC.position.set(-35, 168, 0);
-      const bD = new THREE.Mesh(boxGeo, boxMat); bD.position.set(35, 168, 0);
-      stepGroups[5].add(bA, bB, bC, bD);
-      registerScenePart("Ящики KLT 400x300", "part", 5, bA);
+      // Step 4: Tier 2 Shelf Frame (Y=135) + 4 HJ-1 Clamps + Ergonomic Handle
+      const s2F = createPipeMesh(new THREE.Vector3(-80, 135, 60), new THREE.Vector3(80, 135, 60), chromePipeMat);
+      const s2B = createPipeMesh(new THREE.Vector3(-80, 135, -60), new THREE.Vector3(80, 135, -60), chromePipeMat);
+      const s2L = createPipeMesh(new THREE.Vector3(-80, 135, 60), new THREE.Vector3(-80, 135, -60), chromePipeMat);
+      const s2R = createPipeMesh(new THREE.Vector3(80, 135, 60), new THREE.Vector3(80, 135, -60), chromePipeMat);
+      stepGroups[4].add(s2F, s2B, s2L, s2R);
+      registerScenePart("Балка яруса 2 передняя 800 мм", "pipe", 4, s2F, 800);
+      registerScenePart("Балка яруса 2 задняя 800 мм", "pipe", 4, s2B, 800);
+      registerScenePart("Поперечина яруса 2 левая 600 мм", "pipe", 4, s2L, 600);
+      registerScenePart("Поперечина яруса 2 правая 600 мм", "pipe", 4, s2R, 600);
+
+      // 4 HJ-1 clamps at Tier 2
+      const hj1_2FL = createHJ1GroupMesh(new THREE.Vector3(-80, 135, 60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_2FR = createHJ1GroupMesh(new THREE.Vector3(80, 135, 60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      const hj1_2BL = createHJ1GroupMesh(new THREE.Vector3(-80, 135, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_2BR = createHJ1GroupMesh(new THREE.Vector3(80, 135, -60), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      stepGroups[4].add(hj1_2FL, hj1_2FR, hj1_2BL, hj1_2BR);
+      registerScenePart("Зажим HJ-1 яруса 2 передний левый", "clamp", 4, hj1_2FL);
+      registerScenePart("Зажим HJ-1 яруса 2 передний правый", "clamp", 4, hj1_2FR);
+      registerScenePart("Зажим HJ-1 яруса 2 задний левый", "clamp", 4, hj1_2BL);
+      registerScenePart("Зажим HJ-1 яруса 2 задний правый", "clamp", 4, hj1_2BR);
+
+      // Ergonomic Push Handle Bar
+      const hBarL = createPipeMesh(new THREE.Vector3(80, 135, -50), new THREE.Vector3(105, 150, -50), chromePipeMat);
+      const hBarR = createPipeMesh(new THREE.Vector3(80, 135, 50), new THREE.Vector3(105, 150, 50), chromePipeMat);
+      const hGrip = createPipeMesh(new THREE.Vector3(105, 150, -50), new THREE.Vector3(105, 150, 50), chromePipeMat);
+      stepGroups[4].add(hBarL, hBarR, hGrip);
+      registerScenePart("Кронштейн ручки левый", "pipe", 4, hBarL, 200);
+      registerScenePart("Кронштейн ручки правый", "pipe", 4, hBarR, 200);
+      registerScenePart("Рукоятка тележки 600 мм", "pipe", 4, hGrip, 600);
+
+      // 2 HJ-1 clamps on handle mount
+      const hj1_hL = createHJ1GroupMesh(new THREE.Vector3(80, 135, -50), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_hR = createHJ1GroupMesh(new THREE.Vector3(80, 135, 50), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      stepGroups[4].add(hj1_hL, hj1_hR);
+      registerScenePart("Зажим HJ-1 ручки левый", "clamp", 4, hj1_hL);
+      registerScenePart("Зажим HJ-1 ручки правый", "clamp", 4, hj1_hR);
+
+      // Tier 2 Deck Plate
+      const deck2 = new THREE.Mesh(new THREE.BoxGeometry(150, 4, 110), shelfMetalMat);
+      deck2.position.set(0, 137, 0);
+      stepGroups[4].add(deck2);
+      registerScenePart("Настил полки 2 яруса", "board", 4, deck2);
+
+      // Step 5: 4 KLT Euro-boxes (2 on Tier 1, 2 on Tier 2)
+      const boxGeo = new THREE.BoxGeometry(55, 24, 42);
+      const boxMatA = new THREE.MeshStandardMaterial({ color: 0x1E40AF, roughness: 0.35, metalness: 0.1 });
+      const box1 = new THREE.Mesh(boxGeo, boxMatA); box1.position.set(-35, 87, 0);
+      const box2 = new THREE.Mesh(boxGeo, boxMatA); box2.position.set(35, 87, 0);
+      const box3 = new THREE.Mesh(boxGeo, boxMatA); box3.position.set(-35, 152, 0);
+      const box4 = new THREE.Mesh(boxGeo, boxMatA); box4.position.set(35, 152, 0);
+      stepGroups[5].add(box1, box2, box3, box4);
+      registerScenePart("Контейнер KLT 400×300 (Ярус 1-А)", "part", 5, box1);
+      registerScenePart("Контейнер KLT 400×300 (Ярус 1-B)", "part", 5, box2);
+      registerScenePart("Контейнер KLT 400×300 (Ярус 2-A)", "part", 5, box3);
+      registerScenePart("Контейнер KLT 400×300 (Ярус 2-B)", "part", 5, box4);
     }
 
     function buildFIFORack() {
-      // Step 1: Base footprint frame 1000x800 mm
-      const f1 = createPipeMesh(new THREE.Vector3(-100, R_pipe, 70), new THREE.Vector3(100, R_pipe, 70), chromePipeMat);
-      const f2 = createPipeMesh(new THREE.Vector3(-100, R_pipe, -70), new THREE.Vector3(100, R_pipe, -70), chromePipeMat);
-      const f3 = createPipeMesh(new THREE.Vector3(-100, R_pipe, 70), new THREE.Vector3(-100, R_pipe, -70), chromePipeMat);
-      const f4 = createPipeMesh(new THREE.Vector3(100, R_pipe, 70), new THREE.Vector3(100, R_pipe, -70), chromePipeMat);
+      // Step 1: Base Footprint Frame (1000x800 mm) + 4 HJ-2 Clamps + 4 M12 Leveling Feet
+      const FL = new THREE.Vector3(-100, 10, 70);
+      const FR = new THREE.Vector3(100, 10, 70);
+      const BL = new THREE.Vector3(-100, 10, -70);
+      const BR = new THREE.Vector3(100, 10, -70);
+
+      const f1 = createPipeMesh(FL, FR, chromePipeMat);
+      const f2 = createPipeMesh(BL, BR, chromePipeMat);
+      const f3 = createPipeMesh(FL, BL, chromePipeMat);
+      const f4 = createPipeMesh(FR, BR, chromePipeMat);
       stepGroups[1].add(f1, f2, f3, f4);
-      registerScenePart("Рама основания FIFO", "pipe", 1, f1, 1000);
+      registerScenePart("Балка основания передняя 1000 мм", "pipe", 1, f1, 1000);
+      registerScenePart("Балка основания задняя 1000 мм", "pipe", 1, f2, 1000);
+      registerScenePart("Поперечина основания левая 800 мм", "pipe", 1, f3, 800);
+      registerScenePart("Поперечина основания правая 800 мм", "pipe", 1, f4, 800);
 
-      // Step 2: Vertical posts (Front H=130, Rear H=175 for slope)
-      const upF1 = createPipeMesh(new THREE.Vector3(-100, R_pipe, 70), new THREE.Vector3(-100, 130, 70), chromePipeMat);
-      const upF2 = createPipeMesh(new THREE.Vector3(100, R_pipe, 70), new THREE.Vector3(100, 130, 70), chromePipeMat);
-      const upR1 = createPipeMesh(new THREE.Vector3(-100, R_pipe, -70), new THREE.Vector3(-100, 175, -70), chromePipeMat);
-      const upR2 = createPipeMesh(new THREE.Vector3(100, R_pipe, -70), new THREE.Vector3(100, 175, -70), chromePipeMat);
-      stepGroups[2].add(upF1, upF2, upR1, upR2);
-      registerScenePart("Стойки стеллажа (наклон)", "pipe", 2, upF1, 1500);
+      // 4 HJ-2 3D-clamps at the 4 base corners
+      const hj2_FL = createHJ2GroupMesh(FL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_FR = createHJ2GroupMesh(FR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_BL = createHJ2GroupMesh(BL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj2_BR = createHJ2GroupMesh(BR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[1].add(hj2_FL, hj2_FR, hj2_BL, hj2_BR);
+      registerScenePart("Зажим HJ-2 передний левый", "clamp", 1, hj2_FL);
+      registerScenePart("Зажим HJ-2 передний правый", "clamp", 1, hj2_FR);
+      registerScenePart("Зажим HJ-2 задний левый", "clamp", 1, hj2_BL);
+      registerScenePart("Зажим HJ-2 задний правый", "clamp", 1, hj2_BR);
 
-      // Step 3: Inclined roller track supports
-      const inc1 = createPipeMesh(new THREE.Vector3(-70, 160, -70), new THREE.Vector3(-70, 115, 70), centralPipeMat);
-      const inc2 = createPipeMesh(new THREE.Vector3(0, 160, -70), new THREE.Vector3(0, 115, 70), centralPipeMat);
-      const inc3 = createPipeMesh(new THREE.Vector3(70, 160, -70), new THREE.Vector3(70, 115, 70), centralPipeMat);
-      stepGroups[3].add(inc1, inc2, inc3);
-      registerScenePart("Рольганг гравитационный", "pipe", 3, inc1, 1200);
+      // 4 M12 Leveling Feet
+      const footFL = createM12FootMesh(new THREE.Vector3(-100, 0, 70));
+      const footFR = createM12FootMesh(new THREE.Vector3(100, 0, 70));
+      const footBL = createM12FootMesh(new THREE.Vector3(-100, 0, -70));
+      const footBR = createM12FootMesh(new THREE.Vector3(100, 0, -70));
+      stepGroups[1].add(footFL, footFR, footBL, footBR);
+      registerScenePart("Опора M12 передняя левая", "hardware", 1, footFL);
+      registerScenePart("Опора M12 передняя правая", "hardware", 1, footFR);
+      registerScenePart("Опора M12 задняя левая", "hardware", 1, footBL);
+      registerScenePart("Опора M12 задняя правая", "hardware", 1, footBR);
 
-      // Step 4: Side guide rails and end stoppers
-      const gL = createPipeMesh(new THREE.Vector3(-95, 170, -70), new THREE.Vector3(-95, 125, 70), chromePipeMat);
-      const gR = createPipeMesh(new THREE.Vector3(95, 170, -70), new THREE.Vector3(95, 125, 70), chromePipeMat);
-      const stopPipe = createPipeMesh(new THREE.Vector3(-95, 128, 70), new THREE.Vector3(95, 128, 70), centralPipeMat);
+      // Step 2: 4 Vertical Posts (Front H=120, Rear H=160 for slope) + Top Crossbars
+      const FL_top = new THREE.Vector3(-100, 120, 70);
+      const FR_top = new THREE.Vector3(100, 120, 70);
+      const BL_top = new THREE.Vector3(-100, 160, -70);
+      const BR_top = new THREE.Vector3(100, 160, -70);
+
+      const upFL = createPipeMesh(FL, FL_top, chromePipeMat);
+      const upFR = createPipeMesh(FR, FR_top, chromePipeMat);
+      const upBL = createPipeMesh(BL, BL_top, chromePipeMat);
+      const upBR = createPipeMesh(BR, BR_top, chromePipeMat);
+      const topF = createPipeMesh(FL_top, FR_top, chromePipeMat);
+      const topB = createPipeMesh(BL_top, BR_top, chromePipeMat);
+
+      stepGroups[2].add(upFL, upFR, upBL, upBR, topF, topB);
+      registerScenePart("Стойка передняя левая 1100 мм", "pipe", 2, upFL, 1100);
+      registerScenePart("Стойка передняя правая 1100 мм", "pipe", 2, upFR, 1100);
+      registerScenePart("Стойка задняя левая 1500 мм", "pipe", 2, upBL, 1500);
+      registerScenePart("Стойка задняя правая 1500 мм", "pipe", 2, upBR, 1500);
+      registerScenePart("Верхняя поперечина передняя 1000 мм", "pipe", 2, topF, 1000);
+      registerScenePart("Верхняя поперечина задняя 1000 мм", "pipe", 2, topB, 1000);
+
+      // 4 HJ-1 clamps at top crossbars
+      const hj1_tFL = createHJ1GroupMesh(FL_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_tFR = createHJ1GroupMesh(FR_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      const hj1_tBL = createHJ1GroupMesh(BL_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_tBR = createHJ1GroupMesh(BR_top, new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      stepGroups[2].add(hj1_tFL, hj1_tFR, hj1_tBL, hj1_tBR);
+      registerScenePart("Зажим HJ-1 передний левый", "clamp", 2, hj1_tFL);
+      registerScenePart("Зажим HJ-1 передний правый", "clamp", 2, hj1_tFR);
+      registerScenePart("Зажим HJ-1 задний левый", "clamp", 2, hj1_tBL);
+      registerScenePart("Зажим HJ-1 задний правый", "clamp", 2, hj1_tBR);
+
+      // Step 3: Inclined Track Support Beams + 3 Gravitational Roller Tracks
+      const trackSupF = createPipeMesh(new THREE.Vector3(-100, 95, 70), new THREE.Vector3(100, 95, 70), chromePipeMat);
+      const trackSupB = createPipeMesh(new THREE.Vector3(-100, 130, -70), new THREE.Vector3(100, 130, -70), chromePipeMat);
+      stepGroups[3].add(trackSupF, trackSupB);
+      registerScenePart("Опорная балка рольганга передняя 1000 мм", "pipe", 3, trackSupF, 1000);
+      registerScenePart("Опорная балка рольганга задняя 1000 мм", "pipe", 3, trackSupB, 1000);
+
+      // 4 HJ-1 clamps supporting track beams
+      const hj1_sFL = createHJ1GroupMesh(new THREE.Vector3(-100, 95, 70), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_sFR = createHJ1GroupMesh(new THREE.Vector3(100, 95, 70), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      const hj1_sBL = createHJ1GroupMesh(new THREE.Vector3(-100, 130, -70), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hj1_sBR = createHJ1GroupMesh(new THREE.Vector3(100, 130, -70), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+      stepGroups[3].add(hj1_sFL, hj1_sFR, hj1_sBL, hj1_sBR);
+      registerScenePart("Зажим HJ-1 рольганга передний левый", "clamp", 3, hj1_sFL);
+      registerScenePart("Зажим HJ-1 рольганга передний правый", "clamp", 3, hj1_sFR);
+      registerScenePart("Зажим HJ-1 рольганга задний левый", "clamp", 3, hj1_sBL);
+      registerScenePart("Зажим HJ-1 рольганга задний правый", "clamp", 3, hj1_sBR);
+
+      // 3 Heavy-Duty Roller Tracks with Aluminum Rollers
+      [-60, 0, 60].forEach((xPos, idx) => {
+        const trackMesh = createRollerTrackMesh(new THREE.Vector3(xPos, 112, 0), 1400);
+        trackMesh.rotation.x = -0.24;
+        stepGroups[3].add(trackMesh);
+        registerScenePart("Роликовый трек FIFO " + (idx + 1) + " (1400 мм)", "hardware", 3, trackMesh, 1400);
+      });
+
+      // Step 4: Side Guide Rails & Front Box Stopper with Red Impact Caps
+      const gL = createPipeMesh(new THREE.Vector3(-95, 138, -70), new THREE.Vector3(-95, 103, 70), chromePipeMat);
+      const gR = createPipeMesh(new THREE.Vector3(95, 138, -70), new THREE.Vector3(95, 103, 70), chromePipeMat);
+      const stopPipe = createPipeMesh(new THREE.Vector3(-95, 108, 70), new THREE.Vector3(95, 108, 70), chromePipeMat);
       stepGroups[4].add(gL, gR, stopPipe);
-      registerScenePart("Направляющие и стопор", "pipe", 4, stopPipe, 800);
+      registerScenePart("Боковой отбойник левый 1400 мм", "pipe", 4, gL, 1400);
+      registerScenePart("Боковой отбойник правый 1400 мм", "pipe", 4, gR, 1400);
+      registerScenePart("Фронтальный стопор рольганга 1000 мм", "pipe", 4, stopPipe, 1000);
 
-      // Step 5: Bins flowing down the track
-      const binGeo = new THREE.BoxGeometry(45, 22, 35);
-      const binMatA = new THREE.MeshStandardMaterial({ color: 0xF7A600, roughness: 0.4 });
-      const binMatB = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.4 });
-      const b1 = new THREE.Mesh(binGeo, binMatA); b1.position.set(-35, 128, 45); b1.rotation.x = 0.32;
-      const b2 = new THREE.Mesh(binGeo, binMatB); b2.position.set(35, 128, 45); b2.rotation.x = 0.32;
-      const b3 = new THREE.Mesh(binGeo, binMatA); b3.position.set(-35, 146, -10); b3.rotation.x = 0.32;
-      const b4 = new THREE.Mesh(binGeo, binMatB); b4.position.set(35, 146, -10); b4.rotation.x = 0.32;
-      stepGroups[5].add(b1, b2, b3, b4);
-      registerScenePart("Контейнеры на рольганге", "part", 5, b1);
+      // 4 HJ-1 clamps holding side guide rails
+      const hj1_gL = createHJ1GroupMesh(new THREE.Vector3(-95, 103, 70), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj1_gR = createHJ1GroupMesh(new THREE.Vector3(95, 103, 70), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      stepGroups[4].add(hj1_gL, hj1_gR);
+      registerScenePart("Зажим HJ-1 отбойника левый", "clamp", 4, hj1_gL);
+      registerScenePart("Зажим HJ-1 отбойника правый", "clamp", 4, hj1_gR);
+
+      // 2 Red Rubber Caps on Stopper Ends
+      const capGeo = new THREE.CylinderGeometry(R_pipe * 1.18, R_pipe * 1.18, 7, 24);
+      const capL = new THREE.Mesh(capGeo, rubberCapMat);
+      capL.rotation.z = Math.PI / 2;
+      capL.position.set(-96, 108, 70);
+      const capR = new THREE.Mesh(capGeo, rubberCapMat);
+      capR.rotation.z = Math.PI / 2;
+      capR.position.set(96, 108, 70);
+      stepGroups[4].add(capL, capR);
+      registerScenePart("Красная заглушка-демпфер левая", "hardware", 4, capL);
+      registerScenePart("Красная заглушка-демпфер правая", "hardware", 4, capR);
+
+      // Step 5: 4 KLT Euro-boxes Flowing Down Track
+      const binGeo = new THREE.BoxGeometry(46, 22, 34);
+      const binMatYellow = new THREE.MeshStandardMaterial({ color: 0xF7A600, roughness: 0.35, metalness: 0.1 });
+      const binMatBlue = new THREE.MeshStandardMaterial({ color: 0x1E40AF, roughness: 0.35, metalness: 0.1 });
+
+      const fifoBox1 = new THREE.Mesh(binGeo, binMatYellow); fifoBox1.position.set(-32, 108, 38); fifoBox1.rotation.x = -0.24;
+      const fifoBox2 = new THREE.Mesh(binGeo, binMatBlue); fifoBox2.position.set(32, 108, 38); fifoBox2.rotation.x = -0.24;
+      const fifoBox3 = new THREE.Mesh(binGeo, binMatYellow); fifoBox3.position.set(-32, 122, -18); fifoBox3.rotation.x = -0.24;
+      const fifoBox4 = new THREE.Mesh(binGeo, binMatBlue); fifoBox4.position.set(32, 122, -18); fifoBox4.rotation.x = -0.24;
+
+      stepGroups[5].add(fifoBox1, fifoBox2, fifoBox3, fifoBox4);
+      registerScenePart("Контейнер FIFO Желтый (Выдача)", "part", 5, fifoBox1);
+      registerScenePart("Контейнер FIFO Синий (Выдача)", "part", 5, fifoBox2);
+      registerScenePart("Контейнер FIFO Желтый (Очередь)", "part", 5, fifoBox3);
+      registerScenePart("Контейнер FIFO Синий (Очередь)", "part", 5, fifoBox4);
     }
-
 
     function createPipeMesh(p1, p2, mat) {
       const v = new THREE.Vector3().subVectors(p2, p1);
@@ -7123,19 +7922,33 @@
     // ----------------------------------------------------------
     function onExplode(val) {
       const f = val / 100;
-      document.getElementById('explodeVal').innerText = Math.round(val) + '%';
-      if (stepGroups[5]) {
-        stepGroups[5].position.y = f * 70;
-        stepGroups[5].position.z = -f * 40;
-      }
-      if (stepGroups[4]) {
-        stepGroups[4].position.y = f * 30;
-      }
-      if (stepGroups[2]) {
-        stepGroups[2].position.y = f * 20;
-      }
-      if (stepGroups[3]) {
-        stepGroups[3].position.z = f * 25;
+      const valEl = document.getElementById('explodeVal');
+      if (valEl) valEl.innerText = Math.round(val) + '%';
+
+      if (activeProjectId === 'fixture_shelf') {
+        if (stepGroups[5]) { stepGroups[5].position.y = f * 70; stepGroups[5].position.z = -f * 40; }
+        if (stepGroups[4]) { stepGroups[4].position.y = f * 30; }
+        if (stepGroups[2]) { stepGroups[2].position.y = f * 20; }
+        if (stepGroups[3]) { stepGroups[3].position.z = f * 25; }
+      } else if (activeProjectId === 'lean_workstation') {
+        if (stepGroups[5]) { stepGroups[5].position.y = f * 60; }
+        if (stepGroups[4]) { stepGroups[4].position.y = f * 35; }
+        if (stepGroups[3]) { stepGroups[3].position.y = f * 15; stepGroups[3].position.z = f * 20; }
+        if (stepGroups[2]) { stepGroups[2].position.y = f * 10; }
+      } else if (activeProjectId === 'klt_cart') {
+        if (stepGroups[5]) { stepGroups[5].position.y = f * 45; }
+        if (stepGroups[4]) { stepGroups[4].position.y = f * 30; stepGroups[4].position.z = -f * 20; }
+        if (stepGroups[3]) { stepGroups[3].position.y = f * 15; }
+        if (stepGroups[2]) { stepGroups[2].position.y = f * 10; }
+      } else if (activeProjectId === 'fifo_rack') {
+        if (stepGroups[5]) { stepGroups[5].position.y = f * 30; stepGroups[5].position.z = f * 40; }
+        if (stepGroups[4]) { stepGroups[4].position.y = f * 25; }
+        if (stepGroups[3]) { stepGroups[3].position.y = f * 20; }
+        if (stepGroups[2]) { stepGroups[2].position.y = f * 10; }
+      } else {
+        if (stepGroups[5]) stepGroups[5].position.y = f * 50;
+        if (stepGroups[4]) stepGroups[4].position.y = f * 30;
+        if (stepGroups[3]) stepGroups[3].position.y = f * 15;
       }
       if (selectionBoxHelper) selectionBoxHelper.update();
     }
