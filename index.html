@@ -2,7 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0E14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>DeBuilder — Платформа 3D-инструкций и сборок</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js + OrbitControls + TransformControls -->
@@ -33,12 +37,17 @@
     }
   </script>
   <style>
-    body {
+    html, body {
       margin: 0;
       background-color: #0B0E14;
       color: #E5E7EB;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       overflow: hidden;
+      height: 100%;
+      height: 100dvh;
+      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -54,6 +63,55 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .active-scale:active { transform: scale(0.96); }
+
+    #threeCanvas {
+      touch-action: none; /* Smooth 1-finger rotate & 2-finger zoom in OrbitControls */
+    }
+
+    /* Mobile Sheet & Panel Adaptations */
+    @media (max-width: 768px) {
+      .mobile-step-card {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 1.25rem 1.25rem 0 0 !important;
+        margin: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-bottom: none !important;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.7) !important;
+        z-index: 25 !important;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+      }
+
+      .mobile-step-card.minimized #stepCardBody {
+        display: none !important;
+      }
+
+      .mobile-step-card:not(.minimized) #stepCardBody {
+        max-height: 52vh !important;
+        overflow-y: auto !important;
+      }
+
+      .mobile-cad-panel {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 1.25rem 1.25rem 0 0 !important;
+        max-height: 75vh !important;
+        z-index: 35 !important;
+        box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.8) !important;
+        padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+      }
+    }
   </style>
 </head>
 <body class="w-screen h-screen flex flex-col select-none antialiased">
@@ -61,29 +119,29 @@
   <!-- ========================================================== -->
   <!-- 1. TOP NAVIGATION BAR (48px)                               -->
   <!-- ========================================================== -->
-  <header class="h-12 bg-bybit-surface/95 border-b border-bybit-border/60 px-4 flex items-center justify-between z-30 flex-shrink-0">
+  <header class="h-12 bg-bybit-surface/95 border-b border-bybit-border/60 px-2.5 sm:px-4 flex items-center justify-between z-30 flex-shrink-0">
     <!-- Left: Brand & Assembly Project Selector (No degrees, clean title) -->
-    <div class="flex items-center gap-3">
-      <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         <div class="w-6 h-6 rounded-md bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-bybit-black text-xs shadow-sm">
           DB
         </div>
-        <span class="font-extrabold text-sm tracking-tight text-white">DeBuilder</span>
+        <span class="font-extrabold text-sm tracking-tight text-white hidden xs:inline">DeBuilder</span>
       </div>
 
       <div class="h-4 w-[1px] bg-bybit-border"></div>
 
       <!-- Clickable Project Name (Opens Library of Assemblies) -->
-      <button onclick="openLibraryModal()" title="Сменить сборку или открыть библиотеку" class="flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-slate-800 transition group active-scale">
-        <span id="headerProjectTitle" class="text-xs font-bold text-slate-200 group-hover:text-bybit-gold transition">
+      <button onclick="openLibraryModal()" title="Сменить сборку или открыть библиотеку" class="flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-md hover:bg-slate-800 transition group active-scale min-w-0">
+        <span id="headerProjectTitle" class="text-xs font-bold text-slate-200 group-hover:text-bybit-gold transition truncate max-w-[130px] sm:max-w-[220px] md:max-w-none">
           Фикстура Compute Shelf
         </span>
-        <span class="text-bybit-gray text-[10px] group-hover:text-bybit-gold transition">▾</span>
+        <span class="text-bybit-gray text-[10px] group-hover:text-bybit-gold transition flex-shrink-0">▾</span>
       </button>
     </div>
 
-    <!-- Center: Clean Mode Switcher Pills (Without Clamps tab) -->
-    <div class="flex items-center bg-bybit-black/60 rounded-lg p-0.5 border border-bybit-border/80">
+    <!-- Center: Clean Mode Switcher Pills (Hidden on mobile, available in mobile menu) -->
+    <div class="hidden md:flex items-center bg-bybit-black/60 rounded-lg p-0.5 border border-bybit-border/80">
       <button onclick="setAppMode('cad')" id="tabModeCAD" class="px-3 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black transition flex items-center gap-1.5 shadow-sm">
         <span>📐</span> <span>3D Студия</span>
       </button>
@@ -96,39 +154,39 @@
     </div>
 
     <!-- Right: Mode Switcher [👁️ Просмотр / ✏️ Редактор] + Library & Tools -->
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
       <!-- Mode Toggle: Operator View vs Author Builder Mode -->
       <div class="flex items-center bg-bybit-black/80 rounded-lg p-0.5 border border-bybit-border text-xs">
-        <button onclick="setUserMode('view')" id="btnUserModeView" class="px-2.5 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black flex items-center gap-1 transition shadow-sm" title="Режим сборщика: чистое пошаговое выполнение">
+        <button onclick="setUserMode('view')" id="btnUserModeView" class="px-2 sm:px-2.5 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black flex items-center gap-1 transition shadow-sm" title="Режим сборщика: чистое пошаговое выполнение">
           <span>👁️</span> <span class="hidden sm:inline">Просмотр</span>
         </button>
-        <button onclick="setUserMode('edit')" id="btnUserModeEdit" class="px-2.5 py-1 rounded text-xs font-medium text-bybit-gray hover:text-white flex items-center gap-1 transition" title="Режим автора: добавление, выбор и удаление деталей, редактирование шагов">
+        <button onclick="setUserMode('edit')" id="btnUserModeEdit" class="px-2 sm:px-2.5 py-1 rounded text-xs font-medium text-bybit-gray hover:text-white flex items-center gap-1 transition" title="Режим автора: добавление, выбор и удаление деталей, редактирование шагов">
           <span>✏️</span> <span class="hidden sm:inline">Редактор</span>
         </button>
       </div>
 
-      <div class="h-4 w-[1px] bg-bybit-border hidden sm:block"></div>
+      <div class="h-4 w-[1px] bg-bybit-border hidden lg:block"></div>
 
       <!-- Library of Assemblies Button -->
-      <button onclick="openLibraryModal()" title="Библиотека сборок и инструкций" class="px-2.5 py-1 rounded-md bg-bybit-card/70 hover:bg-slate-800 text-xs text-slate-200 border border-bybit-border/70 transition flex items-center gap-1.5 active-scale">
+      <button onclick="openLibraryModal()" title="Библиотека сборок и инструкций" class="hidden lg:flex px-2.5 py-1 rounded-md bg-bybit-card/70 hover:bg-slate-800 text-xs text-slate-200 border border-bybit-border/70 transition items-center gap-1.5 active-scale">
         <span>📚</span> <span class="hidden md:inline text-[11px] font-semibold">Библиотека</span>
       </button>
 
       <!-- Toggle 3D Dimensions Button -->
-      <button onclick="toggleDimensions()" id="btnDims" title="Показать/скрыть 3D размеры (D)" class="px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-gold border border-bybit-gold/40 transition flex items-center gap-1">
-        <span>📏</span> <span class="hidden lg:inline text-[11px]">Размеры</span>
+      <button onclick="toggleDimensions()" id="btnDims" title="Показать/скрыть 3D размеры (D)" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-gold border border-bybit-gold/40 transition items-center gap-1">
+        <span>📏</span> <span class="text-[11px]">Размеры</span>
       </button>
 
       <!-- Toggle Parts BOM Drawer -->
-      <button onclick="toggleBOMDrawer()" id="btnBOM" title="Спецификация и дерево компонентов" class="px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-lightGray border border-bybit-border/60 transition flex items-center gap-1">
-        <span>📦</span> <span class="hidden lg:inline text-[11px]">BOM детали</span>
+      <button onclick="toggleBOMDrawer()" id="btnBOM" title="Спецификация и дерево компонентов" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-lightGray border border-bybit-border/60 transition items-center gap-1">
+        <span>📦</span> <span class="text-[11px]">BOM детали</span>
       </button>
 
       <!-- Hidden file input for importing project JSON -->
       <input type="file" id="inputImportJSON" accept=".json,.debuilder" class="hidden" onchange="importProjectJSON(event)">
 
       <!-- Project Management Dropdown -->
-      <div class="relative">
+      <div class="relative hidden sm:block">
         <button onclick="toggleProjectMenu()" id="btnProjectMenu" title="Управление проектом и экспорт" class="px-2.5 py-1 rounded-md bg-bybit-gold/15 hover:bg-bybit-gold/25 text-bybit-gold border border-bybit-gold/40 text-xs font-semibold transition active-scale flex items-center gap-1.5 shadow-sm">
           <span>💾</span> <span class="hidden sm:inline text-[11px]">Проект</span> <span>▾</span>
         </button>
@@ -153,6 +211,11 @@
           </button>
         </div>
       </div>
+
+      <!-- Mobile Menu Button (Visible on screens < lg) -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-lg bg-bybit-card hover:bg-slate-800 text-slate-200 border border-bybit-border text-xs flex items-center justify-center active-scale" title="Меню инструментов">
+        <span class="text-sm">☰</span>
+      </button>
     </div>
   </header>
 
@@ -167,99 +230,114 @@
     </div>
 
     <!-- Viewport Floating Camera Tools (Top-Left) -->
-    <div id="floatingCamTools" class="absolute top-4 left-4 z-10 flex items-center gap-1.5">
-      <button onclick="setCameraPreset('iso')" class="glass-panel px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
-        Изометрия
+    <div id="floatingCamTools" class="absolute top-2.5 left-2.5 md:top-4 md:left-4 z-10 flex items-center gap-1 md:gap-1.5">
+      <button onclick="setCameraPreset('iso')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
+        Изо
       </button>
-      <button onclick="setCameraPreset('front')" class="glass-panel px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale" title="Вид со стороны вертикальных стоек">
-        Спереди
+      <button onclick="setCameraPreset('front')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale" title="Вид со стороны стоек">
+        Перед
       </button>
-      <button onclick="setCameraPreset('top')" class="glass-panel px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
-        Сверху
+      <button onclick="setCameraPreset('top')" class="glass-panel px-2 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-slate-200 hover:text-white hover:border-bybit-gold transition active-scale">
+        Верх
       </button>
-      <button onclick="setCameraPreset('stickers')" id="btnCamStickers" class="glass-panel px-2.5 py-1 rounded-lg text-xs font-semibold text-bybit-gold hover:border-bybit-gold transition active-scale" title="Фокус на зону 3 наклеек">
-        🏷️ Наклейки
+      <button onclick="setCameraPreset('stickers')" id="btnCamStickers" class="glass-panel px-1.5 py-1 md:px-2.5 rounded-lg text-[11px] md:text-xs font-semibold text-bybit-gold hover:border-bybit-gold transition active-scale hidden sm:inline-block" title="Фокус на зону 3 наклеек">
+        🏷️
       </button>
-      <button onclick="resetCamera()" title="Сброс камеры" class="glass-panel px-2 py-1 rounded-lg text-xs text-bybit-gray hover:text-white active-scale">
+      <button onclick="resetCamera()" title="Сброс камеры" class="glass-panel px-2 py-1 rounded-lg text-[11px] md:text-xs text-bybit-gray hover:text-white active-scale">
         ⟲
       </button>
 
-      <!-- Exploded View Mini Slider in Cam Tools -->
-      <div class="glass-panel px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs ml-2">
+      <!-- Exploded View Mini Slider in Cam Tools (Hidden on narrow mobile) -->
+      <div class="glass-panel px-2 py-1 rounded-lg hidden sm:flex items-center gap-1.5 text-xs ml-1 md:ml-2">
         <span class="text-[10px] text-bybit-gray">Взрыв:</span>
-        <input type="range" id="explodeSlider" min="0" max="100" value="0" oninput="onExplode(this.value)" class="w-16 accent-bybit-gold cursor-pointer h-1">
+        <input type="range" id="explodeSlider" min="0" max="100" value="0" oninput="onExplode(this.value)" class="w-14 md:w-16 accent-bybit-gold cursor-pointer h-1">
         <span id="explodeVal" class="text-bybit-gold font-mono text-[10px] w-6 text-right">0%</span>
       </div>
     </div>
 
+    <!-- Mobile Floating CAD Palette Trigger Button (in Edit Mode) -->
+    <button id="btnMobileCadToggle" onclick="toggleMobileCadPalette()" class="hidden md:hidden fixed top-12 right-2.5 z-25 px-2.5 py-1.5 rounded-xl glass-panel border border-bybit-gold/60 text-bybit-gold shadow-2xl items-center gap-1 text-xs font-bold active-scale">
+      <span>🛠️</span> <span>Палитра</span>
+    </button>
+
     <!-- ======================================================== -->
     <!-- 3D TRANSFORM GIZMO TOOLBAR (Top Center in Viewport)      -->
     <!-- ======================================================== -->
-    <div id="transformGizmoToolbar" class="hidden absolute top-4 left-1/2 transform -translate-x-1/2 z-20 glass-panel rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 shadow-2xl text-xs">
+    <div id="transformGizmoToolbar" class="hidden absolute top-12 md:top-4 left-1/2 transform -translate-x-1/2 z-20 glass-panel rounded-xl px-2 py-1 md:px-2.5 md:py-1.5 flex items-center gap-1 md:gap-1.5 shadow-2xl text-[11px] md:text-xs max-w-[96vw] overflow-x-auto custom-scroll">
       <!-- Mode Selection -->
-      <button onclick="setGizmoMode('translate')" id="btnGizmoTranslate" class="px-2 py-1 rounded bg-bybit-gold text-bybit-black font-bold flex items-center gap-1 active-scale shadow-sm" title="Перемещение детали по осям X/Y/Z (Клавиша W или T)">
+      <button onclick="setGizmoMode('translate')" id="btnGizmoTranslate" class="px-2 py-1 rounded bg-bybit-gold text-bybit-black font-bold flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Перемещение детали по осям X/Y/Z (Клавиша W или T)">
         <span>✥</span> <span class="hidden md:inline">Сдвиг</span>
       </button>
-      <button onclick="setGizmoMode('rotate')" id="btnGizmoRotate" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale" title="Вращение детали по осям (Клавиша E или R)">
+      <button onclick="setGizmoMode('rotate')" id="btnGizmoRotate" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Вращение детали по осям (Клавиша E или R)">
         <span>⟳</span> <span class="hidden md:inline">Поворот</span>
       </button>
-      <button onclick="setGizmoMode('scale')" id="btnGizmoScale" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale" title="Масштабирование длины (Клавиша S)">
+      <button onclick="setGizmoMode('scale')" id="btnGizmoScale" class="px-2 py-1 rounded bg-bybit-card text-slate-300 hover:text-white flex items-center gap-1 active-scale flex-shrink-0" title="Масштабирование длины (Клавиша S)">
         <span>⤢</span> <span class="hidden md:inline">Размер</span>
       </button>
 
-      <div class="h-4 w-[1px] bg-bybit-border mx-0.5"></div>
+      <div class="h-4 w-[1px] bg-bybit-border mx-0.5 flex-shrink-0"></div>
 
       <!-- Coord Space: World vs Local -->
-      <button onclick="toggleGizmoSpace()" id="btnGizmoSpace" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px]" title="Система координат: Мировая / Локальная (Клавиша Q)">
+      <button onclick="toggleGizmoSpace()" id="btnGizmoSpace" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0" title="Система координат: Мировая / Локальная (Клавиша Q)">
         🌐 Мир
       </button>
 
       <!-- Snapping Toggle -->
-      <button onclick="toggleGizmoSnap()" id="btnGizmoSnap" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 font-mono text-[10px]" title="Привязка к шагу сетки 10 мм / 15°">
-        ▦ Сетка: 10мм
+      <button onclick="toggleGizmoSnap()" id="btnGizmoSnap" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 font-mono text-[10px] flex-shrink-0" title="Привязка к шагу сетки 10 мм / 15°">
+        ▦ 10мм
       </button>
 
       <!-- Smart 3D Magnet Toggle -->
-      <button onclick="toggleSmartMagnet()" id="btnSmartMagnet" class="px-2 py-1 rounded bg-bybit-green/15 text-bybit-green border border-bybit-green/40 font-mono text-[10px] flex items-center gap-1 active-scale shadow-sm" title="Умное 3D-примагничивание деталей к узлам и торцам (Клавиша M)">
-        <span>🧲</span> <span id="btnSmartMagnetText">Магнит: 35мм</span>
+      <button onclick="toggleSmartMagnet()" id="btnSmartMagnet" class="px-2 py-1 rounded bg-bybit-green/15 text-bybit-green border border-bybit-green/40 font-mono text-[10px] flex items-center gap-1 active-scale shadow-sm flex-shrink-0" title="Умное 3D-примагничивание деталей к узлам и торцам (Клавиша M)">
+        <span>🧲</span> <span id="btnSmartMagnetText">Магнит</span>
       </button>
-      <button onclick="cycleMagnetRadius()" id="btnMagnetRadius" class="px-1.5 py-1 rounded bg-bybit-card hover:bg-slate-800 text-bybit-green/80 font-mono text-[9px]" title="Изменить радиус притяжения (15мм / 35мм / 60мм)">
+      <button onclick="cycleMagnetRadius()" id="btnMagnetRadius" class="px-1.5 py-1 rounded bg-bybit-card hover:bg-slate-800 text-bybit-green/80 font-mono text-[9px] flex-shrink-0" title="Изменить радиус притяжения (15мм / 35мм / 60мм)">
         ±35
       </button>
 
       <!-- Floor Grid Toggle -->
-      <button onclick="toggleGridFloor()" id="btnGridToggle" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px]" title="Скрыть / показать сетку пола">
-        Плоскость пола
+      <button onclick="toggleGridFloor()" id="btnGridToggle" class="px-2 py-1 rounded bg-bybit-card hover:bg-slate-800 text-slate-300 hover:text-white font-mono text-[10px] flex-shrink-0 hidden sm:inline-block" title="Скрыть / показать сетку пола">
+        Пол
       </button>
 
-      <div class="h-4 w-[1px] bg-bybit-border mx-0.5"></div>
+      <div class="h-4 w-[1px] bg-bybit-border mx-0.5 flex-shrink-0"></div>
 
       <!-- Undo / Redo -->
-      <button onclick="undo()" id="btnUndo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30" title="Отменить (Ctrl+Z)">
+      <button onclick="undo()" id="btnUndo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30 flex-shrink-0" title="Отменить (Ctrl+Z)">
         ↩
       </button>
-      <button onclick="redo()" id="btnRedo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30" title="Повторить (Ctrl+Y)">
+      <button onclick="redo()" id="btnRedo" class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-30 flex-shrink-0" title="Повторить (Ctrl+Y)">
         ↪
       </button>
 
       <!-- Focus on Selected -->
-      <button onclick="focusSelectedPart()" class="p-1 rounded hover:bg-slate-700 text-bybit-gold" title="Сфокусировать камеру на выбранной детали (F)">
+      <button onclick="focusSelectedPart()" class="p-1 rounded hover:bg-slate-700 text-bybit-gold flex-shrink-0" title="Сфокусировать камеру на выбранной детали (F)">
         🎯
       </button>
     </div>
 
     <!-- Smart Magnet Real-time HUD Indicator -->
-    <div id="magnetHUD" class="hidden absolute top-16 left-1/2 transform -translate-x-1/2 pointer-events-none z-30 px-3.5 py-1.5 rounded-full glass-panel border border-bybit-green/60 text-bybit-green font-mono text-xs flex items-center gap-2 shadow-2xl transition-all duration-150">
-      <span class="w-2 h-2 rounded-full bg-bybit-green animate-ping"></span>
+    <div id="magnetHUD" class="hidden absolute top-20 md:top-16 left-1/2 transform -translate-x-1/2 pointer-events-none z-30 px-3 py-1 rounded-full glass-panel border border-bybit-green/60 text-bybit-green font-mono text-[11px] md:text-xs flex items-center gap-1.5 shadow-2xl transition-all duration-150 max-w-[90vw] truncate">
+      <span class="w-2 h-2 rounded-full bg-bybit-green animate-ping flex-shrink-0"></span>
       <span>🧲</span>
-      <span id="magnetHUDText" class="font-bold">Примагничено: Торцевой стык</span>
+      <span id="magnetHUDText" class="font-bold truncate">Примагничено: Торцевой стык</span>
     </div>
 
     <!-- ======================================================== -->
     <!-- LEFT FLOATING PANEL: CAD PALETTE (Visible in Edit Mode)   -->
     <!-- 5 Categorized Component Tabs: Pipes, Clamps, Feet, Board, SOP -->
     <!-- ======================================================== -->
-    <div id="cadToolboxPanel" class="hidden absolute top-16 left-4 z-20 w-80 glass-panel rounded-2xl p-3.5 flex flex-col gap-3 max-h-[calc(100vh-140px)] overflow-y-auto custom-scroll shadow-2xl">
+    <div id="cadToolboxPanel" class="hidden md:absolute md:top-16 md:left-4 md:w-80 md:rounded-2xl fixed inset-x-0 bottom-0 top-auto w-full max-h-[75vh] rounded-t-2xl z-40 mobile-cad-panel glass-panel p-3.5 flex flex-col gap-3 overflow-y-auto custom-scroll shadow-2xl">
+      <!-- Mobile Close Bar -->
+      <div class="flex items-center justify-between md:hidden border-b border-bybit-border/60 pb-1.5 mb-1">
+        <div class="flex items-center gap-2">
+          <span>🛠️</span>
+          <span class="font-bold text-white text-xs">CAD-Палитра компонентов</span>
+        </div>
+        <button onclick="toggleMobileCadPalette()" class="text-bybit-gray hover:text-white text-xs px-2 py-0.5 rounded bg-bybit-card border border-bybit-border">
+          ✕ Закрыть
+        </button>
+      </div>
       
       <!-- Palette Header & Tabs -->
       <div>
@@ -505,21 +583,34 @@
     <!-- FLOATING RIGHT CARD: STEP INSPECTOR & SELECTED ITEM     -->
     <!-- Full-featured CAD property editor                       -->
     <!-- ======================================================== -->
-    <div id="floatingStepCard" class="absolute top-4 right-4 z-10 w-80 glass-panel rounded-2xl p-4 transition-all duration-300">
+    <div id="floatingStepCard" class="md:absolute md:top-4 md:right-4 md:w-80 md:rounded-2xl fixed bottom-0 left-0 right-0 w-full z-20 rounded-t-2xl p-3 md:p-4 glass-panel transition-all duration-300 mobile-step-card">
       
+      <!-- Mobile Top Grab Indicator -->
+      <div class="w-12 h-1 bg-slate-600/80 rounded-full mx-auto mb-2 md:hidden cursor-pointer" onclick="toggleStepCard()"></div>
+
       <!-- SUB-VIEW A: Step Inspector (Default) -->
       <div id="inspectorStepView">
-        <div class="flex items-center justify-between pb-2 border-b border-bybit-border/60 mb-2.5">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-bybit-gold animate-pulse"></span>
-            <span id="stepCardBadge" class="text-xs font-bold text-bybit-gold uppercase tracking-wider">Шаг 1 из 5</span>
-            <span id="authorModeBadge" class="hidden text-[9px] bg-bybit-gold/20 text-bybit-gold px-1.5 py-0.5 rounded font-mono font-bold">
+        <div class="flex items-center justify-between pb-2 border-b border-bybit-border/60 mb-2">
+          <div class="flex items-center gap-1.5 flex-1 min-w-0 cursor-pointer" onclick="if(window.innerWidth<=768) toggleStepCard();">
+            <span class="w-2 h-2 rounded-full bg-bybit-gold animate-pulse flex-shrink-0"></span>
+            <span id="stepCardBadge" class="text-xs font-bold text-bybit-gold uppercase tracking-wider flex-shrink-0">Шаг 1 из 5</span>
+            <span id="authorModeBadge" class="hidden text-[9px] bg-bybit-gold/20 text-bybit-gold px-1.5 py-0.5 rounded font-mono font-bold flex-shrink-0">
               РЕЖИМ АВТОРА
             </span>
+            <!-- Mobile Compact Step Title -->
+            <span id="mobileCollapsedTitle" class="md:hidden text-xs text-slate-300 font-semibold truncate ml-1"></span>
           </div>
-          <button onclick="toggleStepCard()" id="btnCardMinimize" title="Свернуть/Развернуть карточку" class="text-bybit-gray hover:text-white text-xs px-1">
-            —
-          </button>
+          
+          <div class="flex items-center gap-1.5">
+            <!-- Mobile Quick Step Navigation -->
+            <div class="flex items-center gap-1 md:hidden">
+              <button onclick="prevStep()" class="w-7 h-7 rounded-lg bg-bybit-card hover:bg-slate-700 text-slate-200 border border-bybit-border flex items-center justify-center font-bold text-sm active-scale" title="Предыдущий шаг">‹</button>
+              <button onclick="nextStep()" class="w-7 h-7 rounded-lg bg-bybit-gold hover:bg-bybit-goldHover text-bybit-black flex items-center justify-center font-bold text-sm active-scale shadow-sm" title="Следующий шаг">›</button>
+            </div>
+            <button onclick="toggleStepCard()" id="btnCardMinimize" title="Свернуть/Развернуть карточку" class="text-bybit-gray hover:text-white text-xs px-2 py-1 rounded hover:bg-slate-800">
+              —
+            </button>
+          </div>
         </div>
 
         <div id="stepCardBody" class="space-y-3 text-xs">
@@ -770,7 +861,7 @@
     <!-- ======================================================== -->
     <!-- FLOATING BOTTOM STEP DOCK (SLEEK & MINIMAL)              -->
     <!-- ======================================================== -->
-    <div class="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-10 glass-panel rounded-full px-3 py-1.5 flex items-center gap-1.5 shadow-2xl">
+    <div class="hidden md:flex absolute bottom-5 left-1/2 transform -translate-x-1/2 z-10 glass-panel rounded-full px-3 py-1.5 items-center gap-1.5 shadow-2xl">
       <!-- Prev Step -->
       <button onclick="prevStep()" class="w-7 h-7 rounded-full bg-bybit-card/60 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-xs active-scale transition" title="Предыдущий шаг (←)">
         ‹
@@ -970,8 +1061,80 @@
     </div>
   </div>
 
+  <!-- ========================================================== -->
+  <!-- MODAL / DRAWER: MOBILE NAVIGATION MENU                     -->
+  <!-- ========================================================== -->
+  <div id="drawerMobileMenu" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex flex-col justify-end lg:hidden" onclick="if(event.target===this) toggleMobileMenu();">
+    <div class="bg-bybit-surface border-t border-bybit-border rounded-t-2xl p-4 max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl">
+      <!-- Header with Close -->
+      <div class="flex items-center justify-between pb-2 border-b border-bybit-border">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-black text-xs">DB</div>
+          <span class="font-bold text-white text-sm">Меню DeBuilder</span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="text-slate-400 hover:text-white text-base p-1.5 rounded-lg bg-bybit-card">✕</button>
+      </div>
+
+      <!-- Mode Selector Pills -->
+      <div>
+        <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Режим отображения:</span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          <button onclick="setAppMode('cad'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-bold hover:border-bybit-gold active-scale">📐 3D Студия</button>
+          <button onclick="setAppMode('sop'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-medium hover:border-bybit-gold active-scale">📄 SOP Карта</button>
+          <button onclick="setAppMode('graph'); toggleMobileMenu();" class="p-2 rounded-lg bg-bybit-card border border-bybit-border text-center text-slate-200 font-medium hover:border-bybit-gold active-scale">🗂️ Граф</button>
+        </div>
+      </div>
+
+      <!-- Author vs Operator Switch -->
+      <div>
+        <span class="text-[10px] text-bybit-gray uppercase tracking-wider font-bold block mb-1.5">Профиль работы:</span>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button id="btnMobileUserModeView" onclick="setUserMode('view'); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-gold text-black font-bold flex items-center justify-center gap-1.5 active-scale">
+            <span>👁️</span> <span>Просмотр</span>
+          </button>
+          <button id="btnMobileUserModeEdit" onclick="setUserMode('edit'); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-slate-200 font-bold flex items-center justify-center gap-1.5 active-scale">
+            <span>✏️</span> <span>Редактор</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Tools Grid -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <button onclick="openLibraryModal(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
+          <span class="text-base">📚</span>
+          <div><div class="font-bold text-white">Библиотека</div><div class="text-[9px] text-slate-400">4 сборки</div></div>
+        </button>
+        <button onclick="toggleBOMDrawer(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
+          <span class="text-base">📦</span>
+          <div><div class="font-bold text-white">BOM детали</div><div class="text-[9px] text-slate-400">Карта резки</div></div>
+        </button>
+        <button onclick="toggleDimensions(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
+          <span class="text-base">📏</span>
+          <div><div class="font-bold text-white">3D-Размеры</div><div class="text-[9px] text-slate-400">Вкл / выкл</div></div>
+        </button>
+        <button onclick="toggleFullscreen(); toggleMobileMenu();" class="p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-left hover:border-bybit-gold flex items-center gap-2 active-scale">
+          <span class="text-base">⛶</span>
+          <div><div class="font-bold text-white">Полный экран</div><div class="text-[9px] text-slate-400">Цеховой режим</div></div>
+        </button>
+      </div>
+
+      <!-- Project File Actions -->
+      <div class="pt-2 border-t border-bybit-border/60 space-y-1.5 text-xs">
+        <button onclick="saveProjectLocal(); toggleMobileMenu();" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-left text-slate-200 flex items-center gap-2 active-scale">
+          <span>💾</span> <span>Сохранить проект в браузере</span>
+        </button>
+        <button onclick="exportProjectJSON(); toggleMobileMenu();" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-left text-slate-200 flex items-center gap-2 active-scale">
+          <span>📤</span> <span>Скачать файл сборки (.debuilder)</span>
+        </button>
+        <button onclick="exportStandaloneHTML(); toggleMobileMenu();" class="w-full p-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-left text-bybit-gold font-semibold flex items-center gap-2 active-scale">
+          <span>🌐</span> <span>Экспорт автономного HTML</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 glass-panel px-4 py-2 rounded-xl text-xs text-white z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 border border-bybit-gold/40">
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 glass-panel px-4 py-2 rounded-xl text-xs text-white z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2 border border-bybit-gold/40">
     <span id="toastIcon">📸</span>
     <span id="toastText">Готово!</span>
   </div>
@@ -1196,9 +1359,9 @@
       camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 3500);
       camera.position.set(0, 65, -340);
 
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(isMobile() ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -1209,6 +1372,10 @@
       controls.minDistance = 60;
       controls.maxDistance = 1400;
       controls.target.set(0, 40, 0);
+      controls.touches = {
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN
+      };
 
       // Studio Lighting
       const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1e293b, 0.9);
@@ -1321,6 +1488,8 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(isMobile() ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2));
+      updateMobileUI();
     }
 
     // ----------------------------------------------------------
@@ -4029,6 +4198,9 @@
       document.getElementById('stepCardDesc').innerText = s.desc;
       document.getElementById('stepCardTorque').innerText = s.torque;
 
+      const mobTitle = document.getElementById('mobileCollapsedTitle');
+      if (mobTitle) mobTitle.innerText = `• ${s.title}`;
+
       // Sync Edit Inputs if in author mode
       document.getElementById('editStepTitle').value = s.title;
       document.getElementById('editStepDesc').value = s.desc;
@@ -4093,6 +4265,8 @@
       userMode = mode;
       const btnView = document.getElementById('btnUserModeView');
       const btnEdit = document.getElementById('btnUserModeEdit');
+      const btnMobileView = document.getElementById('btnMobileUserModeView');
+      const btnMobileEdit = document.getElementById('btnMobileUserModeEdit');
       const viewContent = document.getElementById('cardViewModeContent');
       const editContent = document.getElementById('cardEditModeContent');
       const authorBadge = document.getElementById('authorModeBadge');
@@ -4103,10 +4277,13 @@
       const cadToolbox = document.getElementById('cadToolboxPanel');
       const hintClick3D = document.getElementById('editHintClick3D');
       const gizmoBar = document.getElementById('transformGizmoToolbar');
+      const btnMobileCad = document.getElementById('btnMobileCadToggle');
 
       if (mode === 'view') {
         if (btnView) btnView.className = "px-2.5 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black flex items-center gap-1 transition shadow-sm";
         if (btnEdit) btnEdit.className = "px-2.5 py-1 rounded text-xs font-medium text-bybit-gray hover:text-white flex items-center gap-1 transition";
+        if (btnMobileView) btnMobileView.className = "p-2.5 rounded-lg bg-bybit-gold text-black font-bold flex items-center justify-center gap-1.5 active-scale";
+        if (btnMobileEdit) btnMobileEdit.className = "p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-slate-200 font-bold flex items-center justify-center gap-1.5 active-scale";
         if (viewContent) viewContent.classList.remove('hidden');
         if (editContent) editContent.classList.add('hidden');
         if (authorBadge) authorBadge.classList.add('hidden');
@@ -4117,6 +4294,7 @@
         if (cadToolbox) cadToolbox.classList.add('hidden');
         if (hintClick3D) hintClick3D.classList.add('hidden');
         if (gizmoBar) gizmoBar.classList.add('hidden');
+        if (btnMobileCad) btnMobileCad.classList.add('hidden');
 
         if (transformControls) transformControls.detach();
         deselectPart();
@@ -4125,6 +4303,8 @@
       } else {
         if (btnEdit) btnEdit.className = "px-2.5 py-1 rounded text-xs font-bold bg-amber-600 text-white flex items-center gap-1 transition shadow-sm";
         if (btnView) btnView.className = "px-2.5 py-1 rounded text-xs font-medium text-bybit-gray hover:text-white flex items-center gap-1 transition";
+        if (btnMobileEdit) btnMobileEdit.className = "p-2.5 rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center gap-1.5 active-scale";
+        if (btnMobileView) btnMobileView.className = "p-2.5 rounded-lg bg-bybit-card border border-bybit-border text-slate-200 font-bold flex items-center justify-center gap-1.5 active-scale";
         if (viewContent) viewContent.classList.add('hidden');
         if (editContent) editContent.classList.remove('hidden');
         if (authorBadge) authorBadge.classList.remove('hidden');
@@ -4132,8 +4312,15 @@
         if (torqueStatus) torqueStatus.classList.add('hidden');
         if (torqueEdit) torqueEdit.classList.remove('hidden');
         if (saveHint) saveHint.classList.remove('hidden');
-        if (cadToolbox) cadToolbox.classList.remove('hidden');
         if (hintClick3D) hintClick3D.classList.remove('hidden');
+
+        if (isMobile()) {
+          if (btnMobileCad) btnMobileCad.classList.remove('hidden');
+          if (cadToolbox) cadToolbox.classList.add('hidden');
+        } else {
+          if (cadToolbox) cadToolbox.classList.remove('hidden');
+          if (btnMobileCad) btnMobileCad.classList.add('hidden');
+        }
 
         if (selectedPart && selectedPart.mesh && transformControls) {
           transformControls.attach(selectedPart.mesh);
@@ -4483,7 +4670,7 @@
         graphOverlay.classList.remove('flex');
         stepCard.style.display = 'block';
         camTools.style.display = 'flex';
-        if (userMode === 'edit') cadToolbox.classList.remove('hidden');
+        if (userMode === 'edit' && !isMobile()) cadToolbox.classList.remove('hidden');
       } else if (mode === 'sop') {
         sopOverlay.classList.remove('hidden');
         sopOverlay.classList.add('flex');
@@ -4501,6 +4688,103 @@
         camTools.style.display = 'none';
         cadToolbox.classList.add('hidden');
       }
+      updateMobileUI();
+    }
+
+    // ----------------------------------------------------------
+    // Responsive Mobile Helpers
+    // ----------------------------------------------------------
+    function isMobile() {
+      return window.innerWidth <= 768;
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('drawerMobileMenu');
+      if (menu) {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function toggleMobileCadPalette() {
+      const cadPanel = document.getElementById('cadToolboxPanel');
+      const btn = document.getElementById('btnMobileCadToggle');
+      if (cadPanel) {
+        cadPanel.classList.toggle('hidden');
+        const isHidden = cadPanel.classList.contains('hidden');
+        if (btn) {
+          if (!isHidden) {
+            btn.innerHTML = '✕ Закрыть';
+            btn.className = 'fixed bottom-24 left-4 z-40 bg-red-600 hover:bg-red-500 text-white font-bold px-3.5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs border border-red-400 md:hidden';
+          } else {
+            btn.innerHTML = '🛠️ Палитра';
+            btn.className = 'fixed bottom-24 left-4 z-40 bg-amber-500 hover:bg-amber-400 text-bybit-black font-bold px-3.5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs border border-amber-300 md:hidden';
+          }
+        }
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        const docEl = document.documentElement;
+        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
+        if (req) {
+          req.call(docEl).catch(err => {
+            console.warn("Fullscreen error:", err);
+          });
+          showToast("⛶ Полноэкранный режим включен");
+        } else {
+          showToast("⛶ Полный экран не поддерживается");
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        if (exit) {
+          exit.call(document);
+          showToast("⛶ Обычный режим экрана");
+        }
+      }
+    }
+
+    function updateMobileUI() {
+      const mob = isMobile();
+      const card = document.getElementById('floatingStepCard');
+      const cadPanel = document.getElementById('cadToolboxPanel');
+      const btnMobileCad = document.getElementById('btnMobileCadToggle');
+
+      if (mob) {
+        if (card && !card.classList.contains('mobile-step-card')) {
+          card.classList.add('mobile-step-card');
+        }
+        if (cadPanel && !cadPanel.classList.contains('mobile-cad-panel')) {
+          cadPanel.classList.add('mobile-cad-panel');
+        }
+        if (userMode !== 'edit' && cadPanel) {
+          cadPanel.classList.add('hidden');
+        }
+        if (btnMobileCad) {
+          if (userMode === 'edit' && currentAppMode === 'cad') {
+            btnMobileCad.classList.remove('hidden');
+          } else {
+            btnMobileCad.classList.add('hidden');
+          }
+        }
+      } else {
+        if (card) {
+          card.classList.remove('mobile-step-card', 'minimized');
+          const body = document.getElementById('stepCardBody');
+          if (body && !isCardMinimized) body.style.display = 'block';
+        }
+        if (cadPanel) {
+          cadPanel.classList.remove('mobile-cad-panel');
+          if (userMode === 'edit' && currentAppMode === 'cad') {
+            cadPanel.classList.remove('hidden');
+          } else {
+            cadPanel.classList.add('hidden');
+          }
+        }
+        if (btnMobileCad) {
+          btnMobileCad.classList.add('hidden');
+        }
+      }
     }
 
     // ----------------------------------------------------------
@@ -4515,12 +4799,15 @@
       isCardMinimized = !isCardMinimized;
       const body = document.getElementById('stepCardBody');
       const btn = document.getElementById('btnCardMinimize');
+      const card = document.getElementById('floatingStepCard');
       if (isCardMinimized) {
-        body.style.display = 'none';
-        btn.innerText = '+';
+        if (body) body.style.display = 'none';
+        if (btn) btn.innerText = '+';
+        if (card) card.classList.add('minimized');
       } else {
-        body.style.display = 'block';
-        btn.innerText = '—';
+        if (body) body.style.display = 'block';
+        if (btn) btn.innerText = '—';
+        if (card) card.classList.remove('minimized');
       }
     }
 
@@ -4885,6 +5172,29 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initThree();
+      updateMobileUI();
+
+      // Mobile Touch Gesture Support for Bottom Sheet
+      const cardEl = document.getElementById('floatingStepCard');
+      if (cardEl) {
+        let touchStartY = 0;
+        cardEl.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) {
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        
+        cardEl.addEventListener('touchend', (e) => {
+          if (isMobile() && e.changedTouches && e.changedTouches[0]) {
+            const diffY = e.changedTouches[0].clientY - touchStartY;
+            if (diffY > 40 && !isCardMinimized) {
+              toggleStepCard();
+            } else if (diffY < -40 && isCardMinimized) {
+              toggleStepCard();
+            }
+          }
+        }, { passive: true });
+      }
     });
   </script>
 </body>
