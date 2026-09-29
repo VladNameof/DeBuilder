@@ -190,6 +190,9 @@ it('Main application script syntax is 100% valid', () => {
 
 it('projectsDB is explicitly declared to prevent ReferenceError', () => {
   assert(html.includes('let projectsDB = {};'), 'projectsDB is not explicitly declared');
+  assert(html.includes('function initProjectsDatabase(lang)'), 'initProjectsDatabase function missing');
+  assert(html.includes('initProjectsDatabase(currentLang);'), 'initProjectsDatabase call at parse time missing');
+  assert(html.includes('loadProject(projId)'), 'loadProject function missing');
 });
 
 // ----------------------------------------------------

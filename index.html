@@ -3759,6 +3759,39 @@
   }
 };
 
+    function initProjectsDatabase(lang) {
+      if (!projectsLocale) return;
+      const targetLang = (projectsLocale[lang]) ? lang : 'ru';
+      const source = projectsLocale[targetLang] || projectsLocale['ru'];
+      if (!source) return;
+      for (const pid of ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack']) {
+        if (source[pid]) {
+          if (!projectsDB[pid]) {
+            projectsDB[pid] = JSON.parse(JSON.stringify(source[pid]));
+          } else {
+            projectsDB[pid].title = source[pid].title;
+            projectsDB[pid].sopSubtitle = source[pid].sopSubtitle;
+            projectsDB[pid].bom = JSON.parse(JSON.stringify(source[pid].bom));
+            if (source[pid].steps) {
+              for (const sNum in source[pid].steps) {
+                if (projectsDB[pid].steps && projectsDB[pid].steps[sNum]) {
+                  projectsDB[pid].steps[sNum].badge = source[pid].steps[sNum].badge;
+                  projectsDB[pid].steps[sNum].title = source[pid].steps[sNum].title;
+                  projectsDB[pid].steps[sNum].desc = source[pid].steps[sNum].desc;
+                  projectsDB[pid].steps[sNum].torque = source[pid].steps[sNum].torque;
+                  projectsDB[pid].steps[sNum].parts = [...source[pid].steps[sNum].parts];
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    // Synchronously pre-populate projectsDB at script parse time
+    if (typeof currentLang !== 'undefined') {
+      initProjectsDatabase(currentLang);
+    }
+
     function t(key, fallback = '') {
       if (i18n[currentLang] && i18n[currentLang][key]) {
         return i18n[currentLang][key];
@@ -3822,45 +3855,24 @@
       applyTranslations();
 
       // Sync projectsDB localized metadata for all library models
-      if (projectsLocale && projectsLocale[lang]) {
-        for (const pid of ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack']) {
-          if (projectsLocale[lang][pid]) {
-            if (!projectsDB[pid]) {
-              projectsDB[pid] = JSON.parse(JSON.stringify(projectsLocale[lang][pid]));
-            } else {
-              projectsDB[pid].title = projectsLocale[lang][pid].title;
-              projectsDB[pid].sopSubtitle = projectsLocale[lang][pid].sopSubtitle;
-              projectsDB[pid].bom = JSON.parse(JSON.stringify(projectsLocale[lang][pid].bom));
-              for (const sNum in projectsLocale[lang][pid].steps) {
-                if (projectsDB[pid].steps[sNum]) {
-                  projectsDB[pid].steps[sNum].badge = projectsLocale[lang][pid].steps[sNum].badge;
-                  projectsDB[pid].steps[sNum].title = projectsLocale[lang][pid].steps[sNum].title;
-                  projectsDB[pid].steps[sNum].desc = projectsLocale[lang][pid].steps[sNum].desc;
-                  projectsDB[pid].steps[sNum].torque = projectsLocale[lang][pid].steps[sNum].torque;
-                  projectsDB[pid].steps[sNum].parts = [...projectsLocale[lang][pid].steps[sNum].parts];
-                }
-              }
-            }
-          }
-        }
-      }
+      initProjectsDatabase(lang);
 
       // Update Active Project UI
       const activeProj = projectsDB[activeProjectId] || projectsDB['fixture_shelf'];
       if (activeProj) {
         const titleEl = document.getElementById('headerProjectTitle');
-        if (titleEl) titleEl.innerText = activeProj.title;
+        if (titleEl) titleEl.innerText = activeProj.title || '';
         const subEl = document.getElementById('sopSubTitle');
-        if (subEl) subEl.innerText = activeProj.sopSubtitle;
-        renderStepPills(activeProj);
-        setStep(currentStep);
-        buildBOMDrawer(activeProj.bom);
-        buildSOPDocument(activeProj);
-        buildGraphNodes(activeProj);
+        if (subEl) subEl.innerText = activeProj.sopSubtitle || '';
+        if (typeof renderStepPills === 'function') renderStepPills(activeProj);
+        if (typeof setStep === 'function' && typeof scene !== 'undefined' && scene) setStep(currentStep);
+        if (typeof buildBOMDrawer === 'function') buildBOMDrawer(activeProj.bom);
+        if (typeof buildSOPDocument === 'function') buildSOPDocument(activeProj);
+        if (typeof buildGraphNodes === 'function') buildGraphNodes(activeProj);
       }
 
-      renderLibraryGrid();
-      rebuildDimensionsForProject(activeProjectId);
+      if (typeof renderLibraryGrid === 'function') renderLibraryGrid();
+      if (typeof rebuildDimensionsForProject === 'function') rebuildDimensionsForProject(activeProjectId);
     }
 
     function applyTranslations() {
@@ -6441,8 +6453,11 @@
     // Project Loading & Building Models
     // ----------------------------------------------------------
     function loadProject(projId) {
+      if (!projectsDB || !projectsDB[projId]) {
+        initProjectsDatabase(currentLang);
+      }
       activeProjectId = projId;
-      const proj = projectsDB[projId] || projectsDB['fixture_shelf'];
+      const proj = (projectsDB && (projectsDB[projId] || projectsDB['fixture_shelf'])) || {};
 
       // Clear existing scene parts and step groups
       for (let i = 1; i <= 8; i++) {
@@ -6456,8 +6471,10 @@
       deselectPart();
 
       // Update Header Title & SOP Subtitle
-      document.getElementById('headerProjectTitle').innerText = proj.title;
-      document.getElementById('sopSubTitle').innerText = proj.sopSubtitle;
+      const hTitle = document.getElementById('headerProjectTitle');
+      if (hTitle) hTitle.innerText = proj.title || '';
+      const sTitle = document.getElementById('sopSubTitle');
+      if (sTitle) sTitle.innerText = proj.sopSubtitle || '';
 
       // Build Step Pills in Bottom Dock
       renderStepPills(proj);
@@ -8602,6 +8619,8 @@
     };
 
     window.addEventListener('DOMContentLoaded', () => {
+      initProjectsDatabase(currentLang);
+      setLanguage(currentLang);
       initThree();
       updateMobileUI();
 
