@@ -10,9 +10,30 @@
   <title data-i18n="appTitle">DeBuilder — Платформа 3D-инструкций и сборок</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js + OrbitControls + TransformControls -->
+    <!-- Three.js + OrbitControls + TransformControls with Multi-CDN Resilience Fallback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');
+    }
+  </script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    if (typeof THREE === 'undefined' || !THREE.OrbitControls) {
+      document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>');
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+  <script>
+    if (typeof THREE === 'undefined' || !THREE.TransformControls) {
+      document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/controls/TransformControls.js"><\/script>');
+    }
+  </script>ipt>
   <script>
     tailwind.config = {
       theme: {
@@ -249,6 +270,19 @@
     <!-- Three.js Canvas Container -->
     <div id="threeContainer" class="absolute inset-0 z-0">
       <canvas id="threeCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing outline-none"></canvas>
+      <!-- WebGL Fallback Error Overlay (Hidden by default) -->
+      <div id="webglErrorOverlay" class="hidden absolute inset-0 z-40 bg-[#0B0E14]/95 flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-3xl mb-4 text-bybit-gold">
+          ⚠️
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">3D-ускорение WebGL недоступно</h3>
+        <p class="text-xs text-bybit-gray max-w-md mb-6 leading-relaxed">
+          Не удалось запустить графический 3D-контекст. Убедитесь, что в настройках браузера включено «Аппаратное ускорение», или нажмите кнопку для повторной попытки.
+        </p>
+        <button onclick="location.reload()" class="px-5 py-2.5 rounded-xl bg-bybit-gold hover:bg-bybit-goldHover text-black font-bold text-xs shadow-lg transition active-scale">
+          🔄 Повторить попытку
+        </button>
+      </div>
     </div>
 
     <!-- Viewport Floating Camera Tools (Top-Left) -->
@@ -1119,6 +1153,7 @@
     let currentStep = 1;
     let currentAppMode = 'cad';
     let showDimensions = true;
+    let animFrameId = null;
     let isAutoPlaying = false;
     let autoPlayTimer = null;
     let isCardMinimized = false;
@@ -3978,17 +4013,75 @@
       const container = document.getElementById('threeContainer');
       const canvas = document.getElementById('threeCanvas');
 
+      // 1. Dependency Guard: Verify Three.js and controls are ready
+      if (typeof THREE === 'undefined' || !THREE.OrbitControls || !THREE.TransformControls) {
+        console.warn('[DeBuilder 3D] Core 3D libraries still loading... Retrying in 150ms.');
+        setTimeout(initThree, 150);
+        return;
+      }
+
+      // Hide WebGL error overlay if previously shown
+      const errOverlay = document.getElementById('webglErrorOverlay');
+      if (errOverlay) errOverlay.classList.add('hidden');
+
+      // 2. Dispose previous renderer if recovering from context restore
+      if (renderer) {
+        try { renderer.dispose(); } catch(e) {}
+      }
+
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0B0E14);
 
-      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 3500);
+      const width = window.innerWidth > 0 ? window.innerWidth : 800;
+      const height = window.innerHeight > 0 ? window.innerHeight : 600;
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 1, 3500);
       camera.position.set(0, 65, -340);
 
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      // 3. Progressive WebGL Context Creation (Safe Fallback)
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          antialias: !isMobile(),
+          alpha: true,
+          powerPreference: "high-performance"
+        });
+      } catch (errHigh) {
+        console.warn('[DeBuilder 3D] High-performance WebGL failed, retrying with default context:', errHigh);
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: false,
+            alpha: false,
+            powerPreference: "default",
+            precision: "mediump"
+          });
+        } catch (errFatal) {
+          console.error('[DeBuilder 3D] Fatal WebGL context creation failure:', errFatal);
+          if (errOverlay) errOverlay.classList.remove('hidden');
+          return;
+        }
+      }
+
+      renderer.setSize(width, height);
       renderer.setPixelRatio(isMobile() ? Math.min(window.devicePixelRatio, 1.75) : Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      // 4. WebGL Context Loss & Recovery Listeners
+      if (!canvas._hasContextLossListeners) {
+        canvas._hasContextLossListeners = true;
+        canvas.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          console.warn('[DeBuilder 3D] WebGL context lost! Pausing render loop.');
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+        }, false);
+
+        canvas.addEventListener('webglcontextrestored', () => {
+          console.log('[DeBuilder 3D] WebGL context restored! Rebuilding scene.');
+          initThree();
+        }, false);
+      }
 
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
@@ -8501,6 +8594,34 @@
         renderer.render(scene, camera);
       }
     }
+
+    // Programmatic Health Check & Automated Diagnostics Suite
+    window.runDeBuilderDiagnostics = function() {
+      const results = [];
+      function check(name, pass, info = "") {
+        results.push({ test: name, status: pass ? "PASS ✅" : "FAIL ❌", info });
+        return pass;
+      }
+
+      check("Three.js Core Loaded", typeof THREE !== 'undefined' && typeof THREE.Scene === 'function');
+      check("OrbitControls Loaded", typeof THREE !== 'undefined' && typeof THREE.OrbitControls === 'function');
+      check("TransformControls Loaded", typeof THREE !== 'undefined' && typeof THREE.TransformControls === 'function');
+      check("WebGL Renderer Initialized", !!renderer && !!renderer.getContext && !renderer.getContext().isContextLost());
+      check("Active Project Loaded", !!activeProjectId && !!projectsDB[activeProjectId]);
+      check("Scene Geometry Parts", Array.isArray(allSceneParts) && allSceneParts.length > 0, "Total parts: " + allSceneParts.length);
+      check("Dimensions System", !!dimensionsGroup && dimensionsGroup.children.length > 0, "Dimension sprites: " + (dimensionsGroup ? dimensionsGroup.children.length : 0));
+
+      const ruCount = Object.keys((i18n && i18n.ru) || {}).length;
+      const enCount = Object.keys((i18n && i18n.en) || {}).length;
+      const plCount = Object.keys((i18n && i18n.pl) || {}).length;
+      check("i18n 3-Language Parity", ruCount >= 220 && ruCount === enCount && enCount === plCount, "RU:" + ruCount + " EN:" + enCount + " PL:" + plCount);
+
+      const passCount = results.filter(r => r.status.includes("PASS")).length;
+      const allPassed = passCount === results.length;
+      console.log("[DeBuilder Diagnostics] Result: " + passCount + "/" + results.length + " tests passed.");
+      console.table(results);
+      return { success: allPassed, passed: passCount, total: results.length, details: results };
+    };
 
     window.addEventListener('DOMContentLoaded', () => {
       initThree();
