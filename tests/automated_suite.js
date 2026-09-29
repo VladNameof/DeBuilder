@@ -51,6 +51,14 @@ it('index.html contains valid HTML5 doctype and charset', () => {
   assert(html.includes('<meta charset="UTF-8">'), 'Missing UTF-8 charset');
 });
 
+it('Clean script tags with zero broken syntax fragments', () => {
+  assert(!html.includes('</script>ipt>'), 'Found broken </script>ipt>');
+  assert(!html.includes('</script>pt>'), 'Found broken </script>pt>');
+  assert(html.includes('src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"'), 'Missing Three.js CDN');
+  assert(html.includes('src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"'), 'Missing OrbitControls CDN');
+  assert(html.includes('src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"'), 'Missing TransformControls CDN');
+});
+
 it('No raw GitHub links or external repository links present in HTML', () => {
   const matches = html.match(/href\s*=\s*['"]https?:\/\/(?:www\.)?github\.com[^'"]*['"]/gi);
   assert(!matches || matches.length === 0, `Found GitHub links in HTML: ${matches}`);
