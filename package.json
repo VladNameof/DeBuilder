@@ -1,15 +1,20 @@
 {
   "name": "debuilder",
-  "version": "1.2.0",
-  "description": "Interactive 3D Lean Pipe Fixture & Assembly Guide Builder",
+  "version": "3.0.0",
+  "description": "Interactive 3D CAD/CAPP Studio, Lean Pipe Fixture & Assembly Guide Builder (Storytold L0-L5 Architecture)",
   "scripts": {
-    "test": "node tests/automated_suite.js"
+    "test": "node tests/layers_check.js && node tests/cad_capp_oracle.test.js && node tests/automated_suite.js",
+    "test:layers": "node tests/layers_check.js",
+    "test:oracle": "node tests/cad_capp_oracle.test.js",
+    "test:ui": "node tests/automated_suite.js"
   },
   "keywords": [
     "lean-manufacturing",
     "pipe-joints",
     "threejs",
     "cad",
+    "capp",
+    "brep",
     "sop",
     "assembly-instructions"
   ],

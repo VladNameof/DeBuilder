@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1440" height="1860" viewBox="0 0 1440 1860" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradients and Ambient Glows -->
+    <radialGradient id="heroGlow" cx="50%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#312E81" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#070A12" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pipeRedGlow" cx="20%" cy="38%" r="35%">
+      <stop offset="0%" stop-color="#991B1B" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#070A12" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cyanAccentGlow" cx="82%" cy="65%" r="40%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#070A12" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ctaBottomGlow" cx="50%" cy="92%" r="45%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#070A12" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Card Backgrounds and Glass Gradients -->
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151C2C" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0D1322" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.20" />
+    </linearGradient>
+    
+    <!-- Accent and Brand Gradients -->
+    <linearGradient id="primaryBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+    <linearGradient id="leanPipeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C53030" />
+      <stop offset="50%" stop-color="#800020" />
+      <stop offset="100%" stop-color="#5A0016" />
+    </linearGradient>
+    <linearGradient id="chromeJointGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="50%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="goldAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FCD34D" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <!-- Grid Matrix Pattern -->
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.025" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- ================= BASE CANVAS and ATMOSPHERE ================= -->
+  <g id="Canvas-Background">
+    <rect width="1440" height="1860" fill="#070A12" />
+    <rect width="1440" height="1860" fill="url(#gridPattern)" />
+    <!-- Ambient Radial Glow Orbs -->
+    <rect width="1440" height="1860" fill="url(#heroGlow)" />
+    <rect width="1440" height="1860" fill="url(#pipeRedGlow)" />
+    <rect width="1440" height="1860" fill="url(#cyanAccentGlow)" />
+    <rect width="1440" height="1860" fill="url(#ctaBottomGlow)" />
+  </g>
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <g id="Navbar" transform="translate(120, 28)">
+    <!-- Pill Backdrop -->
+    <rect x="0" y="0" width="1200" height="64" rx="32" fill="#0E1424" fill-opacity="0.75" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1" />
+    
+    <!-- Logo Brand -->
+    <g id="Nav-Brand" transform="translate(28, 17)">
+      <!-- 3D Cube / Node Vector Icon -->
+      <rect x="0" y="0" width="30" height="30" rx="8" fill="url(#primaryBtnGrad)" />
+      <path d="M15 6L23 11V21L15 26L7 21V11L15 6Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 15L23 10.5M15 15V26M15 15L7 10.5" stroke="#FFFFFF" stroke-width="1.8"/>
+      <!-- Text -->
+      <text x="40" y="21" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" letter-spacing="-0.02em">DeBuilder</text>
+      <rect x="135" y="6" width="58" height="18" rx="9" fill="#1E293B" stroke="#6366F1" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="144" y="19" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#A5B4FC" letter-spacing="0.05em">STUDIO</text>
+    </g>
+
+    <!-- Navigation Links -->
+    <g id="Nav-Links" transform="translate(420, 37)">
+      <text x="0" y="0" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#F1F5F9">CAD Timeline</text>
+      <text x="120" y="0" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">3D SOP Builder</text>
+      <text x="260" y="0" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">Lean Pipe Library</text>
+      <text x="410" y="0" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#94A3B8">BOM &amp; Cutting</text>
+    </g>
+
+    <!-- Nav Action Buttons -->
+    <g id="Nav-Actions" transform="translate(980, 14)">
+      <text x="35" y="24" font-family="Inter, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#CBD5E1">Sign In</text>
+      <g transform="translate(100, 0)">
+        <rect x="0" y="0" width="105" height="36" rx="18" fill="url(#primaryBtnGrad)" />
+        <text x="20" y="22" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Launch 3D</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= HERO SECTION ================= -->
+  <g id="Hero-Section" transform="translate(120, 130)">
+    <!-- Eyebrow Badge Pill -->
+    <g id="Hero-Badge" transform="translate(430, 0)">
+      <rect x="0" y="0" width="340" height="34" rx="17" fill="#141C2E" stroke="#6366F1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="20" cy="17" r="4" fill="#10B981"/>
+      <text x="34" y="21" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#C7D2FE" letter-spacing="0.04em">v2.4 NEXT-GEN 3D CAD &amp; DIGITAL SOP</text>
+    </g>
+
+    <!-- Main Display Titles -->
+    <text x="600" y="90" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="54" font-weight="800" fill="#FFFFFF" letter-spacing="-0.03em">Reinventing Modular Assembly.</text>
+    <text x="600" y="152" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="54" font-weight="800" fill="#818CF8" letter-spacing="-0.03em">From 3D Blueprint to Shop Floor.</text>
+
+    <!-- Subtitle Description -->
+    <text x="600" y="205" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#94A3B8">Design Lean Pipe fixtures, simulate precision 30° angles, and automatically generate</text>
+    <text x="600" y="232" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#94A3B8">zero-defect step-by-step SOP instructions with calibrated torque specs.</text>
+
+    <!-- Action Buttons -->
+    <g id="Hero-CTAs" transform="translate(425, 268)">
+      <!-- Primary Glowing Button -->
+      <g id="Btn-Primary">
+        <rect x="0" y="0" width="185" height="48" rx="24" fill="url(#primaryBtnGrad)" />
+        <text x="32" y="29" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Open Compute Shelf</text>
+        <path d="M152 24H164M164 24L159 19M164 24L159 29" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Secondary Outline Button -->
+      <g id="Btn-Secondary" transform="translate(205, 0)">
+        <rect x="0" y="0" width="150" height="48" rx="24" fill="#131B2C" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+        <text x="36" y="29" font-family="Inter, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">▶ Watch Demo</text>
+      </g>
+    </g>
+
+    <!-- Social Proof Trust Strip -->
+    <g id="Social-Proof" transform="translate(450, 342)">
+      <!-- Stacked Avatar Circles -->
+      <circle cx="16" cy="16" r="15" fill="#4338CA" stroke="#0E1424" stroke-width="2"/>
+      <text x="16" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">VS</text>
+      <circle cx="40" cy="16" r="15" fill="#0D9488" stroke="#0E1424" stroke-width="2"/>
+      <text x="40" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">AK</text>
+      <circle cx="64" cy="16" r="15" fill="#BE185D" stroke="#0E1424" stroke-width="2"/>
+      <text x="64" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">DL</text>
+      <circle cx="88" cy="16" r="15" fill="#D97706" stroke="#0E1424" stroke-width="2"/>
+      <text x="88" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">+4</text>
+      
+      <!-- Stars and Rating text -->
+      <text x="122" y="16" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">★★★★★</text>
+      <text x="122" y="30" font-family="Inter, sans-serif" font-size="12" font-weight="500" fill="#94A3B8">Used in 120+ Lean Production Lines</text>
+    </g>
+  </g>
+
+  <!-- ================= HERO 3D CAD VIEWPORT MOCKUP ================= -->
+  <g id="Hero-CAD-Viewport" transform="translate(120, 530)">
+    <!-- Container Frame with Glossy Border -->
+    <rect x="0" y="0" width="1200" height="380" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1.5" />
+    
+    <!-- Header Window Chrome -->
+    <path d="M0 20C0 8.95431 8.95431 0 20 0H1180C1191.05 0 1200 8.95431 1200 20V46H0V20Z" fill="#0C121F" />
+    <line x1="0" y1="46" x2="1200" y2="46" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    
+    <!-- Window Dots -->
+    <circle cx="28" cy="23" r="5" fill="#EF4444"/>
+    <circle cx="44" cy="23" r="5" fill="#F59E0B"/>
+    <circle cx="60" cy="23" r="5" fill="#10B981"/>
+    
+    <!-- Title and Active File -->
+    <text x="86" y="27" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">compute_shelf_fixture_30deg.debuild</text>
+    <rect x="330" y="14" width="75" height="18" rx="9" fill="#10B981" fill-opacity="0.15"/>
+    <circle cx="340" cy="23" r="3" fill="#10B981"/>
+    <text x="348" y="27" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#34D399">60 FPS WEBGL</text>
+
+    <!-- Viewport Mode Switcher in Titlebar -->
+    <g transform="translate(930, 12)">
+      <rect x="0" y="0" width="245" height="24" rx="12" fill="#172033"/>
+      <rect x="2" y="2" width="78" height="20" rx="10" fill="#4F46E5"/>
+      <text x="14" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">👁️ Operator</text>
+      <text x="96" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">✏️ CAD Editor</text>
+      <text x="180" y="16" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#94A3B8">📦 BOM Spec</text>
+    </g>
+
+    <!-- 3D CAD Vector Wireframe Stage -->
+    <g id="3D-Scene-Illustration" transform="translate(60, 60)">
+      <!-- Isometric Ground Grid -->
+      <path d="M100 240 L540 130 L980 240 L540 330 Z" fill="#080D18" stroke="#1E293B" stroke-width="1"/>
+      <path d="M210 215 L540 130 L870 215 L540 300 Z" fill="none" stroke="#334155" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Lean Pipe Structure (Base Rectangular Frame) -->
+      <!-- Front Base Tube -->
+      <line x1="320" y1="270" x2="760" y2="270" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+      <!-- Rear Base Tube -->
+      <line x1="420" y1="180" x2="860" y2="180" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+      <!-- Left Base Crossbar -->
+      <line x1="320" y1="270" x2="420" y2="180" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+      <!-- Right Base Crossbar -->
+      <line x1="760" y1="270" x2="860" y2="180" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Vertical Columns (290 mm Posts) -->
+      <line x1="420" y1="180" x2="420" y2="90" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+      <line x1="860" y1="180" x2="860" y2="90" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- 30° Inclined Cradle Rails (Computer Shelf Support) -->
+      <line x1="320" y1="270" x2="420" y2="90" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+      <line x1="760" y1="270" x2="860" y2="90" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Top Inclined Crossbar -->
+      <line x1="420" y1="90" x2="860" y2="90" stroke="url(#leanPipeGrad)" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Chrome HJ-1 / HJ-2 Corner Clamps (Detailed Brackets) -->
+      <circle cx="320" cy="270" r="10" fill="url(#chromeJointGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="760" cy="270" r="10" fill="url(#chromeJointGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="420" cy="180" r="10" fill="url(#chromeJointGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="860" cy="180" r="10" fill="url(#chromeJointGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="420" cy="90" r="10" fill="url(#chromeJointGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+      <circle cx="860" cy="90" r="10" fill="url(#chromeJointGrad)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <!-- Compute Shelf Mockup (Simulated Server Chassis on Rails) -->
+      <polygon points="360,225 740,225 810,120 430,120" fill="#1E293B" fill-opacity="0.65" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 3"/>
+      <text x="585" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#38BDF8" letter-spacing="0.08em">COMPUTE SHELF 4U [30°]</text>
+
+      <!-- CAD Interactive Callout Annotations -->
+      <!-- Callout 1: Joint HJ-1 -->
+      <g transform="translate(230, 60)">
+        <path d="M190 30 L110 30 L80 0" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+        <circle cx="190" cy="30" r="3" fill="#F59E0B"/>
+        <rect x="0" y="-14" width="105" height="28" rx="6" fill="#1C1917" stroke="#F59E0B" stroke-width="1"/>
+        <text x="8" y="4" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#FCD34D">HJ-1 Joint #04</text>
+        <text x="8" y="16" font-family="Inter, sans-serif" font-size="8" font-weight="600" fill="#A8A29E">9.8 N·m • HEX 5mm</text>
+      </g>
+
+      <!-- Callout 2: Lean Pipe Spec -->
+      <g transform="translate(850, 110)">
+        <path d="M10 70 L70 70 L95 40" fill="none" stroke="#60A5FA" stroke-width="1.5"/>
+        <circle cx="10" cy="70" r="3" fill="#60A5FA"/>
+        <rect x="70" y="55" width="115" height="28" rx="6" fill="#0F172A" stroke="#60A5FA" stroke-width="1"/>
+        <text x="78" y="70" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#93C5FD">Lean Pipe Ø28mm</text>
+        <text x="78" y="81" font-family="Inter, sans-serif" font-size="8" font-weight="500" fill="#64748B">L = 290 mm (Cut #02)</text>
+      </g>
+    </g>
+
+    <!-- Floating Bottom SOP Step Dock -->
+    <g id="Viewport-Step-Pills" transform="translate(300, 318)">
+      <rect x="0" y="0" width="600" height="42" rx="21" fill="#090E1A" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+      <!-- Active Step Pill -->
+      <rect x="6" y="5" width="115" height="32" rx="16" fill="#4F46E5"/>
+      <text x="24" y="25" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1. Основание</text>
+      <!-- Step 2 -->
+      <text x="145" y="25" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">2. Рамка 30°</text>
+      <!-- Step 3 -->
+      <text x="260" y="25" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">3. Стопоры</text>
+      <!-- Step 4 -->
+      <text x="365" y="25" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">4. Ложе ДСП</text>
+      <!-- Step 5 -->
+      <text x="475" y="25" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#94A3B8">5. Шасси 4U</text>
+    </g>
+  </g>
+
+  <!-- ================= METRICS / STATS RIBBON ================= -->
+  <g id="Metrics-Ribbon" transform="translate(120, 945)">
+    <rect x="0" y="0" width="1200" height="90" rx="16" fill="#0D1322" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    
+    <!-- Metric 1 -->
+    <g transform="translate(60, 24)">
+      <text x="0" y="28" font-family="Inter, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">65%</text>
+      <text x="80" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#818CF8">FASTER SOP</text>
+      <text x="80" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="400" fill="#64748B">Authoring time reduction</text>
+    </g>
+    <line x1="330" y1="20" x2="330" y2="70" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Metric 2 -->
+    <g transform="translate(370, 24)">
+      <text x="0" y="28" font-family="Inter, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">0.05°</text>
+      <text x="95" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#38BDF8">CAD ACCURACY</text>
+      <text x="95" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="400" fill="#64748B">30° Fixture angular tolerance</text>
+    </g>
+    <line x1="650" y1="20" x2="650" y2="70" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Metric 3 -->
+    <g transform="translate(690, 24)">
+      <text x="0" y="28" font-family="Inter, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">99.8%</text>
+      <text x="110" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#10B981">ZERO-DEFECT</text>
+      <text x="110" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="400" fill="#64748B">Torque inspection compliance</text>
+    </g>
+    <line x1="960" y1="20" x2="960" y2="70" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Metric 4 -->
+    <g transform="translate(1000, 24)">
+      <text x="0" y="28" font-family="Inter, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">100%</text>
+      <text x="95" y="18" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#F59E0B">ZERO INSTALL</text>
+      <text x="95" y="32" font-family="Inter, sans-serif" font-size="11" font-weight="400" fill="#64748B">Runs in Chrome &amp; WebGL</text>
+    </g>
+  </g>
+
+  <!-- ================= BENTO GRID SECTION ================= -->
+  <g id="Bento-Grid-Section" transform="translate(120, 1070)">
+    <!-- Section Header -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="130" height="26" rx="13" fill="#1E1B4B" stroke="#6366F1" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="16" y="17" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#A5B4FC" letter-spacing="0.06em">CAPABILITIES</text>
+      <text x="0" y="58" font-family="Inter, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">Engineered for Lean Manufacturing</text>
+      <text x="0" y="84" font-family="Inter, sans-serif" font-size="15" font-weight="400" fill="#94A3B8">Every tool necessary to bridge CAD engineering with technician assembly benches.</text>
+    </g>
+
+    <!-- Bento Row 1 -->
+    <g transform="translate(0, 110)">
+      <!-- Card 1: Wide (730px) - Timeline and Exploded View -->
+      <g id="Bento-Card-1">
+        <rect x="0" y="0" width="730" height="270" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+        <text x="32" y="44" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">Exploded View &amp; Assembly Timeline</text>
+        <text x="32" y="68" font-family="Inter, sans-serif" font-size="14" font-weight="400" fill="#94A3B8">Smooth 0–100% mechanical disassembly with automatic camera angle locking for each step.</text>
+        
+        <!-- Interactive Vector Exploded Slider Graphic -->
+        <g transform="translate(32, 105)">
+          <rect x="0" y="0" width="666" height="125" rx="14" fill="#090E1A" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+          
+          <!-- Slider Track -->
+          <text x="24" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#E2E8F0">Exploded Separation: 65%</text>
+          <line x1="24" y1="46" x2="642" y2="46" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          <line x1="24" y1="46" x2="425" y2="46" stroke="#4F46E5" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="425" cy="46" r="9" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"/>
+
+          <!-- Step Checkpoints Mini-Diagram -->
+          <g transform="translate(24, 75)">
+            <rect x="0" y="0" width="135" height="32" rx="6" fill="#1E293B"/>
+            <text x="12" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#10B981">✓ Frame Anchored</text>
+
+            <rect x="150" y="0" width="150" height="32" rx="6" fill="#1E293B"/>
+            <text x="162" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#10B981">✓ Posts Attached</text>
+
+            <rect x="315" y="0" width="160" height="32" rx="6" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
+            <text x="327" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#C7D2FE">★ Rails Alignment 30°</text>
+
+            <rect x="490" y="0" width="128" height="32" rx="6" fill="#131B2C"/>
+            <text x="502" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#64748B">🔒 Chassis Clamp</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Card 2: Square (440px) - Torque Gauge IoT Verification -->
+      <g id="Bento-Card-2" transform="translate(760, 0)">
+        <rect x="0" y="0" width="440" height="270" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+        <text x="32" y="44" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">Digital Torque Gauge</text>
+        <text x="32" y="68" font-family="Inter, sans-serif" font-size="14" font-weight="400" fill="#94A3B8">Calibrated torque values for each joint type.</text>
+
+        <!-- Vector Circular Gauge Dial Component -->
+        <g transform="translate(145, 95)">
+          <!-- Gauge Arc Track (Background) -->
+          <path d="M -70 40 A 80 80 0 1 1 70 40" fill="none" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+          <!-- Tolerance Green Zone (9.0 - 10.5 Nm) -->
+          <path d="M 0 -80 A 80 80 0 0 1 55 -58" fill="none" stroke="#10B981" stroke-width="14"/>
+          <!-- Red Danger Zone (>12.0 Nm) -->
+          <path d="M 55 -58 A 80 80 0 0 1 70 40" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round"/>
+
+          <!-- Gauge Needle Arrow pointing to 9.8 Nm -->
+          <line x1="0" y1="0" x2="35" y2="-55" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="8" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2"/>
+
+          <!-- Value readout -->
+          <text x="0" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">9.8 N·m</text>
+          <text x="0" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#10B981">SPEC: PASS (HEX 5mm)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Bento Row 2 -->
+    <g transform="translate(0, 405)">
+      <!-- Card 3: 380px - BOM Cutting Optimizer -->
+      <g id="Bento-Card-3">
+        <rect x="0" y="0" width="375" height="235" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+        <text x="28" y="40" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">BOM &amp; Cutting Optimizer</text>
+        <text x="28" y="62" font-family="Inter, sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Automatic linear nesting minimizes pipe waste.</text>
+
+        <!-- Pipe Nesting Bar Vectors -->
+        <g transform="translate(28, 88)">
+          <!-- Stock Pipe 4000mm Bar 1 -->
+          <text x="0" y="12" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">Raw Pipe #1 (4000mm) — 98.2% Yield</text>
+          <g transform="translate(0, 20)">
+            <rect x="0" y="0" width="319" height="18" rx="4" fill="#1E293B"/>
+            <rect x="0" y="0" width="85" height="18" rx="4" fill="#C53030"/>
+            <text x="25" y="13" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">600mm</text>
+            <rect x="87" y="0" width="85" height="18" rx="4" fill="#991B1B"/>
+            <text x="112" y="13" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">600mm</text>
+            <rect x="174" y="0" width="45" height="18" rx="4" fill="#B91C1C"/>
+            <text x="180" y="13" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">290</text>
+            <rect x="221" y="0" width="45" height="18" rx="4" fill="#B91C1C"/>
+            <text x="227" y="13" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">290</text>
+            <!-- Offcut waste tag -->
+            <rect x="290" y="0" width="29" height="18" rx="4" fill="#334155"/>
+          </g>
+
+          <text x="0" y="65" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">Hardware Fasteners BOM</text>
+          <g transform="translate(0, 75)">
+            <rect x="0" y="0" width="150" height="28" rx="6" fill="#131B2C"/>
+            <text x="12" y="18" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#CBD5E1">HJ-1 Joint: 6 pcs</text>
+            
+            <rect x="160" y="0" width="159" height="28" rx="6" fill="#131B2C"/>
+            <text x="172" y="18" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#CBD5E1">M6×25 Bolt: 12 pcs</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- Card 4: 380px - Interactive QC Checkpoints -->
+      <g id="Bento-Card-4" transform="translate(405, 0)">
+        <rect x="0" y="0" width="375" height="235" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+        <text x="28" y="40" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Quality Control Gates (ОТК)</text>
+        <text x="28" y="62" font-family="Inter, sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Step-by-step verification checklists.</text>
+
+        <!-- Checklist Vector Items -->
+        <g transform="translate(28, 92)">
+          <!-- Check 1 -->
+          <circle cx="12" cy="12" r="10" fill="#10B981" fill-opacity="0.2"/>
+          <path d="M8 12L11 15L16 9" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+          <text x="32" y="16" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">30° Incline Angle Measured</text>
+
+          <!-- Check 2 -->
+          <circle cx="12" cy="46" r="10" fill="#10B981" fill-opacity="0.2"/>
+          <path d="M8 46L11 49L16 43" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+          <text x="32" y="50" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E2E8F0">All 6 Joints Torqued to 9.8 N·m</text>
+
+          <!-- Check 3 -->
+          <circle cx="12" cy="80" r="10" fill="#3B82F6" fill-opacity="0.2"/>
+          <circle cx="12" cy="80" r="3" fill="#38BDF8"/>
+          <text x="32" y="84" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#93C5FD">Compute Shelf 4U Fit Test Pending</text>
+        </g>
+      </g>
+
+      <!-- Card 5: 390px - Zero-Error 2D CAD and PDF Export -->
+      <g id="Bento-Card-5" transform="translate(810, 0)">
+        <rect x="0" y="0" width="390" height="235" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+        <text x="28" y="40" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Direct 2D CAD &amp; PDF Export</text>
+        <text x="28" y="62" font-family="Inter, sans-serif" font-size="13" font-weight="400" fill="#94A3B8">Instant printable shop floor blueprints.</text>
+
+        <!-- Blueprint Vector Preview Diagram -->
+        <g transform="translate(28, 92)">
+          <rect x="0" y="0" width="334" height="110" rx="10" fill="#0A1020" stroke="#0284C7" stroke-dasharray="4 2" stroke-width="1"/>
+          
+          <!-- Blueprint Orthographic lines -->
+          <line x1="40" y1="85" x2="160" y2="85" stroke="#38BDF8" stroke-width="2"/>
+          <line x1="40" y1="85" x2="40" y2="35" stroke="#38BDF8" stroke-width="2"/>
+          <line x1="40" y1="35" x2="160" y2="85" stroke="#38BDF8" stroke-width="2"/>
+          
+          <!-- Dimension Arrows -->
+          <path d="M40 95 L160 95" stroke="#F59E0B" stroke-width="1"/>
+          <text x="80" y="105" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#FCD34D">600 mm</text>
+          
+          <!-- Angle Arc -->
+          <path d="M130 85 A 30 30 0 0 0 120 70" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="135" y="75" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FCD34D">30°</text>
+
+          <!-- Export Badge -->
+          <rect x="210" y="45" width="105" height="30" rx="15" fill="#0284C7"/>
+          <text x="228" y="64" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Export SVG / PDF</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= BOTTOM CONVERSION CTA BANNER ================= -->
+  <g id="Bottom-CTA-Banner" transform="translate(120, 1735)">
+    <rect x="0" y="0" width="1200" height="95" rx="20" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1.5"/>
+    <text x="48" y="44" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">Ready to streamline your fixture assembly?</text>
+    <text x="48" y="68" font-family="Inter, sans-serif" font-size="14" font-weight="400" fill="#94A3B8">Experience pure 3D CAD and zero-defect digital instructions in your browser.</text>
+    
+    <g transform="translate(940, 24)">
+      <rect x="0" y="0" width="210" height="48" rx="24" fill="url(#primaryBtnGrad)"/>
+      <text x="35" y="29" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Launch DeBuilder ➔</text>
+    </g>
+  </g>
+</svg>

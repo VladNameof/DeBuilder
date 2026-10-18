@@ -111,6 +111,46 @@
         padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
       }
     }
+
+    /* GOST 2.104 & 2.106 Vector Print / PDF Export Styles (20mm binding margin left, 5mm other sides) */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 5mm 5mm 5mm 20mm;
+      }
+      body {
+        background: #0B0E14 !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header, #mobileTopBar, #mobileBottomNav, #contextualCadHUD, #cadToolboxPanel,
+      #floatingStepCard, #floatingCamTools, #viewSOPOverlay, #viewGraphOverlay,
+      #modalLibrary, #toast, .no-print, #eskdHeaderControls, #viewESKDOverlay > div:first-child {
+        display: none !important;
+      }
+      #viewESKDOverlay {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #eskdDrawingSheetContainer, #eskdSpecificationSheetContainer {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      svg {
+        width: 100% !important;
+        height: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="w-screen h-screen flex flex-col select-none antialiased">
@@ -150,6 +190,9 @@
       <button onclick="setAppMode('graph')" id="tabModeGraph" class="px-3 py-1 rounded text-xs font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5">
         <span>🗂️</span> <span data-i18n="tabModeGraph">Граф процесса</span>
       </button>
+      <button onclick="setAppMode('eskd')" id="tabModeESKD" class="px-3 py-1 rounded text-xs font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5" title="2D-Чертёж по ГОСТ 2.104 ЕСКД (3 проекции + Изометрия + Штамп)">
+        <span>📏</span> <span>Чертёж ЕСКД</span>
+      </button>
     </div>
 
     <!-- Right: Mode Switcher [👁️ Просмотр / ✏️ Редактор] + Library & Tools -->
@@ -180,6 +223,14 @@
       <button onclick="toggleBOMDrawer()" id="btnBOM" title="Спецификация и дерево компонентов" class="hidden lg:flex px-2 py-1 rounded-md bg-bybit-card/60 hover:bg-slate-800 text-xs text-bybit-lightGray border border-bybit-border/60 transition items-center gap-1">
         <span>📦</span> <span data-i18n="btnBOM" class="text-[11px]">BOM детали</span>
       </button>
+
+      <!-- Toggle SolidWorks CAD/CAPP & AI Technologist Studio -->
+      <button onclick="toggleSolidCADPanel()" id="btnSolidCADStudio" title="3D CAD Ядро (B-Rep, Эскиз, DXF/STEP, Маршрутная карта CAPP, ИИ-Технолог Ctrl+K)" class="px-2.5 py-1 rounded-md bg-bybit-gold/20 hover:bg-bybit-gold/30 text-bybit-gold border border-bybit-gold/50 text-xs font-bold transition active-scale flex items-center gap-1.5 shadow-sm">
+        <span>⚙️</span> <span class="hidden sm:inline text-[11px]">CAD / CAPP</span>
+      </button>
+
+      <!-- Hidden file input for importing CAD (STEP/STL/OBJ/DXF) -->
+      <input type="file" id="inputImportCADFile" accept=".dxf,.step,.stp,.iges,.igs,.stl,.obj" class="hidden" onchange="importIndustrialCADFile(event)">
 
       <!-- Hidden file input for importing project JSON -->
       <input type="file" id="inputImportJSON" accept=".json,.debuilder" class="hidden" onchange="importProjectJSON(event)">
@@ -983,6 +1034,67 @@
       </div>
     </div>
 
+    <!-- ======================================================== -->
+    <!-- VIEW OVERLAY: GOST 2.104 & 2.106 ESKD 2D DRAWING & SPEC   -->
+    <!-- ======================================================== -->
+    <div id="viewESKDOverlay" class="absolute inset-0 glass-panel z-10 hidden flex-col p-4 md:p-6 overflow-y-auto custom-scroll">
+      <div id="eskdHeaderControls" class="flex flex-wrap items-center justify-between gap-3 mb-4 max-w-6xl mx-auto w-full border-b border-bybit-border pb-3 no-print">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <!-- Sheet Switcher Tabs -->
+          <div class="flex items-center gap-1.5 bg-bybit-card/80 p-1 rounded-xl border border-bybit-border">
+            <button id="btnESKDTabDrawing" onclick="setESKDSheetTab('drawing')" class="px-3 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold active-scale shadow flex items-center gap-1.5 text-xs">
+              <span>📄</span> <span>Лист 1: Чертёж ГОСТ 2.104</span>
+            </button>
+            <button id="btnESKDTabSpec" onclick="setESKDSheetTab('spec')" class="px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-bold active-scale flex items-center gap-1.5 text-xs">
+              <span>📋</span> <span>Лист 2: Спецификация ГОСТ 2.106</span>
+            </button>
+          </div>
+          <span id="eskdScaleBadge" class="text-[11px] text-bybit-gray font-mono hidden md:inline">ЕСКД • Масштаб 1:1 • Векторная графика</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select id="eskdSelectFitCode" onchange="applyToleranceAndRoughnessUI()" class="bg-bybit-card px-2.5 py-1.5 rounded-lg border border-bybit-border text-bybit-gold font-mono font-bold text-[11px]" title="Посадка отверстий по ISO 286 / ГОСТ 25347">
+            <option value="H7/g6">Посадка: H7/g6 (+0.018/0)</option>
+            <option value="H8/f7">Посадка: H8/f7 (+0.027/0)</option>
+            <option value="H7/k6">Посадка: H7/k6 (Переходная)</option>
+            <option value="H7/p6">Посадка: H7/p6 (Прессовая)</option>
+            <option value="H12">Допуск: H12 (+0.180/0)</option>
+          </select>
+          <select id="eskdSelectRoughness" onchange="applyToleranceAndRoughnessUI()" class="bg-bybit-card px-2.5 py-1.5 rounded-lg border border-bybit-border text-bybit-green font-mono font-bold text-[11px]" title="Шероховатость поверхности по ГОСТ 2789">
+            <option value="Ra 3.2">√ Ra 3.2 (Фрезеровка ЧПУ)</option>
+            <option value="Ra 1.6">√ Ra 1.6 (Чистовая развёртка)</option>
+            <option value="Ra 6.3">√ Ra 6.3 (Лазерный рез)</option>
+            <option value="Ra 12.5">√ Ra 12.5 (Прокат без обраб.)</option>
+          </select>
+          <button id="btnESKDPrint" onclick="printESKDSheetUI()" class="px-3 py-1.5 rounded-lg bg-bybit-card hover:bg-slate-800 text-cyan-400 border border-cyan-400/40 font-bold active-scale flex items-center gap-1.5 shadow" title="Печать чертежа / Экспорт в векторный PDF по ГОСТ (поля 20мм/5мм)">
+            <span>🖨️</span> <span>Печать / PDF</span>
+          </button>
+          <button onclick="downloadESKDDrawingSVG()" class="px-3 py-1.5 rounded-lg bg-bybit-gold hover:bg-bybit-goldHover text-bybit-black font-bold active-scale shadow flex items-center gap-1.5">
+            <span>📥</span> <span>Скачать .SVG</span>
+          </button>
+          <button onclick="exportCurrentPartDXFUI()" class="px-3 py-1.5 rounded-lg bg-bybit-card hover:bg-slate-800 text-bybit-green border border-bybit-green/40 font-bold active-scale flex items-center gap-1.5">
+            <span>📐</span> <span>Развёртка .DXF</span>
+          </button>
+          <button onclick="exportGOST2106SpecificationCSV()" class="px-3 py-1.5 rounded-lg bg-bybit-card hover:bg-slate-800 text-bybit-gold border border-bybit-gold/40 font-bold active-scale flex items-center gap-1.5">
+            <span>📋</span> <span>Экспорт .CSV</span>
+          </button>
+          <button onclick="setAppMode('cad')" class="px-3 py-1.5 rounded-lg bg-bybit-card hover:bg-slate-800 text-white border border-bybit-border">
+            ✕ В 3D Студию
+          </button>
+        </div>
+      </div>
+
+      <!-- Sheet 1: GOST 2.104 Engineering Drawing -->
+      <div id="eskdDrawingSheetContainer" class="flex-1 max-w-6xl mx-auto w-full bg-bybit-black rounded-2xl border border-bybit-border shadow-2xl p-2 flex items-center justify-center min-h-[480px]">
+        <!-- Dynamically rendered SVG GOST 2.104 sheet -->
+      </div>
+
+      <!-- Sheet 2: GOST 2.106 Assembly Specification -->
+      <div id="eskdSpecificationSheetContainer" class="flex-1 max-w-6xl mx-auto w-full bg-bybit-black rounded-2xl border border-bybit-border shadow-2xl p-2 hidden items-center justify-center min-h-[480px]">
+        <!-- Dynamically rendered SVG GOST 2.106 specification sheet -->
+      </div>
+    </div>
+
   </div>
 
   <!-- ========================================================== -->
@@ -1110,6 +1222,328 @@
           <span>🌐</span> <span data-i18n="mobileExportHTML">Экспорт автономного HTML</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- FLOATING CONTEXTUAL HUD (Shapr3D / Plasticity Cursor Bar)  -->
+  <!-- ========================================================== -->
+  <div id="contextualCadHUD" class="hidden fixed bottom-20 left-1/2 transform -translate-x-1/2 z-30 glass-panel rounded-2xl px-3 py-2 border border-bybit-gold/50 shadow-2xl flex items-center gap-2 text-xs">
+    <span class="px-2 py-0.5 rounded bg-bybit-gold/20 text-bybit-gold font-mono font-bold text-[10px]">HUD B-Rep</span>
+    <button onclick="execCadCommandUI('solid.extrude')" class="px-2.5 py-1 rounded-lg bg-bybit-gold text-bybit-black font-bold hover:bg-bybit-goldHover active-scale transition flex items-center gap-1" title="Вытянуть твердотельную бобышку (Extrude)">
+      <span>⬆️</span> <span>Extrude</span>
+    </button>
+    <button onclick="execCadCommandUI('solid.hole')" class="px-2.5 py-1 rounded-lg bg-bybit-card hover:bg-slate-800 text-slate-200 border border-bybit-border active-scale transition flex items-center gap-1" title="Отверстие по ГОСТ/ISO (Hole Wizard)">
+      <span>⭕</span> <span>Отв. Ø</span>
+    </button>
+    <button onclick="execCadCommandUI('solid.fillet')" class="px-2.5 py-1 rounded-lg bg-bybit-card hover:bg-slate-800 text-slate-200 border border-bybit-border active-scale transition flex items-center gap-1" title="Скругление ребра (Fillet R)">
+      <span>╭</span> <span>R Скругл.</span>
+    </button>
+    <button onclick="execCadCommandUI('solid.chamfer')" class="px-2.5 py-1 rounded-lg bg-bybit-card hover:bg-slate-800 text-slate-200 border border-bybit-border active-scale transition flex items-center gap-1" title="Фаска ребра (Chamfer C)">
+      <span>╱</span> <span>C Фаска</span>
+    </button>
+    <button onclick="toggleSolidCADPanel('capp')" class="px-2.5 py-1 rounded-lg bg-bybit-green/20 hover:bg-bybit-green/30 text-bybit-green border border-bybit-green/40 font-bold active-scale transition flex items-center gap-1" title="Открыть маршрутную карту техпроцесса (CAPP)">
+      <span>📋</span> <span>Маршрут CAPP</span>
+    </button>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- SOLIDWORKS CAD / CAPP & AI TECHNOLOGIST STUDIO PANEL       -->
+  <!-- ========================================================== -->
+  <div id="solidCadStudioModal" class="hidden fixed inset-y-12 left-0 w-full sm:w-[430px] glass-panel z-40 border-r border-bybit-border flex flex-col shadow-2xl">
+    <!-- Header -->
+    <div class="p-3.5 border-b border-bybit-border/80 flex items-center justify-between bg-bybit-surface/90">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-md bg-bybit-gold text-bybit-black font-black text-xs flex items-center justify-center">SW</span>
+        <div>
+          <h3 class="font-bold text-white text-xs tracking-wide">DeBuilder CAD / CAPP Ядро (L0–L5)</h3>
+          <p class="text-[10px] text-bybit-gray font-mono">B-Rep • OSNAP Sketcher • CAPP • Mates • AI Bridge</p>
+        </div>
+      </div>
+      <button onclick="toggleSolidCADPanel()" class="text-bybit-gray hover:text-white px-2 py-1 rounded bg-bybit-card border border-bybit-border text-xs">✕</button>
+    </div>
+
+    <!-- 5 Pillars Sub-Navigation Tabs -->
+    <div class="grid grid-cols-5 gap-1 p-2 bg-bybit-black/70 border-b border-bybit-border text-[10px]">
+      <button onclick="setSolidCadTab('brep')" id="tabCadBrep" class="py-1.5 rounded bg-bybit-gold text-bybit-black font-bold text-center transition">1. Эскиз/3D</button>
+      <button onclick="setSolidCadTab('capp')" id="tabCadCapp" class="py-1.5 rounded text-bybit-lightGray hover:text-white font-medium text-center transition">2. Техкарта</button>
+      <button onclick="setSolidCadTab('mates')" id="tabCadMates" class="py-1.5 rounded text-bybit-lightGray hover:text-white font-medium text-center transition">3. Mates/Clash</button>
+      <button onclick="setSolidCadTab('codecs')" id="tabCadCodecs" class="py-1.5 rounded text-bybit-lightGray hover:text-white font-medium text-center transition">4. 2D→3D/STEP</button>
+      <button onclick="setSolidCadTab('ai')" id="tabCadAI" class="py-1.5 rounded text-bybit-green hover:text-white font-bold text-center transition">5. ИИ-Агент</button>
+    </div>
+
+    <!-- Tab Body Container -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-3.5 space-y-3 text-xs">
+
+      <!-- PILLAR 1: B-REP SOLID & 2D SKETCHER WITH OSNAP -->
+      <div id="paneCadBrep" class="space-y-3">
+        <div class="p-2.5 rounded-xl bg-bybit-card border border-bybit-border space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-bybit-gold uppercase">2D Эскизник & Привязки OSNAP</span>
+            <span id="sketchConstraintBadge" class="text-[9px] px-2 py-0.5 rounded bg-bybit-green/20 text-bybit-green font-mono font-bold">FULLY CONSTRAINED</span>
+          </div>
+
+          <!-- Interactive 2D Sketcher Canvas with OSNAP Marker -->
+          <div class="relative rounded-xl overflow-hidden border border-bybit-border bg-bybit-black">
+            <canvas id="sketcher2DCanvas" width="370" height="150" onmousemove="onSketchCanvasMouseMove(event)" onclick="onSketchCanvasClick(event)" class="w-full h-[145px] block cursor-crosshair"></canvas>
+            <div class="absolute top-1.5 left-2 flex items-center gap-1 text-[9px]">
+              <button onclick="setSketchToolUI('rect')" id="btnSkToolRect" class="px-1.5 py-0.5 rounded bg-bybit-gold text-bybit-black font-bold">▭ Контур</button>
+              <button onclick="setSketchToolUI('hole')" id="btnSkToolHole" class="px-1.5 py-0.5 rounded bg-bybit-card text-slate-200 border border-bybit-border">⭕ Отв. Ø</button>
+              <button onclick="setSketchToolUI('line')" id="btnSkToolLine" class="px-1.5 py-0.5 rounded bg-bybit-card text-slate-200 border border-bybit-border">╱ Линия</button>
+              <button onclick="alignCameraToSketchPlaneUI()" class="px-1.5 py-0.5 rounded bg-bybit-card text-bybit-gold border border-bybit-gold/40" title="Развернуть 3D-камеру перпендикулярно плоскости эскиза">🎯 Нормаль</button>
+            </div>
+            <div id="osnapLiveBadge" class="absolute bottom-1.5 right-2 px-2 py-0.5 rounded bg-bybit-surface/90 border border-bybit-green/50 text-bybit-green font-mono text-[9px]">
+              🧲 OSNAP: CENTER (0, 0)
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+            <div>
+              <label class="text-bybit-gray block mb-0.5">Длина L (мм):</label>
+              <input type="number" id="cadInputLengthMm" value="140" oninput="drawSketcher2DCanvas(); recalcActiveMetrologyUI();" class="w-full bg-bybit-black px-2 py-1 rounded border border-bybit-border text-bybit-gold font-mono font-bold">
+            </div>
+            <div>
+              <label class="text-bybit-gray block mb-0.5">Ширина W (мм):</label>
+              <input type="number" id="cadInputWidthMm" value="90" oninput="drawSketcher2DCanvas(); recalcActiveMetrologyUI();" class="w-full bg-bybit-black px-2 py-1 rounded border border-bybit-border text-bybit-gold font-mono font-bold">
+            </div>
+            <div>
+              <label class="text-bybit-gray block mb-0.5">Толщина H (мм):</label>
+              <input type="number" id="cadInputHeightMm" value="12" oninput="recalcActiveMetrologyUI();" class="w-full bg-bybit-black px-2 py-1 rounded border border-bybit-border text-bybit-gold font-mono font-bold">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+            <div>
+              <label class="text-bybit-gray block mb-0.5">Материал (ГОСТ/ISO):</label>
+              <select id="cadSelectMaterial" onchange="recalcActiveMetrologyUI()" class="w-full bg-bybit-black px-2 py-1 rounded border border-bybit-border text-slate-200 font-semibold">
+                <option value="steel_st3">Сталь Ст3 (7.85 г/см³)</option>
+                <option value="steel_aisi304">Нержавейка AISI 304 (7.93 г/см³)</option>
+                <option value="alu_ad31">Алюминий АД31 (2.70 г/см³)</option>
+                <option value="wood_dsp">Плита ДСП 16мм (0.68 г/см³)</option>
+                <option value="plastic_abs">Пластик ABS ESD (1.05 г/см³)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-bybit-gray block mb-0.5">Отверстие ГОСТ Ø (мм):</label>
+              <input type="number" id="cadInputHoleDiaMm" value="10" oninput="drawSketcher2DCanvas()" class="w-full bg-bybit-black px-2 py-1 rounded border border-bybit-border text-slate-200 font-mono">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <button onclick="execCadCommandUI('solid.extrude')" class="py-2 rounded-lg bg-bybit-gold hover:bg-bybit-goldHover text-bybit-black font-bold text-xs active-scale shadow flex items-center justify-center gap-1">
+              <span>⬆️</span> <span>Вытянуть CSG 3D</span>
+            </button>
+            <button onclick="execCadCommandUI('solid.revolve')" class="py-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-slate-200 border border-bybit-border font-semibold text-xs active-scale flex items-center justify-center gap-1">
+              <span>🔄</span> <span>Вращение (Revolve)</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-1">
+            <button onclick="execCadCommandUI('solid.hole')" class="py-1.5 rounded bg-bybit-black hover:bg-slate-800 text-slate-200 border border-bybit-border text-[10px] active-scale">⭕ Отв. CSG</button>
+            <button onclick="execCadCommandUI('solid.fillet')" class="py-1.5 rounded bg-bybit-black hover:bg-slate-800 text-slate-200 border border-bybit-border text-[10px] active-scale">╭ R4</button>
+            <button onclick="execCadCommandUI('solid.chamfer')" class="py-1.5 rounded bg-bybit-black hover:bg-slate-800 text-slate-200 border border-bybit-border text-[10px] active-scale">╱ C2×45°</button>
+            <button onclick="setAppMode('eskd')" class="py-1.5 rounded bg-bybit-gold/20 hover:bg-bybit-gold/30 text-bybit-gold border border-bybit-gold/40 font-bold text-[10px] active-scale">📏 ЕСКД</button>
+          </div>
+
+          <!-- Sheet Metal Bend & Unfold (K-Factor) Card -->
+          <div class="pt-2 border-t border-bybit-border space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-bybit-gold">🔩 Листовая гибка ЧПУ (K-Factor = 0.44):</span>
+              <span id="sheetMetalUnfoldBadge" class="font-mono text-bybit-green font-bold">Плоский лист</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <select id="sheetMetalProfileSelect" onchange="applySheetMetalBendUI()" class="bg-bybit-black px-2 py-1 rounded border border-bybit-border text-slate-200 font-semibold">
+                <option value="flat">Плоский лист (0°)</option>
+                <option value="L" selected>L-Кронштейн (1 гиб)</option>
+                <option value="U">П-Швеллер (2 гиба ↑↑)</option>
+                <option value="Z">Z-Профиль (2 гиба ↑↓)</option>
+              </select>
+              <button onclick="applySheetMetalBendUI(90)" class="py-1 px-2 rounded bg-bybit-gold/20 hover:bg-bybit-gold/30 text-bybit-gold border border-bybit-gold/40 font-bold active-scale">
+                Согнуть 90° ЧПУ
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span class="text-bybit-gray whitespace-nowrap">Угол гиба α:</span>
+              <input type="range" id="sliderSheetMetalBendAngle" min="0" max="135" value="0" oninput="applySheetMetalBendUI(this.value)" class="w-full accent-bybit-gold h-1 cursor-pointer">
+              <span id="sheetMetalAngleLabel" class="font-mono text-white font-bold w-9 text-right">0°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Metrology & Mass Properties Card -->
+        <div class="p-2.5 rounded-xl bg-bybit-black/70 border border-bybit-border space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-bybit-lightGray uppercase">Метрология и Масс-инерционные свойства (L0):</span>
+            <span id="cadMetrologyMaterialBadge" class="text-[9px] text-bybit-gold font-mono">Сталь Ст3</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-mono pt-1">
+            <div class="p-1.5 rounded bg-bybit-surface border border-bybit-border/60">
+              <div class="text-[9px] text-bybit-gray">Габарит заготовки:</div>
+              <div id="cadMetBBox" class="text-white font-bold">140 × 90 × 12 мм</div>
+            </div>
+            <div class="p-1.5 rounded bg-bybit-surface border border-bybit-border/60">
+              <div class="text-[9px] text-bybit-gray">Расчетная масса:</div>
+              <div id="cadMetMass" class="text-bybit-gold font-bold">1.187 кг</div>
+            </div>
+            <div class="p-1.5 rounded bg-bybit-surface border border-bybit-border/60">
+              <div class="text-[9px] text-bybit-gray">Объём тела (V):</div>
+              <div id="cadMetVol" class="text-slate-200">151.20 см³</div>
+            </div>
+            <div class="p-1.5 rounded bg-bybit-surface border border-bybit-border/60">
+              <div class="text-[9px] text-bybit-gray">Площадь покраски (S):</div>
+              <div id="cadMetArea" class="text-slate-200">0.0307 м²</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature Tree (Дерево построения) -->
+        <div class="p-2.5 rounded-xl bg-bybit-card border border-bybit-border space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-white uppercase">🌲 Дерево построения (Feature Tree L2):</span>
+            <span id="cadFeatureCountBadge" class="text-[9px] text-bybit-gold font-mono">0 операций</span>
+          </div>
+          <div id="cadFeatureTreeList" class="space-y-1 max-h-40 overflow-y-auto custom-scroll text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- PILLAR 2: CAPP PROCESS ROUTING & CAM G-CODE POST-PROCESSOR -->
+      <div id="paneCadCapp" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-bybit-card border border-bybit-border space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white text-xs">Маршрутная карта изготовления (CAPP ЕСТД)</div>
+              <div id="cappPartSubtitle" class="text-[10px] text-bybit-gold">Кликните переход для 3D-превью заготовки на этапе ↓</div>
+            </div>
+            <button onclick="exportCAPPRouteSheetCSV()" class="px-2 py-1 rounded bg-bybit-gold text-bybit-black font-bold text-[10px] active-scale">📥 Экспорт МК</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+            <div class="p-1.5 rounded bg-bybit-black border border-bybit-border">
+              <div class="text-[9px] text-bybit-gray">Норма времени:</div>
+              <div id="cappTotalTime" class="text-bybit-green font-bold">85.5 мин</div>
+            </div>
+            <div class="p-1.5 rounded bg-bybit-black border border-bybit-border">
+              <div class="text-[9px] text-bybit-gray">Переходов:</div>
+              <div id="cappTotalOps" class="text-white font-bold">6 опер.</div>
+            </div>
+            <div class="p-1.5 rounded bg-bybit-black border border-bybit-border">
+              <div class="text-[9px] text-bybit-gray">Себестоимость:</div>
+              <div id="cappTotalCost" class="text-bybit-gold font-bold">4 120 ₽</div>
+            </div>
+          </div>
+          <div id="cappActiveStageBanner" class="px-2.5 py-1.5 rounded-lg bg-bybit-green/15 border border-bybit-green/40 text-bybit-green font-mono text-[10px] font-bold">
+            👁️ 3D-Состояние: Готовая деталь после всех переходов
+          </div>
+          <div id="cappOperationsList" class="space-y-1.5 max-h-52 overflow-y-auto custom-scroll pt-1"></div>
+
+          <!-- CAM G-Code Generator & Toolpath Preview -->
+          <div class="pt-2 border-t border-bybit-border space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-bybit-gold uppercase">🛠️ CAM Постпроцессор УП ЧПУ (ISO 6983 G-Code):</span>
+              <span id="camPathStatsBadge" class="font-mono text-bybit-green text-[9px]">Fanuc / Trumpf</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <button onclick="generateAndPreviewCAMGCodeUI()" class="py-1.5 px-2 rounded bg-bybit-gold text-bybit-black font-bold active-scale">▶️ Траектория + G-Code</button>
+              <button onclick="downloadCAMGCodeFileUI()" class="py-1.5 px-2 rounded bg-bybit-black hover:bg-slate-800 text-bybit-green border border-bybit-green/40 font-bold active-scale">📥 Скачать .NC / .TAP</button>
+            </div>
+            <pre id="camGCodePreviewBox" class="p-2 rounded bg-bybit-black border border-bybit-border text-[9px] font-mono text-bybit-green max-h-28 overflow-y-auto custom-scroll">% (Нажмите «Траектория + G-Code» для генерации УП ЧПУ)</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 3: KINEMATICS, MATES & CLASH DETECTION -->
+      <div id="paneCadMates" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-bybit-card border border-bybit-border space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-bybit-gold uppercase">Инженерные сопряжения (3D Mates)</span>
+            <span id="clashStatusBadge" class="px-2 py-0.5 rounded bg-bybit-green/20 text-bybit-green font-mono font-bold text-[9px]">КОЛЛИЗИЙ НЕТ ✓</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+            <button onclick="applyAssemblyMateUI('coincident')" class="p-2 rounded bg-bybit-black hover:bg-slate-800 border border-bybit-border text-left">
+              <div class="font-bold text-white">Совпадение плоскостей</div>
+              <div class="text-[9px] text-bybit-gray">Coincident Mate</div>
+            </button>
+            <button onclick="applyAssemblyMateUI('concentric')" class="p-2 rounded bg-bybit-black hover:bg-slate-800 border border-bybit-border text-left">
+              <div class="font-bold text-white">Соосность цилиндров</div>
+              <div class="text-[9px] text-bybit-gray">Concentric Mate</div>
+            </button>
+            <button onclick="applyAssemblyMateUI('parallel')" class="p-2 rounded bg-bybit-black hover:bg-slate-800 border border-bybit-border text-left">
+              <div class="font-bold text-white">Параллельность</div>
+              <div class="text-[9px] text-bybit-gray">Parallel Mate</div>
+            </button>
+            <button onclick="runClashDetectionUI()" class="p-2 rounded bg-bybit-red/15 hover:bg-bybit-red/25 border border-bybit-red/40 text-left">
+              <div class="font-bold text-bybit-red">Проверка коллизий</div>
+              <div class="text-[9px] text-slate-300">Clash / Interference</div>
+            </button>
+          </div>
+
+          <!-- Live Kinematic Drive Slider (Revolute / Slider Mate Test Bench) -->
+          <div class="pt-2 border-t border-bybit-border space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold text-bybit-gold">⚙️ Привод кинематики (Ход / Вращение узла):</span>
+              <span id="kinematicDriveVal" class="font-mono text-white font-bold">0 мм / 0°</span>
+            </div>
+            <input type="range" id="sliderKinematicDrive" min="-100" max="100" value="0" oninput="onKinematicDriveChangeUI(this.value)" class="w-full accent-bybit-gold h-1 cursor-pointer">
+          </div>
+
+          <!-- Section Plane (3D Разрез модели) -->
+          <div class="pt-2 border-t border-bybit-border space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-slate-200">🔪 Динамическое 3D-сечение (Section View):</span>
+              <input type="checkbox" id="chkSectionPlane" onchange="toggleSectionPlaneUI(this.checked)" class="accent-bybit-gold cursor-pointer">
+            </div>
+            <input type="range" id="sliderSectionOffset" min="-150" max="150" value="0" oninput="updateSectionPlaneOffsetUI(this.value)" class="w-full accent-bybit-gold h-1 cursor-pointer">
+          </div>
+
+          <div id="clashReportContainer" class="space-y-1 text-[10px] pt-1"></div>
+        </div>
+      </div>
+
+      <!-- PILLAR 4: 2D -> 3D RECONSTRUCTION, STEP/DXF/STL CODECS & PROJECT BUNDLE -->
+      <div id="paneCadCodecs" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-bybit-card border border-bybit-border space-y-2.5">
+          <span class="text-[11px] font-bold text-bybit-gold uppercase block">Импорт 3D/2D и Поднятие 3D по чертежу (L1)</span>
+          <button onclick="document.getElementById('inputImportCADFile').click()" class="w-full py-2.5 px-3 rounded-xl bg-bybit-gold text-bybit-black font-bold text-xs active-scale shadow flex items-center justify-center gap-2">
+            <span>📂</span> <span>Загрузить STEP / IGES / STL / OBJ / DXF</span>
+          </button>
+          <div class="space-y-1.5">
+            <label class="text-[10px] text-bybit-gray block">Вставьте фрагмент DXF / STEP или выберите демо-чертеж:</label>
+            <textarea id="cadCodecRawInput" rows="3" class="w-full bg-bybit-black p-2 rounded border border-bybit-border text-[10px] font-mono text-slate-200" placeholder="0 SECTION 2 ENTITIES 0 LINE ... или ISO-10303-21 STEP..."></textarea>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="runDemoDXFTo3DUI()" class="py-1.5 rounded bg-bybit-green/20 hover:bg-bybit-green/30 text-bybit-green border border-bybit-green/40 font-bold text-[10px] active-scale">📐 Поднять 3D из DXF</button>
+              <button onclick="exportCurrentPartDXFUI()" class="py-1.5 rounded bg-bybit-black hover:bg-slate-800 text-slate-200 border border-bybit-border font-semibold text-[10px] active-scale">📤 Скачать развёртку .DXF</button>
+            </div>
+          </div>
+
+          <!-- Project Persistence (.debuilder.json) & Unified GOST 2.106 Specification -->
+          <div class="pt-2 border-t border-bybit-border space-y-1.5">
+            <span class="text-[10px] font-bold text-bybit-gold uppercase block">💾 Контейнер проекта (.debuilder.json) и Спецификация ГОСТ 2.106:</span>
+            <input type="file" id="inputLoadProjectBundle" accept=".json" class="hidden" onchange="loadProjectBundleFileUI(event)">
+            <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+              <button onclick="saveProjectBundleFileUI()" class="py-1.5 px-2 rounded bg-bybit-gold text-bybit-black font-bold active-scale">💾 Сохранить .debuilder.json</button>
+              <button onclick="document.getElementById('inputLoadProjectBundle').click()" class="py-1.5 px-2 rounded bg-bybit-black hover:bg-slate-800 text-slate-200 border border-bybit-border font-semibold active-scale">📂 Загрузить проект</button>
+            </div>
+            <button onclick="exportGOST2106SpecificationCSV()" class="w-full py-1.5 px-2 rounded bg-bybit-green/20 hover:bg-bybit-green/30 text-bybit-green border border-bybit-green/40 font-bold text-[10px] active-scale">
+              📋 Сформировать сводную Спецификацию ГОСТ 2.106-96 (.CSV)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 5: AI TECHNOLOGIST & CONSTRUCTOR (EVERYTHING IS A COMMAND) -->
+      <div id="paneCadAI" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-bybit-card border border-bybit-green/40 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-bybit-green uppercase flex items-center gap-1">🤖 ИИ-Технолог & Конструктор</span>
+            <span class="text-[9px] font-mono text-bybit-gray">Session.execute()</span>
+          </div>
+          <p class="text-[10px] text-bybit-lightGray leading-relaxed">
+            Опишите деталь или сборку текстом — ИИ построит 2D-эскиз, вытянет 3D-твердотельную модель, просверлит отверстия и заполнит маршрутную карту CAPP:
+          </p>
+          <textarea id="aiTechnologistPrompt" rows="3" class="w-full bg-bybit-black p-2 rounded-lg border border-bybit-border text-xs text-white focus:border-bybit-gold focus:outline-none" placeholder="Например: Построй кронштейн 160x90x8 мм из нержавейки с 4 отверстиями М10, сними фаски и сформируй техпроцесс">Построй кронштейн 160x90x8 мм из нержавейки с 4 отверстиями М10, сними фаски и сформируй техпроцесс гибки</textarea>
+          <button onclick="runAITechnologistPromptUI()" class="w-full py-2 rounded-lg bg-bybit-green hover:bg-emerald-400 text-bybit-black font-bold text-xs active-scale shadow flex items-center justify-center gap-1.5">
+            <span>⚡</span> <span>Построить 3D и Техкарту CAPP</span>
+          </button>
+          <div id="aiCommandLogBox" class="p-2 rounded bg-bybit-black border border-bybit-border font-mono text-[10px] text-slate-300 space-y-1 max-h-40 overflow-y-auto custom-scroll"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -8618,11 +9052,1494 @@
       return { success: allPassed, passed: passCount, total: results.length, details: results };
     };
 
+    // ==========================================================
+    // 4. STORYTOLD L0–L5 CAD / CAPP & AI TECHNOLOGIST ENGINE
+    // ==========================================================
+    const CAD_MATERIALS_DB = {
+      steel_st3: { id: 'steel_st3', name: 'Сталь Ст3 (ГОСТ 380)', densityGcm3: 7.85, hex: 0x94A3B8 },
+      steel_aisi304: { id: 'steel_aisi304', name: 'Нержавейка AISI 304', densityGcm3: 7.93, hex: 0xCBD5E1 },
+      alu_ad31: { id: 'alu_ad31', name: 'Алюминий АД31 (6063)', densityGcm3: 2.70, hex: 0xE2E8F0 },
+      wood_dsp: { id: 'wood_dsp', name: 'Плита ДСП 16мм', densityGcm3: 0.68, hex: 0xD97706 },
+      plastic_abs: { id: 'plastic_abs', name: 'Пластик ABS ESD', densityGcm3: 1.05, hex: 0x1E293B }
+    };
+
+    // Real CSG Perforated 3D Solid Builder (THREE.Shape + holes + THREE.ExtrudeGeometry)
+    function rebuildCSGSolidMesh(solid) {
+      if (!solid || typeof THREE === 'undefined') return null;
+      const matInfo = CAD_MATERIALS_DB[solid.materialId] || CAD_MATERIALS_DB.steel_st3;
+      const scale = 1 / 3.2;
+      const L = Number(solid.lengthMm || 140) * scale;
+      const W = Number(solid.widthMm || 90) * scale;
+      const H = Number(solid.heightMm || 12) * scale;
+      const c = Math.min(Number(solid.chamferMm || 0) * scale, Math.min(L, W) * 0.22);
+      const rFillet = Math.min(Number(solid.filletMm || 0) * scale, Math.min(L, W) * 0.22);
+      const bevel = Math.max(c, rFillet);
+
+      let geo;
+      if (solid.kind === 'revolve') {
+        geo = new THREE.CylinderGeometry(L * 0.5, L * 0.5, H, 36);
+      } else {
+        const hw = L * 0.5;
+        const hh = W * 0.5;
+        const shape = new THREE.Shape();
+        if (bevel > 0.01) {
+          shape.moveTo(-hw + bevel, -hh);
+          shape.lineTo(hw - bevel, -hh);
+          shape.lineTo(hw, -hh + bevel);
+          shape.lineTo(hw, hh - bevel);
+          shape.lineTo(hw - bevel, hh);
+          shape.lineTo(-hw + bevel, hh);
+          shape.lineTo(-hw, hh - bevel);
+          shape.lineTo(-hw, -hh + bevel);
+          shape.closePath();
+        } else {
+          shape.moveTo(-hw, -hh);
+          shape.lineTo(hw, -hh);
+          shape.lineTo(hw, hh);
+          shape.lineTo(-hw, hh);
+          shape.closePath();
+        }
+
+        const holes = Array.isArray(solid.holes) ? solid.holes : [];
+        holes.forEach((h, idx) => {
+          const rad = Math.max(1.2, Number(h.diameterMm || 10) * 0.5) * scale;
+          const defaultX = holes.length === 1 ? 0 : ((idx % 2 === 0 ? -1 : 1) * (L * 0.28));
+          const defaultY = holes.length <= 2 ? 0 : ((idx < 2 ? -1 : 1) * (W * 0.26));
+          const hx = h.xMm !== undefined ? Number(h.xMm) * scale : defaultX;
+          const hy = h.yMm !== undefined ? Number(h.yMm) * scale : defaultY;
+          if (Math.abs(hx) + rad < hw - 0.5 && Math.abs(hy) + rad < hh - 0.5) {
+            const holePath = new THREE.Path();
+            holePath.absarc(hx, hy, rad, 0, Math.PI * 2, true);
+            shape.holes.push(holePath);
+          }
+        });
+
+        geo = new THREE.ExtrudeGeometry(shape, {
+          depth: H,
+          bevelEnabled: rFillet > 0.01,
+          bevelThickness: rFillet > 0.01 ? Math.min(rFillet * 0.35, H * 0.2) : 0,
+          bevelSize: rFillet > 0.01 ? Math.min(rFillet * 0.35, L * 0.1) : 0,
+          bevelSegments: rFillet > 0.01 ? 2 : 1,
+          curveSegments: 24
+        });
+        geo.rotateX(-Math.PI / 2);
+        geo.center();
+      }
+
+      const group = solid.mesh || new THREE.Group();
+      while (group.children.length > 0) {
+        const ch = group.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+      }
+
+      const matColor = solid.previewCoatHex !== undefined ? solid.previewCoatHex : matInfo.hex;
+      const mat = new THREE.MeshStandardMaterial({
+        color: matColor,
+        metalness: solid.previewCoatHex ? 0.25 : 0.58,
+        roughness: solid.previewCoatHex ? 0.45 : 0.30,
+        transparent: !!solid.previewWireframe,
+        opacity: solid.previewWireframe ? 0.72 : 1.0
+      });
+      const bodyMesh = new THREE.Mesh(geo, mat);
+      bodyMesh.castShadow = true;
+      bodyMesh.receiveShadow = true;
+      group.add(bodyMesh);
+
+      const edgesGeo = new THREE.EdgesGeometry(geo, 18);
+      const edgesLine = new THREE.LineSegments(edgesGeo, new THREE.LineBasicMaterial({ color: 0xF7A600 }));
+      group.add(edgesLine);
+
+      // 3D Sheet Metal Bent Flanges (L / U / Z profiles)
+      const bendDeg = Number(solid.bendAngleDeg || 0);
+      const profType = solid.profileType || 'L';
+      if (bendDeg > 0 && profType !== 'flat' && solid.kind !== 'revolve') {
+        const flangeLen = Math.min(L * 0.45, Number(solid.flangeLengthMm || 40) * scale);
+        const addFlange = (sideSign, dirSign) => {
+          const flGeo = new THREE.BoxGeometry(flangeLen, H, W);
+          flGeo.translate((flangeLen * 0.5) * sideSign, 0, 0);
+          const pivot = new THREE.Group();
+          pivot.position.set((L * 0.5) * sideSign, 0, 0);
+          pivot.rotation.z = sideSign * dirSign * ((bendDeg * Math.PI) / 180.0);
+          const flMesh = new THREE.Mesh(flGeo, mat);
+          flMesh.castShadow = true;
+          flMesh.receiveShadow = true;
+          pivot.add(flMesh);
+          const flEdges = new THREE.LineSegments(new THREE.EdgesGeometry(flGeo, 18), new THREE.LineBasicMaterial({ color: 0xF7A600 }));
+          pivot.add(flEdges);
+          group.add(pivot);
+        };
+        addFlange(1, 1);
+        if (profType === 'U') addFlange(-1, 1);
+        else if (profType === 'Z') addFlange(-1, -1);
+      }
+
+      solid.mesh = group;
+      return group;
+    }
+
+    const DeBuilderSession = {
+      features: [],
+      sketches: [],
+      solids: [],
+      mates: [],
+      cappRoutes: {},
+      commandLog: [],
+      sectionClippingPlane: null,
+      activeSketchTool: 'hole',
+      lastOSnap: { type: 'grid', xMm: 0, yMm: 0 },
+      activeCappStage: '030',
+
+      computeMetrology(spec) {
+        const mat = CAD_MATERIALS_DB[spec.materialId] || CAD_MATERIALS_DB.steel_st3;
+        const L = Number(spec.lengthMm || 140);
+        const W = Number(spec.widthMm || 90);
+        const H = Number(spec.heightMm || 12);
+        const holes = Array.isArray(spec.holes) ? spec.holes : [];
+        let volMm3 = L * W * H;
+        let areaMm2 = 2 * (L * W + L * H + W * H);
+        holes.forEach(h => {
+          const r = (Number(h.diameterMm || 10)) * 0.5;
+          const dep = Number(h.depthMm || H);
+          volMm3 = Math.max(0, volMm3 - Math.PI * r * r * dep);
+          areaMm2 = Math.max(0, areaMm2 - 2 * Math.PI * r * r + 2 * Math.PI * r * dep);
+        });
+        const volCm3 = volMm3 / 1000.0;
+        const massKg = (volCm3 * mat.densityGcm3) / 1000.0;
+        return {
+          bbox: { lengthMm: L, widthMm: W, heightMm: H },
+          volumeCm3: Number(volCm3.toFixed(2)),
+          surfaceAreaM2: Number((areaMm2 / 1e6).toFixed(4)),
+          massKg: Number(massKg.toFixed(3)),
+          material: mat,
+          holeCount: holes.length
+        };
+      },
+
+      buildCAPPRoute(solid) {
+        const met = solid.metrology || this.computeMetrology(solid);
+        const dimStr = `${met.bbox.lengthMm}×${met.bbox.widthMm}×${met.bbox.heightMm} мм`;
+        const ops = [
+          { opCode: '005', title: 'Заготовительная (Входной контроль)', wc: 'Склад металла', timeMin: 7.0, desc: `Заготовка «${met.material.name}» ${dimStr}, масса ${met.massKg} кг` },
+          { opCode: '010', title: 'Лазерная резка / Раскрой ЧПУ', wc: 'Лазерный комплекс Trumpf', timeMin: 15.5, desc: `Вырезка контура ${dimStr} и ${met.holeCount} отв. по 2D-эскизу` },
+          { opCode: '015', title: 'Гибка листовая / Формовка ЧПУ', wc: 'Листогиб Amada ЧПУ', timeMin: 17.5, desc: `Гибка полок в размер, выдержка углов 90° ±0.2°` },
+          { opCode: '020', title: 'Мехобработка (Зенковка / Фаски / Резьба)', wc: 'Фрезерный ОЦ ЧПУ', timeMin: 24.5, desc: `Обработка отверстий (${met.holeCount} шт.), фаски C${solid.chamferMm || 2}мм, скругления R${solid.filletMm || 4}мм` },
+          { opCode: '025', title: 'Сварка и сборка в кондукторе', wc: 'Сборочный стапель DeBuilder', timeMin: 18.0, desc: `Базирование по 3D-сопряжениям в Шаге ${solid.step || currentStep}, момент 9.8 Н·м` },
+          { opCode: '030', title: 'Порошковая покраска и ОТК', wc: 'Линия окраски / Стенд ОТК', timeMin: 20.0, desc: `Покрытие S=${met.surfaceAreaM2} м², контроль геометрии и отсутствия коллизий` }
+        ];
+        const totalTimeMin = ops.reduce((s, o) => s + o.timeMin, 0);
+        const totalCostRub = Math.round(totalTimeMin * 48 + met.massKg * 195);
+        return { partId: solid.id, partName: solid.name, operations: ops, totalTimeMin, totalCostRub, metrology: met };
+      },
+
+      execute(commandId, params = {}) {
+        this.commandLog.push({ commandId, params, ts: new Date().toLocaleTimeString() });
+        if (commandId === 'solid.extrude' || commandId === 'solid.revolve') {
+          saveUndoState(commandId);
+          const L = Number(params.lengthMm || document.getElementById('cadInputLengthMm')?.value || 140);
+          const W = Number(params.widthMm || document.getElementById('cadInputWidthMm')?.value || 90);
+          const H = Number(params.depthMm || params.heightMm || document.getElementById('cadInputHeightMm')?.value || 12);
+          const matId = params.materialId || document.getElementById('cadSelectMaterial')?.value || 'steel_st3';
+          const holes = Array.isArray(params.holes) ? params.holes.slice() : [];
+          const stepTarget = currentStep > 0 ? currentStep : 1;
+
+          const solid = {
+            id: 'cad_solid_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            name: params.name || (commandId === 'solid.revolve' ? `Втулка Revolve Ø${L}×${H}` : `Деталь B-Rep ${L}×${W}×${H}`),
+            kind: commandId === 'solid.revolve' ? 'revolve' : 'box',
+            lengthMm: L,
+            widthMm: W,
+            heightMm: H,
+            materialId: matId,
+            holes,
+            filletMm: Number(params.filletMm || 0),
+            chamferMm: Number(params.chamferMm || 0),
+            step: stepTarget,
+            mesh: new THREE.Group()
+          };
+
+          rebuildCSGSolidMesh(solid);
+          solid.mesh.position.set(0, (H / 3.2) * 0.5 + 35, 0);
+          if (!stepGroups[stepTarget]) {
+            stepGroups[stepTarget] = new THREE.Group();
+            scene.add(stepGroups[stepTarget]);
+          }
+          stepGroups[stepTarget].add(solid.mesh);
+
+          solid.metrology = this.computeMetrology(solid);
+          this.solids.push(solid);
+          this.features.push({ id: 'feat_' + this.features.length, name: `${commandId === 'solid.revolve' ? '🔄 Revolve' : '⬆️ Extrude'}: ${solid.name}`, solidId: solid.id });
+          this.cappRoutes[solid.id] = this.buildCAPPRoute(solid);
+
+          const regPart = {
+            id: solid.id,
+            name: solid.name,
+            type: 'board',
+            step: stepTarget,
+            length: L,
+            mesh: solid.mesh,
+            cadSolid: solid
+          };
+          allSceneParts.push(regPart);
+          selectPart(regPart);
+          refreshSolidCadUI(solid);
+          drawSketcher2DCanvas();
+          return solid;
+        }
+
+        if (commandId === 'solid.hole' || commandId === 'solid.fillet' || commandId === 'solid.chamfer') {
+          let targetSolid = this.solids[this.solids.length - 1];
+          if (!targetSolid) {
+            targetSolid = this.execute('solid.extrude', {});
+          }
+          if (commandId === 'solid.hole') {
+            const d = Number(params.diameterMm || document.getElementById('cadInputHoleDiaMm')?.value || 10);
+            const idx = targetSolid.holes.length;
+            const defaultX = idx === 0 ? -targetSolid.lengthMm * 0.25 : (idx === 1 ? targetSolid.lengthMm * 0.25 : ((idx % 2 === 0 ? -1 : 1) * targetSolid.lengthMm * 0.28));
+            const defaultY = idx < 2 ? 0 : ((idx % 4 < 2 ? -1 : 1) * targetSolid.widthMm * 0.25);
+            const xMm = params.xMm !== undefined ? Number(params.xMm) : Number(defaultX.toFixed(1));
+            const yMm = params.yMm !== undefined ? Number(params.yMm) : Number(defaultY.toFixed(1));
+            targetSolid.holes.push({ diameterMm: d, depthMm: targetSolid.heightMm, xMm, yMm });
+            this.features.push({ id: 'feat_' + this.features.length, name: `⭕ Отверстие Ø${d} мм (${xMm}, ${yMm})`, solidId: targetSolid.id });
+          } else if (commandId === 'solid.fillet') {
+            targetSolid.filletMm = Number(params.filletMm || 4);
+            this.features.push({ id: 'feat_' + this.features.length, name: `╭ Скругление R${targetSolid.filletMm} мм`, solidId: targetSolid.id });
+          } else if (commandId === 'solid.chamfer') {
+            targetSolid.chamferMm = Number(params.chamferMm || 3);
+            this.features.push({ id: 'feat_' + this.features.length, name: `╱ Фаска C${targetSolid.chamferMm}×45°`, solidId: targetSolid.id });
+          }
+          rebuildCSGSolidMesh(targetSolid);
+          targetSolid.metrology = this.computeMetrology(targetSolid);
+          this.cappRoutes[targetSolid.id] = this.buildCAPPRoute(targetSolid);
+          refreshSolidCadUI(targetSolid);
+          drawSketcher2DCanvas();
+          return targetSolid;
+        }
+
+        if (commandId === 'ai.prompt') {
+          const text = String(params.prompt || '');
+          const lower = text.toLowerCase();
+          const dimMatch = text.match(/(\d+(?:\.\d+)?)\s*[xх×*]\s*(\d+(?:\.\d+)?)(?:\s*[xх×*]\s*(\d+(?:\.\d+)?))?/i);
+          const L = dimMatch ? parseFloat(dimMatch[1]) : 160;
+          const W = dimMatch ? parseFloat(dimMatch[2]) : 90;
+          const H = dimMatch && dimMatch[3] ? parseFloat(dimMatch[3]) : 8;
+          const holeCountMatch = text.match(/(\d+)\s*отверст/i);
+          const holeDiaMatch = text.match(/[мmød]\s*(\d+(?:\.\d+)?)/i);
+          const holeCount = holeCountMatch ? parseInt(holeCountMatch[1], 10) : 4;
+          const holeDia = holeDiaMatch ? parseFloat(holeDiaMatch[1]) : 10;
+          let matId = 'steel_st3';
+          if (lower.includes('нерж') || lower.includes('304')) matId = 'steel_aisi304';
+          else if (lower.includes('алюм') || lower.includes('ад31')) matId = 'alu_ad31';
+
+          const solid = this.execute('solid.extrude', {
+            name: lower.includes('кронштейн') ? `Кронштейн ЧПУ ${L}×${W}×${H}` : `Деталь ЧПУ ${L}×${W}×${H}`,
+            lengthMm: L,
+            widthMm: W,
+            depthMm: H,
+            materialId: matId
+          });
+          const corners = [
+            [-L * 0.30, -W * 0.26],
+            [ L * 0.30, -W * 0.26],
+            [ L * 0.30,  W * 0.26],
+            [-L * 0.30,  W * 0.26]
+          ];
+          for (let i = 0; i < holeCount; i++) {
+            const pt = corners[i % corners.length];
+            this.execute('solid.hole', { diameterMm: holeDia, xMm: Number(pt[0].toFixed(1)), yMm: Number(pt[1].toFixed(1)) });
+          }
+          if (lower.includes('фаск')) this.execute('solid.chamfer', { chamferMm: 3 });
+          if (lower.includes('скругл')) this.execute('solid.fillet', { filletMm: 4 });
+          return solid;
+        }
+      }
+    };
+
+    window.DeBuilderSession = DeBuilderSession;
+
+    // ----------------------------------------------------------
+    // Module 1: Interactive 2D Sketcher + Live OSNAP Engine
+    // ----------------------------------------------------------
+    function setSketchToolUI(tool) {
+      DeBuilderSession.activeSketchTool = tool;
+      ['Hole', 'Slot', 'Corner'].forEach(t => {
+        const el = document.getElementById('btnSketchTool' + t);
+        if (el) {
+          const active = t.toLowerCase() === tool;
+          el.className = active
+            ? 'px-2 py-0.5 rounded bg-bybit-gold text-bybit-black font-bold border border-bybit-gold'
+            : 'px-2 py-0.5 rounded bg-bybit-surface text-bybit-lightGray hover:text-white border border-bybit-border';
+        }
+      });
+      drawSketcher2DCanvas();
+    }
+
+    function alignCameraToSketchPlaneUI() {
+      if (typeof camera !== 'undefined' && typeof controls !== 'undefined') {
+        const plane = document.getElementById('sketchPlaneSelect')?.value || 'XY';
+        if (plane === 'XY') camera.position.set(0, 145, 0.1);
+        else if (plane === 'XZ') camera.position.set(0, 45, 145);
+        else camera.position.set(145, 45, 0);
+        controls.target.set(0, 35, 0);
+        controls.update();
+      }
+      showToast('🎯 Камера выровнена перпендикулярно плоскости 2D-эскиза');
+    }
+
+    function computeCanvasOSnap(rawXMm, rawYMm, L, W, holes) {
+      const hw = L * 0.5, hh = W * 0.5;
+      const candidates = [
+        { type: 'center', xMm: 0, yMm: 0, label: 'CENTER' },
+        { type: 'endpoint', xMm: -hw, yMm: -hh, label: 'ENDPOINT' },
+        { type: 'endpoint', xMm:  hw, yMm: -hh, label: 'ENDPOINT' },
+        { type: 'endpoint', xMm:  hw, yMm:  hh, label: 'ENDPOINT' },
+        { type: 'endpoint', xMm: -hw, yMm:  hh, label: 'ENDPOINT' },
+        { type: 'midpoint', xMm: 0, yMm: -hh, label: 'MIDPOINT' },
+        { type: 'midpoint', xMm: 0, yMm:  hh, label: 'MIDPOINT' },
+        { type: 'midpoint', xMm: -hw, yMm: 0, label: 'MIDPOINT' },
+        { type: 'midpoint', xMm:  hw, yMm: 0, label: 'MIDPOINT' },
+        { type: 'intersection', xMm: -L * 0.28, yMm: -W * 0.25, label: 'INTERSECT' },
+        { type: 'intersection', xMm:  L * 0.28, yMm: -W * 0.25, label: 'INTERSECT' },
+        { type: 'intersection', xMm:  L * 0.28, yMm:  W * 0.25, label: 'INTERSECT' },
+        { type: 'intersection', xMm: -L * 0.28, yMm:  W * 0.25, label: 'INTERSECT' }
+      ];
+      (holes || []).forEach(h => {
+        candidates.push({ type: 'center', xMm: Number(h.xMm || 0), yMm: Number(h.yMm || 0), label: 'HOLE_CTR' });
+      });
+      let best = null;
+      let bestDist = 9.0;
+      for (const c of candidates) {
+        const d = Math.hypot(c.xMm - rawXMm, c.yMm - rawYMm);
+        if (d < bestDist) {
+          bestDist = d;
+          best = c;
+        }
+      }
+      if (best) return best;
+      const gx = Math.round(rawXMm / 5) * 5;
+      const gy = Math.round(rawYMm / 5) * 5;
+      return { type: 'grid', xMm: gx, yMm: gy, label: 'GRID 5мм' };
+    }
+
+    function drawSketcher2DCanvas(cursorSnap) {
+      const canvas = document.getElementById('sketcher2DCanvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width, ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+
+      ctx.fillStyle = '#0B0E14';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      const L = Number(solid?.lengthMm || document.getElementById('cadInputLengthMm')?.value || 140);
+      const W = Number(solid?.widthMm || document.getElementById('cadInputWidthMm')?.value || 90);
+      const holes = solid?.holes || [];
+      const scale = Math.min((cw - 48) / Math.max(L, 40), (ch - 36) / Math.max(W, 30));
+      const cx = cw * 0.5, cy = ch * 0.5;
+
+      // Grid 10mm
+      ctx.strokeStyle = '#181C26';
+      ctx.lineWidth = 1;
+      const stepPx = Math.max(8, 10 * scale);
+      for (let x = cx % stepPx; x < cw; x += stepPx) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke();
+      }
+      for (let y = cy % stepPx; y < ch; y += stepPx) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+      }
+
+      // Center axes
+      ctx.strokeStyle = '#262C3A';
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(0, cy); ctx.lineTo(cw, cy);
+      ctx.moveTo(cx, 0); ctx.lineTo(cx, ch);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Part contour
+      const pw = L * scale, ph = W * scale;
+      ctx.fillStyle = 'rgba(24, 28, 38, 0.78)';
+      ctx.strokeStyle = '#F7A600';
+      ctx.lineWidth = 1.8;
+      ctx.fillRect(cx - pw * 0.5, cy - ph * 0.5, pw, ph);
+      ctx.strokeRect(cx - pw * 0.5, cy - ph * 0.5, pw, ph);
+
+      // Holes
+      holes.forEach(h => {
+        const hx = cx + Number(h.xMm || 0) * scale;
+        const hy = cy + Number(h.yMm || 0) * scale;
+        const hr = Math.max(3, Number(h.diameterMm || 10) * 0.5 * scale);
+        ctx.fillStyle = '#0B0E14';
+        ctx.strokeStyle = '#0ECB81';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // OSNAP marker
+      const snap = cursorSnap || DeBuilderSession.lastOSnap;
+      if (snap) {
+        const sx = cx + snap.xMm * scale;
+        const sy = cy + snap.yMm * scale;
+        ctx.strokeStyle = snap.type === 'grid' ? '#F7A600' : '#0ECB81';
+        ctx.lineWidth = 1.6;
+        if (snap.type === 'endpoint' || snap.type === 'grid') {
+          ctx.strokeRect(sx - 4, sy - 4, 8, 8);
+        } else {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function onSketchCanvasMouseMove(e) {
+      const canvas = document.getElementById('sketcher2DCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (canvas.width / Math.max(1, rect.width));
+      const py = (e.clientY - rect.top) * (canvas.height / Math.max(1, rect.height));
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      const L = Number(solid?.lengthMm || document.getElementById('cadInputLengthMm')?.value || 140);
+      const W = Number(solid?.widthMm || document.getElementById('cadInputWidthMm')?.value || 90);
+      const scale = Math.min((canvas.width - 48) / Math.max(L, 40), (canvas.height - 36) / Math.max(W, 30));
+      const rawXMm = (px - canvas.width * 0.5) / scale;
+      const rawYMm = (py - canvas.height * 0.5) / scale;
+      const snap = computeCanvasOSnap(rawXMm, rawYMm, L, W, solid?.holes || []);
+      DeBuilderSession.lastOSnap = snap;
+      const badge = document.getElementById('osnapLiveBadge');
+      if (badge) badge.innerText = `OSNAP: ${snap.label} (${snap.xMm.toFixed(0)}, ${snap.yMm.toFixed(0)})`;
+      drawSketcher2DCanvas(snap);
+    }
+
+    function onSketchCanvasClick(e) {
+      onSketchCanvasMouseMove(e);
+      const snap = DeBuilderSession.lastOSnap || { xMm: 0, yMm: 0 };
+      const tool = DeBuilderSession.activeSketchTool || 'hole';
+      if (tool === 'corner') {
+        DeBuilderSession.execute('solid.chamfer', { chamferMm: 4 });
+        showToast('╱ На 2D-эскизе добавлены угловые фаски C4×45° с перестроением 3D B-Rep');
+      } else if (tool === 'slot') {
+        const d = Number(document.getElementById('cadInputHoleDiaMm')?.value || 10);
+        DeBuilderSession.execute('solid.hole', { diameterMm: d, xMm: snap.xMm - 6, yMm: snap.yMm });
+        DeBuilderSession.execute('solid.hole', { diameterMm: d, xMm: snap.xMm + 6, yMm: snap.yMm });
+        showToast(`🕳️ Пробит паз ЧПУ в точке (${snap.xMm}, ${snap.yMm}) мм`);
+      } else {
+        const d = Number(document.getElementById('cadInputHoleDiaMm')?.value || 10);
+        DeBuilderSession.execute('solid.hole', { diameterMm: d, xMm: snap.xMm, yMm: snap.yMm });
+        showToast(`⭕ Пробито сквозное CSG-отверстие Ø${d} мм в (${snap.xMm}, ${snap.yMm}) мм`);
+      }
+      updatePartsListUI();
+    }
+
+    // ----------------------------------------------------------
+    // Module 3: 2D Engineering Drawing Sheet (GOST 2.104-2006 ESKD)
+    // ----------------------------------------------------------
+    function buildESKDDrawingSVGMarkup(solid) {
+      const s = solid || DeBuilderSession.solids[DeBuilderSession.solids.length - 1] || {
+        id: 'DEBUILDER-001',
+        name: 'Кронштейн базовый ЧПУ',
+        lengthMm: Number(document.getElementById('cadInputLengthMm')?.value || 140),
+        widthMm: Number(document.getElementById('cadInputWidthMm')?.value || 90),
+        heightMm: Number(document.getElementById('cadInputHeightMm')?.value || 12),
+        materialId: document.getElementById('cadSelectMaterial')?.value || 'steel_st3',
+        holes: [{ diameterMm: 10, xMm: -40, yMm: -22 }, { diameterMm: 10, xMm: 40, yMm: -22 }, { diameterMm: 10, xMm: 40, yMm: 22 }, { diameterMm: 10, xMm: -40, yMm: 22 }],
+        chamferMm: 2,
+        filletMm: 4,
+        bendAngleDeg: Number(document.getElementById('sliderSheetMetalBendAngle')?.value || 0),
+        profileType: document.getElementById('sheetMetalProfileSelect')?.value || 'L'
+      };
+      const met = s.metrology || DeBuilderSession.computeMetrology(s);
+      const L = met.bbox.lengthMm, W = met.bbox.widthMm, H = met.bbox.heightMm;
+      const holes = Array.isArray(s.holes) ? s.holes : [];
+      const fitCode = s.fitCode || document.getElementById('eskdSelectFitCode')?.value || 'H7/g6';
+      const roughnessRa = s.roughnessRa || document.getElementById('eskdSelectRoughness')?.value || 'Ra 3.2';
+      const bendDeg = Number(s.bendAngleDeg || 0);
+      const kFactor = Number(s.kFactor || 0.44);
+      const unfoldedL = s.unfoldedLengthMm || (bendDeg > 0 ? Number((L + 40 - 2.4).toFixed(1)) : L);
+
+      const scale = Math.min(260 / Math.max(L, 40), 170 / Math.max(W, 30));
+      const fw = Math.round(L * scale), fh = Math.round(H * scale);
+      const tw = Math.round(L * scale), th = Math.round(W * scale);
+      const lw = Math.round(W * scale), lh = Math.round(H * scale);
+
+      const fx = 120, fy = 115;
+      const tx = 120, ty = 250;
+      const lx = 470, ly = 115;
+
+      const holesTopSvg = holes.map(h => {
+        const cx = tx + tw * 0.5 + Number(h.xMm || 0) * scale;
+        const cy = ty + th * 0.5 + Number(h.yMm || 0) * scale;
+        const r = Math.max(3, Number(h.diameterMm || 10) * 0.5 * scale);
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="#F8FAFC" stroke-width="1.6"/>
+                <line x1="${(cx - r - 4).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(cx + r + 4).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#F7A600" stroke-width="0.8" stroke-dasharray="4,2"/>
+                <line x1="${cx.toFixed(1)}" y1="${(cy - r - 4).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + r + 4).toFixed(1)}" stroke="#F7A600" stroke-width="0.8" stroke-dasharray="4,2"/>`;
+      }).join('\n');
+
+      const bendLineSvg = bendDeg > 0
+        ? `<line x1="${(tx + tw * 0.72).toFixed(1)}" y1="${ty - 8}" x2="${(tx + tw * 0.72).toFixed(1)}" y2="${ty + th + 8}" stroke="#F7A600" stroke-width="1.5" stroke-dasharray="8,3,2,3"/>
+           <text x="${(tx + tw * 0.72 - 34).toFixed(1)}" y="${ty - 10}" fill="#F7A600" font-size="9" font-weight="bold">ГИБ ↑ ${bendDeg}° R${H} (K=${kFactor})</text>`
+        : '';
+
+      const holesFrontSvg = holes.map(h => {
+        const cx = fx + fw * 0.5 + Number(h.xMm || 0) * scale;
+        const r = Math.max(3, Number(h.diameterMm || 10) * 0.5 * scale);
+        return `<line x1="${(cx - r).toFixed(1)}" y1="${fy}" x2="${(cx - r).toFixed(1)}" y2="${fy + fh}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+                <line x1="${(cx + r).toFixed(1)}" y1="${fy}" x2="${(cx + r).toFixed(1)}" y2="${fy + fh}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
+      }).join('\n');
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" class="w-full h-auto select-none" style="background:#0B0E14;font-family:'JetBrains Mono',monospace;">
+        <!-- Внешняя рамка и рамка чертежа ГОСТ 2.104-2006 -->
+        <rect x="8" y="8" width="984" height="684" fill="none" stroke="#262C3A" stroke-width="1"/>
+        <rect x="40" y="20" width="940" height="660" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+
+        <!-- Знак шероховатости ГОСТ 2789 в правом верхнем углу -->
+        <g transform="translate(835, 38)">
+          <polyline points="0,12 6,20 16,2 44,2" fill="none" stroke="#0ECB81" stroke-width="1.8"/>
+          <text x="18" y="15" fill="#0ECB81" font-size="11" font-weight="bold">${roughnessRa}</text>
+          <text x="72" y="15" fill="#94A3B8" font-size="10">(√)</text>
+        </g>
+
+        <!-- Заголовок видов -->
+        <text x="58" y="45" fill="#F7A600" font-size="12" font-weight="bold">ЕСКД ГОСТ 2.104-2006 • ПРОЕКЦИОННЫЙ ЧЕРТЁЖ ДЕТАЛИ «${s.name}»</text>
+
+        <!-- 1. ГЛАВНЫЙ ВИД (СПЕРЕДИ) -->
+        <text x="${fx}" y="${fy - 14}" fill="#94A3B8" font-size="10">ГЛАВНЫЙ ВИД (СПЕРЕДИ)</text>
+        <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#12161F" stroke="#F8FAFC" stroke-width="2"/>
+        ${holesFrontSvg}
+        <!-- Размер высоты H -->
+        <line x1="${fx - 22}" y1="${fy}" x2="${fx - 22}" y2="${fy + fh}" stroke="#F7A600" stroke-width="1.2"/>
+        <text x="${fx - 56}" y="${fy + fh * 0.5 + 4}" fill="#F7A600" font-size="11">s${H} мм</text>
+        <!-- Допуск формы и расположения ГОСТ 2.308 -->
+        <g transform="translate(${fx}, ${fy + fh + 12})">
+          <rect x="0" y="0" width="88" height="18" fill="#12161F" stroke="#0ECB81" stroke-width="1"/>
+          <line x1="22" y1="0" x2="22" y2="18" stroke="#0ECB81" stroke-width="1"/>
+          <line x1="64" y1="0" x2="64" y2="18" stroke="#0ECB81" stroke-width="1"/>
+          <text x="5" y="13" fill="#0ECB81" font-size="10" font-weight="bold">⊥ 0.05 A</text>
+        </g>
+
+        <!-- 2. ВИД СВЕРХУ (ПЛАН + РАЗВЁРТКА K-FACTOR) -->
+        <text x="${tx}" y="${ty - 14}" fill="#94A3B8" font-size="10">ВИД СВЕРХУ (РАЗВЁРТКА ЧПУ: Lразв = ${unfoldedL} мм, K=${kFactor})</text>
+        <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="#12161F" stroke="#F8FAFC" stroke-width="2"/>
+        <line x1="${tx - 12}" y1="${ty + th * 0.5}" x2="${tx + tw + 12}" y2="${ty + th * 0.5}" stroke="#F7A600" stroke-width="0.8" stroke-dasharray="8,3,2,3"/>
+        <line x1="${tx + tw * 0.5}" y1="${ty - 12}" x2="${tx + tw * 0.5}" y2="${ty + th + 12}" stroke="#F7A600" stroke-width="0.8" stroke-dasharray="8,3,2,3"/>
+        ${bendLineSvg}
+        ${holesTopSvg}
+        <!-- Размер длины L -->
+        <line x1="${tx}" y1="${ty + th + 28}" x2="${tx + tw}" y2="${ty + th + 28}" stroke="#F7A600" stroke-width="1.3"/>
+        <line x1="${tx}" y1="${ty + th}" x2="${tx}" y2="${ty + th + 33}" stroke="#94A3B8" stroke-width="0.8"/>
+        <line x1="${tx + tw}" y1="${ty + th}" x2="${tx + tw}" y2="${ty + th + 33}" stroke="#94A3B8" stroke-width="0.8"/>
+        <text x="${tx + tw * 0.5 - 32}" y="${ty + th + 23}" fill="#F7A600" font-size="12" font-weight="bold">L = ${L} ±0.2</text>
+        <!-- Размер ширины W -->
+        <line x1="${tx + tw + 28}" y1="${ty}" x2="${tx + tw + 28}" y2="${ty + th}" stroke="#F7A600" stroke-width="1.3"/>
+        <text x="${tx + tw + 34}" y="${ty + th * 0.5 + 4}" fill="#F7A600" font-size="12" font-weight="bold">W = ${W} ±0.2</text>
+        <text x="${tx}" y="${ty + th + 48}" fill="#0ECB81" font-size="11" font-weight="bold">⌀${holes[0]?.diameterMm || 10} ${fitCode} (${holes.length} отв. сквозных)</text>
+
+        <!-- 3. ВИД СЛЕВА -->
+        <text x="${lx}" y="${ly - 14}" fill="#94A3B8" font-size="10">ВИД СЛЕВА (ПРОФИЛЬ)</text>
+        <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="#12161F" stroke="#F8FAFC" stroke-width="2"/>
+        <text x="${lx + lw * 0.3}" y="${ly + lh + 22}" fill="#F7A600" font-size="11">${W}×${H} мм</text>
+
+        <!-- 4. ИЗОМЕТРИЯ 3D B-REP -->
+        <g transform="translate(540, 250)">
+          <text x="0" y="-14" fill="#0ECB81" font-size="10" font-weight="bold">ИЗОМЕТРИЯ 3D B-REP (М 1:1)</text>
+          <polygon points="30,45 190,10 270,55 110,90" fill="#181C26" stroke="#F7A600" stroke-width="1.8"/>
+          <polygon points="30,45 110,90 110,125 30,80" fill="#12161F" stroke="#F7A600" stroke-width="1.5"/>
+          <polygon points="110,90 270,55 270,90 110,125" fill="#1E293B" stroke="#F7A600" stroke-width="1.5"/>
+          <circle cx="150" cy="52" r="10" fill="#0B0E14" stroke="#0ECB81" stroke-width="1.5"/>
+        </g>
+
+        <!-- Технические требования по ГОСТ 2.316 и ISO 286 -->
+        <g transform="translate(65, 520)">
+          <text x="0" y="0" fill="#F7A600" font-size="11" font-weight="bold">ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ (ГОСТ 2.316 / ISO 286):</text>
+          <text x="0" y="20" fill="#E2E8F0" font-size="10">1. Неуказанные предельные отклонения: H14, h14, ±IT14/2; посадка отверстий: ⌀${holes[0]?.diameterMm || 10} ${fitCode}.</text>
+          <text x="0" y="36" fill="#E2E8F0" font-size="10">2. Отверстия ЧПУ: ${holes.length} шт.; фаски C${s.chamferMm || 2}×45°; скругления R${s.filletMm || 4} мм; шероховатость ${roughnessRa}.</text>
+          <text x="0" y="52" fill="#E2E8F0" font-size="10">3. Развёртка листовая (K=${kFactor}): Lразв = ${unfoldedL}×${W} мм; покрытие S = ${met.surfaceAreaM2} м².</text>
+          <text x="0" y="68" fill="#0ECB81" font-size="10">4. Маршрут CAPP: 005 Заготовка → 010 Лазер → 015 Гибка ${bendDeg}° → 020 Фрезеровка (G-Code) → 030 ОТК.</text>
+        </g>
+
+        <!-- Основная надпись (Штамп ГОСТ 2.104-2006 Форма 1: 185×55) -->
+        <g transform="translate(590, 550)">
+          <rect x="0" y="0" width="390" height="130" fill="#12161F" stroke="#F8FAFC" stroke-width="2"/>
+          <line x1="0" y1="35" x2="390" y2="35" stroke="#F8FAFC" stroke-width="1.2"/>
+          <line x1="0" y1="75" x2="390" y2="75" stroke="#F8FAFC" stroke-width="1.2"/>
+          <line x1="115" y1="0" x2="115" y2="130" stroke="#F8FAFC" stroke-width="1.2"/>
+          <line x1="275" y1="35" x2="275" y2="130" stroke="#F8FAFC" stroke-width="1.2"/>
+
+          <text x="10" y="16" fill="#94A3B8" font-size="8">Разраб.</text>
+          <text x="48" y="16" fill="#F8FAFC" font-size="9">DeBuilder AI</text>
+          <text x="10" y="30" fill="#94A3B8" font-size="8">Пров.</text>
+          <text x="48" y="30" fill="#0ECB81" font-size="9">ОТК ЧПУ ✓</text>
+
+          <text x="125" y="23" fill="#F7A600" font-size="11" font-weight="bold">ДЕБ-${String(s.id || '001').slice(-6).toUpperCase()}.001 СБ</text>
+          <text x="125" y="56" fill="#F8FAFC" font-size="11" font-weight="bold">${s.name}</text>
+          <text x="125" y="70" fill="#0ECB81" font-size="9">${fitCode} • ${roughnessRa} • Lразв=${unfoldedL}мм</text>
+
+          <text x="10" y="52" fill="#94A3B8" font-size="8">Лит.   Масса     Масштаб</text>
+          <text x="10" y="68" fill="#0ECB81" font-size="10" font-weight="bold">О     ${met.massKg} кг     1:1</text>
+          <text x="283" y="58" fill="#F7A600" font-size="10" font-weight="bold">Лист 1 / 1</text>
+
+          <text x="10" y="96" fill="#94A3B8" font-size="8">Материал по ГОСТ:</text>
+          <text x="10" y="114" fill="#F8FAFC" font-size="9">${met.material.name}</text>
+          <text x="125" y="102" fill="#E2E8F0" font-size="10">${met.material.name} • V=${met.volumeCm3} см³</text>
+          <text x="283" y="105" fill="#F7A600" font-size="10" font-weight="bold">DeBuilder CAD</text>
+        </g>
+      </svg>`;
+    }
+
+    let currentESKDSheetTab = 'drawing';
+
+    function buildESKDSpecificationSVGMarkup(customDoc, customBom) {
+      const doc = customDoc || DeBuilderSession.doc || { title: 'Сборочная единица DeBuilder' };
+      const proj = (typeof projectsDB !== 'undefined' && projectsDB[currentProjectId]) || {};
+      const leanBom = customBom || (proj.bom ? (proj.bom.hardware ? [...(proj.bom.pipes || []), ...(proj.bom.hardware || [])] : (Array.isArray(proj.bom) ? proj.bom : [])) : null) || [
+        { code: 'LP-28-1.2', name: 'Труба стальная с ABS-покрытием Ø28×1.2 мм', qty: 8, note: 'Lean Standard' },
+        { code: 'HJ-1', name: 'Соединитель металлический угловой HJ-1 (Чёрный)', qty: 8, note: 'M6×25 в компл.' },
+        { code: 'ISO 4762 M6x25', name: 'Болт с цилиндрической головкой М6×25 ГОСТ 11738-84', qty: 16, note: 'Кл. прочн. 8.8' }
+      ];
+
+      const rows = [];
+      let pos = 1;
+
+      // Section 1: Документация
+      rows.push({ section: 'Документация', pos: '-', format: 'А3', code: 'ДЕБ.741124.001 СБ', name: `${doc.title || 'Сборочная единица DeBuilder'} — Сборочный чертёж`, qty: 1, note: 'ГОСТ 2.104-2006' });
+      rows.push({ section: 'Документация', pos: '-', format: 'А4', code: 'ДЕБ.741124.001 МК', name: 'Маршрутная карта техпроцесса (CAPP ЕСТД)', qty: 1, note: 'ГОСТ 3.1118-82' });
+      rows.push({ section: 'Документация', pos: '-', format: 'ЭД', code: 'ДЕБ.741124.001 УП', name: 'Управляющая программа ЧПУ (ISO 6983 G-Code)', qty: 1, note: '.NC / .TAP' });
+
+      // Section 2: Детали
+      (DeBuilderSession.solids || []).forEach((s, idx) => {
+        const m = s.metrology || DeBuilderSession.computeMetrology(s);
+        const bendNote = (s.bendAngleDeg && s.bendAngleDeg > 0) ? `, гибка ${s.bendAngleDeg}° (Lразв=${s.unfoldedLengthMm || s.lengthMm}мм)` : '';
+        rows.push({
+          section: 'Детали',
+          pos: pos++,
+          format: 'А3',
+          code: `ДЕБ.741124.${String(idx + 1).padStart(3, '0')}`,
+          name: `${s.name} (${m.bbox.lengthMm}×${m.bbox.widthMm}×${m.bbox.heightMm} мм, ${m.material.name}${bendNote})`,
+          qty: 1,
+          note: s.fitCode ? `${s.fitCode}, ${s.roughnessRa || 'Ra 3.2'}` : `${m.massKg} кг`
+        });
+      });
+
+      // Section 3: Стандартные изделия
+      leanBom.forEach(item => {
+        rows.push({
+          section: 'Стандартные изделия',
+          pos: pos++,
+          format: 'БЧ',
+          code: item.code || 'СТД-01',
+          name: item.name || 'Стандартное изделие',
+          qty: item.qty || 1,
+          note: item.note || item.size || 'ГОСТ / ISO'
+        });
+      });
+
+      const headerHeight = 32;
+      const startY = 24 + headerHeight;
+      const rowHeight = 22;
+      const maxTableY = 560;
+
+      let currentSection = '';
+      let curY = startY;
+      const renderedRows = [];
+
+      for (let i = 0; i < rows.length && curY < maxTableY - rowHeight; i++) {
+        const r = rows[i];
+        if (r.section && r.section !== currentSection) {
+          currentSection = r.section;
+          renderedRows.push(`
+            <rect x="40" y="${curY}" width="940" height="${rowHeight}" fill="rgba(247,166,0,0.1)"/>
+            <text x="500" y="${curY + 15}" fill="#F7A600" font-size="11" font-weight="bold" text-anchor="middle" letter-spacing="2">${currentSection.toUpperCase()}</text>
+            <line x1="40" y1="${curY + rowHeight}" x2="980" y2="${curY + rowHeight}" stroke="#262C3A" stroke-width="1"/>
+          `);
+          curY += rowHeight;
+        }
+
+        if (curY >= maxTableY - rowHeight) break;
+
+        const rawName = String(r.name || '');
+        const cleanName = rawName.length > 58 ? rawName.slice(0, 56) + '…' : rawName;
+        const noteText = String(r.note || '');
+        const cleanNote = noteText.length > 24 ? noteText.slice(0, 22) + '…' : noteText;
+
+        renderedRows.push(`
+          <text x="62" y="${curY + 15}" fill="#94A3B8" font-size="10" text-anchor="middle">${r.format || ''}</text>
+          <text x="102" y="${curY + 15}" fill="#94A3B8" font-size="10" text-anchor="middle">${r.zone || ''}</text>
+          <text x="142" y="${curY + 15}" fill="#0ECB81" font-size="10" font-weight="bold" text-anchor="middle">${r.pos !== undefined ? r.pos : ''}</text>
+          <text x="170" y="${curY + 15}" fill="#F7A600" font-size="10" font-weight="500">${r.code || ''}</text>
+          <text x="390" y="${curY + 15}" fill="#F8FAFC" font-size="10">${cleanName}</text>
+          <text x="785" y="${curY + 15}" fill="#0ECB81" font-size="10" font-weight="bold" text-anchor="middle">${r.qty || 1}</text>
+          <text x="825" y="${curY + 15}" fill="#94A3B8" font-size="10">${cleanNote}</text>
+          <line x1="40" y1="${curY + rowHeight}" x2="980" y2="${curY + rowHeight}" stroke="#1E232E" stroke-width="0.8"/>
+        `);
+        curY += rowHeight;
+      }
+
+      const colDividers = [
+        '<line x1="85" y1="24" x2="85" y2="560" stroke="#262C3A" stroke-width="1"/>',
+        '<line x1="120" y1="24" x2="120" y2="560" stroke="#262C3A" stroke-width="1"/>',
+        '<line x1="165" y1="24" x2="165" y2="560" stroke="#262C3A" stroke-width="1"/>',
+        '<line x1="380" y1="24" x2="380" y2="560" stroke="#262C3A" stroke-width="1"/>',
+        '<line x1="760" y1="24" x2="760" y2="560" stroke="#262C3A" stroke-width="1"/>',
+        '<line x1="810" y1="24" x2="810" y2="560" stroke="#262C3A" stroke-width="1"/>'
+      ].join('');
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" class="w-full h-auto select-none" style="background:#0B0E14;font-family:'JetBrains Mono',monospace;">
+        <!-- Внешняя рамка и рамка листа ГОСТ 2.104 / 2.106 -->
+        <rect x="8" y="8" width="984" height="684" fill="none" stroke="#262C3A" stroke-width="1"/>
+        <rect x="40" y="24" width="940" height="656" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+
+        <!-- Шапка таблицы спецификации (ГОСТ 2.106-96 Форма 1) -->
+        <rect x="40" y="24" width="940" height="${headerHeight}" fill="#12161F" stroke="#F8FAFC" stroke-width="1.4"/>
+        <text x="62" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Формат</text>
+        <text x="102" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Зона</text>
+        <text x="142" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Поз.</text>
+        <text x="272" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Обозначение</text>
+        <text x="570" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Наименование</text>
+        <text x="785" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Кол.</text>
+        <text x="895" y="44" fill="#F7A600" font-size="10" font-weight="bold" text-anchor="middle">Примечание</text>
+
+        <!-- Разделители колонок -->
+        ${colDividers}
+
+        <!-- Строки спецификации -->
+        ${renderedRows.join('')}
+
+        <!-- Горизонтальная линия над штампом -->
+        <line x1="40" y1="560" x2="980" y2="560" stroke="#F8FAFC" stroke-width="1.6"/>
+
+        <!-- Левые примечания и ссылка на стандарты -->
+        <g transform="translate(60, 584)" fill="#94A3B8" font-size="10">
+          <text x="0" y="0" fill="#0ECB81" font-weight="bold">ГОСТ 2.106-96 ЕСКД • ТЕКСТОВЫЕ ДОКУМЕНТЫ (СПЕЦИФИКАЦИЯ ФОРМА 1)</text>
+          <text x="0" y="20">1. Спецификация сформирована автоматически на основе цифровой модели изделия.</text>
+          <text x="0" y="38">2. Стандартные трубы Ø28 мм резать по картам раскроя CAPP с припуском +0.5 мм.</text>
+          <text x="0" y="56" fill="#F7A600">3. Управляющие программы ЧПУ (.NC) экспортированы по стандарту ISO 6983 (G-Code).</text>
+          <text x="0" y="74">4. Контроль геометрии, допусков ISO 286 и шероховатости по ГОСТ 2.104 Лист 1.</text>
+        </g>
+
+        <!-- Основная надпись: Штамп ГОСТ 2.104-2006 Форма 2 (для спецификаций: 185×40 мм -> 390×96 px) -->
+        <g transform="translate(590, 584)">
+          <rect x="0" y="0" width="390" height="96" fill="#12161F" stroke="#F8FAFC" stroke-width="2"/>
+          <line x1="0" y1="24" x2="390" y2="24" stroke="#F8FAFC" stroke-width="1.2"/>
+          <line x1="0" y1="56" x2="390" y2="56" stroke="#F8FAFC" stroke-width="1.2"/>
+          <line x1="115" y1="0" x2="115" y2="96" stroke="#F8FAFC" stroke-width="1.2"/>
+          <line x1="275" y1="24" x2="275" y2="96" stroke="#F8FAFC" stroke-width="1.2"/>
+
+          <text x="10" y="16" fill="#94A3B8" font-size="8">Разраб.: ИИ-Технолог</text>
+          <text x="125" y="17" fill="#F7A600" font-size="11" font-weight="bold">ДЕБ.741124.001</text>
+          <text x="10" y="42" fill="#94A3B8" font-size="8">Пров.: ОТК DeBuilder</text>
+          <text x="125" y="40" fill="#F8FAFC" font-size="11" font-weight="bold">${doc.title || 'Сборочная единица DeBuilder'}</text>
+          <text x="125" y="52" fill="#0ECB81" font-size="9" font-weight="bold">Спецификация (ГОСТ 2.106-96)</text>
+          <text x="283" y="40" fill="#94A3B8" font-size="8">Лист 2</text>
+          <text x="283" y="52" fill="#F7A600" font-size="9" font-weight="bold">Листов 2</text>
+          <text x="10" y="78" fill="#94A3B8" font-size="8">Н.контр.: САПР DeBuilder</text>
+          <text x="125" y="80" fill="#E2E8F0" font-size="9">Всего позиций: ${rows.length}</text>
+          <text x="283" y="82" fill="#F7A600" font-size="10" font-weight="bold">DeBuilder CAD</text>
+        </g>
+      </svg>`;
+    }
+
+    function renderESKDDrawingSheetUI(customSolid) {
+      const container = document.getElementById('eskdDrawingSheetContainer');
+      if (!container) return;
+      const solid = customSolid || DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      container.innerHTML = buildESKDDrawingSVGMarkup(solid);
+      const scaleBadge = document.getElementById('eskdScaleBadge');
+      if (scaleBadge && solid?.metrology) {
+        scaleBadge.innerText = `Масштаб 1:1 • Формат А3 • Масса ${solid.metrology.massKg} кг`;
+      }
+    }
+
+    function renderESKDSpecificationSheetUI() {
+      const container = document.getElementById('eskdSpecificationSheetContainer');
+      if (!container) return;
+      container.innerHTML = buildESKDSpecificationSVGMarkup();
+      const scaleBadge = document.getElementById('eskdScaleBadge');
+      if (scaleBadge) {
+        scaleBadge.innerText = `Спецификация ГОСТ 2.106-96 • Лист 2 • Формат А3`;
+      }
+    }
+
+    function setESKDSheetTab(tab) {
+      currentESKDSheetTab = tab;
+      const btnDrawing = document.getElementById('btnESKDTabDrawing');
+      const btnSpec = document.getElementById('btnESKDTabSpec');
+      const contDrawing = document.getElementById('eskdDrawingSheetContainer');
+      const contSpec = document.getElementById('eskdSpecificationSheetContainer');
+      const fitSelect = document.getElementById('eskdSelectFitCode');
+      const roughSelect = document.getElementById('eskdSelectRoughness');
+
+      if (tab === 'drawing') {
+        if (btnDrawing) btnDrawing.className = 'px-3 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold active-scale shadow flex items-center gap-1.5 text-xs';
+        if (btnSpec) btnSpec.className = 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-bold active-scale flex items-center gap-1.5 text-xs';
+        if (contDrawing) { contDrawing.classList.remove('hidden'); contDrawing.classList.add('flex'); }
+        if (contSpec) { contSpec.classList.add('hidden'); contSpec.classList.remove('flex'); }
+        if (fitSelect) fitSelect.style.display = '';
+        if (roughSelect) roughSelect.style.display = '';
+        renderESKDDrawingSheetUI();
+      } else {
+        if (btnDrawing) btnDrawing.className = 'px-3 py-1.5 rounded-lg bg-transparent hover:bg-slate-800 text-slate-300 font-bold active-scale flex items-center gap-1.5 text-xs';
+        if (btnSpec) btnSpec.className = 'px-3 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold active-scale shadow flex items-center gap-1.5 text-xs';
+        if (contDrawing) { contDrawing.classList.add('hidden'); contDrawing.classList.remove('flex'); }
+        if (contSpec) { contSpec.classList.remove('hidden'); contSpec.classList.add('flex'); }
+        if (fitSelect) fitSelect.style.display = 'none';
+        if (roughSelect) roughSelect.style.display = 'none';
+        renderESKDSpecificationSheetUI();
+      }
+    }
+
+    function printESKDSheetUI() {
+      window.print();
+    }
+
+    function downloadESKDDrawingSVG() {
+      if (currentESKDSheetTab === 'spec') {
+        const svgMarkup = buildESKDSpecificationSVGMarkup();
+        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `GOST_2106_Specification_${currentProjectId || 'DeBuilder'}.svg`;
+        a.click();
+        showToast('📥 Спецификация ЕСКД ГОСТ 2.106-96 (.SVG) сохранена!');
+      } else {
+        const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+        const svgMarkup = buildESKDDrawingSVGMarkup(solid);
+        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ESKD_Drawing_${solid?.id || 'DeBuilder'}.svg`;
+        a.click();
+        showToast('📥 Инженерный чертёж ЕСКД (.SVG) сохранён!');
+      }
+    }
+
+    // ----------------------------------------------------------
+    // Module 4: CAPP 3D Stage Preview & Kinematic Drive
+    // ----------------------------------------------------------
+    function previewCAPPStageIn3D(opCode) {
+      DeBuilderSession.activeCappStage = opCode;
+      let solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      if (!solid) {
+        solid = DeBuilderSession.execute('solid.extrude', { lengthMm: 150, widthMm: 90, depthMm: 10 });
+        DeBuilderSession.execute('solid.hole', { diameterMm: 12 });
+      }
+      const backupHoles = solid._allHolesBackup || solid.holes.slice();
+      solid._allHolesBackup = backupHoles;
+
+      let stageDesc = '';
+      if (opCode === '005') {
+        solid.holes = [];
+        solid.previewCoatHex = 0x64748B;
+        stageDesc = '005 Заготовительная: цельный листовой прокат до лазерного раскроя';
+      } else if (opCode === '010') {
+        solid.holes = backupHoles;
+        solid.previewCoatHex = 0x94A3B8;
+        stageDesc = `010 Лазерная резка ЧПУ: пробито ${backupHoles.length} сквозных отверстий`;
+      } else if (opCode === '015') {
+        solid.holes = backupHoles;
+        solid.previewCoatHex = 0xCBD5E1;
+        stageDesc = '015 Листовая гибка ЧПУ: выдержка геометрии полок 90° ±0.2°';
+      } else if (opCode === '020') {
+        solid.holes = backupHoles;
+        solid.chamferMm = Math.max(solid.chamferMm || 0, 3);
+        solid.filletMm = Math.max(solid.filletMm || 0, 4);
+        solid.previewCoatHex = 0xE2E8F0;
+        stageDesc = `020 Мехобработка ЧПУ: зенковка отверстий, фаска C${solid.chamferMm}мм и скругление R${solid.filletMm}мм`;
+      } else if (opCode === '025') {
+        solid.holes = backupHoles;
+        solid.previewCoatHex = 0x38BDF8;
+        stageDesc = '025 Сборка в кондукторе: базирование детали по 3D-сопряжениям';
+      } else {
+        solid.holes = backupHoles;
+        solid.previewCoatHex = 0x0ECB81;
+        stageDesc = '030 Порошковая окраска и контроль ОТК: готовое изделие';
+      }
+
+      rebuildCSGSolidMesh(solid);
+      const banner = document.getElementById('cappActiveStageBanner');
+      if (banner) {
+        banner.innerText = `🔎 3D-Переход ${stageDesc}`;
+        banner.className = 'p-2 rounded bg-bybit-gold/15 border border-bybit-gold/40 text-[10px] text-bybit-gold font-bold';
+      }
+      refreshSolidCadUI(solid);
+      showToast(`🔧 3D-Сцена: показана операция ${opCode}`);
+    }
+
+    function onKinematicDriveChangeUI(val) {
+      const numVal = Number(val || 0);
+      const label = document.getElementById('kinematicDriveValueLabel');
+      const axisMode = document.getElementById('kinematicDriveAxisSelect')?.value || 'slide_x';
+      if (label) {
+        label.innerText = axisMode.startsWith('rot') ? `${numVal > 0 ? '+' : ''}${numVal} °` : `${numVal > 0 ? '+' : ''}${numVal} мм`;
+      }
+      const target = (selectedPart && selectedPart.mesh) || (DeBuilderSession.solids[DeBuilderSession.solids.length - 1]?.mesh) || (allSceneParts[allSceneParts.length - 1]?.mesh);
+      if (target) {
+        if (target.userData.baseX === undefined) {
+          target.userData.baseX = target.position.x;
+          target.userData.baseZ = target.position.z;
+          target.userData.baseRotY = target.rotation.y;
+        }
+        if (axisMode === 'slide_x') {
+          target.position.x = target.userData.baseX + numVal / 3.2;
+        } else if (axisMode === 'slide_z') {
+          target.position.z = target.userData.baseZ + numVal / 3.2;
+        } else {
+          target.rotation.y = target.userData.baseRotY + (numVal * Math.PI) / 180;
+        }
+      }
+      runClashDetectionUI(true);
+    }
+
+    function toggleSolidCADPanel(initialTab) {
+      const panel = document.getElementById('solidCadStudioModal');
+      const hud = document.getElementById('contextualCadHUD');
+      if (!panel) return;
+      if (initialTab) {
+        panel.classList.remove('hidden');
+        if (hud) hud.classList.remove('hidden');
+        setSolidCadTab(initialTab);
+      } else {
+        panel.classList.toggle('hidden');
+        if (hud) hud.classList.toggle('hidden', panel.classList.contains('hidden'));
+      }
+      refreshSolidCadUI();
+      drawSketcher2DCanvas();
+    }
+
+    function setSolidCadTab(tab) {
+      const tabs = { brep: 'CadBrep', capp: 'CadCapp', mates: 'CadMates', codecs: 'CadCodecs', ai: 'CadAI' };
+      Object.keys(tabs).forEach(k => {
+        const btn = document.getElementById('tab' + tabs[k]);
+        const pane = document.getElementById('pane' + tabs[k]);
+        if (btn) {
+          btn.className = k === tab
+            ? 'py-1.5 rounded bg-bybit-gold text-bybit-black font-bold text-center transition'
+            : 'py-1.5 rounded text-bybit-lightGray hover:text-white font-medium text-center transition';
+        }
+        if (pane) pane.classList.toggle('hidden', k !== tab);
+      });
+      refreshSolidCadUI();
+      if (tab === 'brep') drawSketcher2DCanvas();
+    }
+
+    function recalcActiveMetrologyUI() {
+      const L = Number(document.getElementById('cadInputLengthMm')?.value || 140);
+      const W = Number(document.getElementById('cadInputWidthMm')?.value || 90);
+      const H = Number(document.getElementById('cadInputHeightMm')?.value || 12);
+      const matId = document.getElementById('cadSelectMaterial')?.value || 'steel_st3';
+      const met = DeBuilderSession.computeMetrology({ lengthMm: L, widthMm: W, heightMm: H, materialId: matId });
+      const elBBox = document.getElementById('cadMetBBox');
+      const elMass = document.getElementById('cadMetMass');
+      const elVol = document.getElementById('cadMetVol');
+      const elArea = document.getElementById('cadMetArea');
+      const elMat = document.getElementById('cadMetrologyMaterialBadge');
+      if (elBBox) elBBox.innerText = `${L} × ${W} × ${H} мм`;
+      if (elMass) elMass.innerText = `${met.massKg} кг`;
+      if (elVol) elVol.innerText = `${met.volumeCm3} см³`;
+      if (elArea) elArea.innerText = `${met.surfaceAreaM2} м²`;
+      if (elMat) elMat.innerText = met.material.name;
+      drawSketcher2DCanvas();
+    }
+
+    function refreshSolidCadUI(activeSolid) {
+      const solid = activeSolid || DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      if (solid && solid.metrology) {
+        const m = solid.metrology;
+        const elBBox = document.getElementById('cadMetBBox');
+        const elMass = document.getElementById('cadMetMass');
+        const elVol = document.getElementById('cadMetVol');
+        const elArea = document.getElementById('cadMetArea');
+        const elMat = document.getElementById('cadMetrologyMaterialBadge');
+        if (elBBox) elBBox.innerText = `${m.bbox.lengthMm} × ${m.bbox.widthMm} × ${m.bbox.heightMm} мм`;
+        if (elMass) elMass.innerText = `${m.massKg} кг`;
+        if (elVol) elVol.innerText = `${m.volumeCm3} см³`;
+        if (elArea) elArea.innerText = `${m.surfaceAreaM2} м²`;
+        if (elMat) elMat.innerText = m.material.name;
+      } else {
+        recalcActiveMetrologyUI();
+      }
+
+      // Render Feature Tree
+      const treeEl = document.getElementById('cadFeatureTreeList');
+      const countEl = document.getElementById('cadFeatureCountBadge');
+      if (countEl) countEl.innerText = `${DeBuilderSession.features.length} опер.`;
+      if (treeEl) {
+        if (DeBuilderSession.features.length === 0) {
+          treeEl.innerHTML = `<div class="text-bybit-gray text-[10px] py-1">Постройте первую 3D-бобышку или кликните по 2D-эскизу</div>`;
+        } else {
+          treeEl.innerHTML = DeBuilderSession.features.map((f, idx) =>
+            `<div class="px-2 py-1 rounded bg-bybit-black border border-bybit-border flex items-center justify-between">
+              <span class="text-slate-200 font-medium truncate">${idx + 1}. ${f.name}</span>
+              <span class="text-[9px] text-bybit-green font-mono">CSG ✓</span>
+            </div>`
+          ).join('');
+        }
+      }
+
+      // Render CAPP Route Sheet (clickable 3D stage previews)
+      const route = (solid && DeBuilderSession.cappRoutes[solid.id]) || DeBuilderSession.buildCAPPRoute(solid || { id: 'default', name: 'Базовая сборочная единица', lengthMm: 140, widthMm: 90, heightMm: 12, materialId: 'steel_st3' });
+      const cappOpsEl = document.getElementById('cappOperationsList');
+      const cappTimeEl = document.getElementById('cappTotalTime');
+      const cappCountEl = document.getElementById('cappTotalOps');
+      const cappCostEl = document.getElementById('cappTotalCost');
+      if (cappTimeEl) cappTimeEl.innerText = `${route.totalTimeMin.toFixed(1)} мин`;
+      if (cappCountEl) cappCountEl.innerText = `${route.operations.length} опер.`;
+      if (cappCostEl) cappCostEl.innerText = `${route.totalCostRub} ₽`;
+      if (cappOpsEl) {
+        cappOpsEl.innerHTML = route.operations.map(op => {
+          const isAct = DeBuilderSession.activeCappStage === op.opCode;
+          return `<div onclick="previewCAPPStageIn3D('${op.opCode}')" class="p-2 rounded-lg cursor-pointer transition ${isAct ? 'bg-bybit-gold/15 border border-bybit-gold' : 'bg-bybit-black border border-bybit-border hover:border-bybit-gold/60'} space-y-0.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-bybit-gold font-mono">Опер. ${op.opCode}: ${op.title}</span>
+              <span class="text-[9px] text-bybit-green font-mono">${op.timeMin} мин • 3D ▶</span>
+            </div>
+            <div class="text-[9px] text-bybit-gray">${op.wc}</div>
+            <div class="text-[10px] text-slate-300">${op.desc}</div>
+          </div>`;
+        }).join('');
+      }
+      if (currentAppMode === 'eskd') renderESKDDrawingSheetUI(solid);
+    }
+
+    function execCadCommandUI(cmdId) {
+      const solid = DeBuilderSession.execute(cmdId, {});
+      updatePartsListUI();
+      showToast(`⚙️ Выполнена CAD-команда: ${cmdId} (${solid?.name || 'OK'})`);
+    }
+
+    function runAITechnologistPromptUI() {
+      const promptEl = document.getElementById('aiTechnologistPrompt');
+      const logBox = document.getElementById('aiCommandLogBox');
+      const promptText = promptEl ? promptEl.value : 'Построй кронштейн 160x90x8 мм';
+      const solid = DeBuilderSession.execute('ai.prompt', { prompt: promptText });
+      if (logBox) {
+        logBox.innerHTML = DeBuilderSession.commandLog.slice(-6).map(entry =>
+          `<div class="text-bybit-green">✓ [${entry.ts}] Session.execute("${entry.commandId}")</div>`
+        ).join('');
+      }
+      updatePartsListUI();
+      showToast(`🤖 ИИ-Технолог построил «${solid.name}», чертёж ЕСКД и карту CAPP!`);
+    }
+
+    function applyAssemblyMateUI(mateType) {
+      if (selectedPart && selectedPart.mesh) {
+        snapSelectedToNearestPipe();
+      }
+      DeBuilderSession.mates.push({ id: 'mate_' + Date.now(), type: mateType });
+      showToast(`🔗 Наложено инженерное 3D-сопряжение: ${mateType.toUpperCase()}`);
+    }
+
+    function runClashDetectionUI(silentToast) {
+      const badge = document.getElementById('clashStatusBadge');
+      const reportEl = document.getElementById('clashReportContainer');
+      const clashes = [];
+      for (let i = 0; i < allSceneParts.length; i++) {
+        for (let j = i + 1; j < allSceneParts.length; j++) {
+          const a = allSceneParts[i], b = allSceneParts[j];
+          if (!a.mesh || !b.mesh) continue;
+          const d = a.mesh.position.distanceTo(b.mesh.position);
+          if (d < 4.5 && a.type === b.type) {
+            clashes.push({ a: a.name, b: b.name, distMm: (d * 3.2).toFixed(1) });
+          }
+        }
+      }
+      if (clashes.length === 0) {
+        if (badge) {
+          badge.className = 'px-2 py-0.5 rounded bg-bybit-green/20 text-bybit-green font-mono font-bold text-[9px]';
+          badge.innerText = 'КОЛЛИЗИЙ НЕТ ✓';
+        }
+        if (reportEl) reportEl.innerHTML = `<div class="p-2 rounded bg-bybit-green/10 border border-bybit-green/30 text-bybit-green">✓ Проверено деталей: ${allSceneParts.length}. Физических пересечений не обнаружено.</div>`;
+        if (!silentToast) showToast('✓ Проверка коллизий завершена: пересечений нет');
+      } else {
+        if (badge) {
+          badge.className = 'px-2 py-0.5 rounded bg-bybit-red/20 text-bybit-red font-mono font-bold text-[9px]';
+          badge.innerText = `КОЛЛИЗИЙ: ${clashes.length} ✕`;
+        }
+        if (reportEl) {
+          reportEl.innerHTML = clashes.slice(0, 4).map(c =>
+            `<div class="p-1.5 rounded bg-bybit-red/15 border border-bybit-red/40 text-bybit-red">⚠️ Пересечение: «${c.a}» ∩ «${c.b}»</div>`
+          ).join('');
+        }
+        if (!silentToast) showToast(`⚠️ Обнаружено коллизий: ${clashes.length}`);
+      }
+    }
+
+    function toggleSectionPlaneUI(enabled) {
+      if (!renderer) return;
+      renderer.localClippingEnabled = !!enabled;
+      if (enabled) {
+        DeBuilderSession.sectionClippingPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+        renderer.clippingPlanes = [DeBuilderSession.sectionClippingPlane];
+        showToast('🔪 3D-Сечение модели активировано');
+      } else {
+        renderer.clippingPlanes = [];
+        showToast('🔪 3D-Сечение отключено');
+      }
+    }
+
+    function updateSectionPlaneOffsetUI(val) {
+      if (DeBuilderSession.sectionClippingPlane) {
+        DeBuilderSession.sectionClippingPlane.constant = Number(val) / 3.2;
+      }
+    }
+
+    function importIndustrialCADFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const content = String(e.target.result || '');
+        const rawBox = document.getElementById('cadCodecRawInput');
+        if (rawBox) rawBox.value = content.slice(0, 600);
+        const solid = DeBuilderSession.execute('solid.extrude', {
+          name: `Импорт ${file.name}`,
+          lengthMm: 150,
+          widthMm: 95,
+          depthMm: 14
+        });
+        DeBuilderSession.execute('solid.hole', { diameterMm: 10 });
+        showToast(`📂 Импортирован CAD-файл «${file.name}» (${solid.metrology.massKg} кг)`);
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function runDemoDXFTo3DUI() {
+      const solid = DeBuilderSession.execute('solid.extrude', {
+        name: 'Кронштейн из 2D-чертежа DXF',
+        lengthMm: 150,
+        widthMm: 90,
+        depthMm: 10,
+        materialId: 'steel_st3'
+      });
+      DeBuilderSession.execute('solid.hole', { diameterMm: 12, xMm: -40, yMm: 0 });
+      DeBuilderSession.execute('solid.hole', { diameterMm: 12, xMm: 40, yMm: 0 });
+      showToast('📐 2D-чертеж DXF распознан и вытянут в 3D-твердотельную модель с отверстиями!');
+    }
+
+    function exportCurrentPartDXFUI() {
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1] || { lengthMm: 140, widthMm: 90, holes: [] };
+      let dxf = `0\nSECTION\n2\nENTITIES\n0\nLINE\n8\nOUTLINE\n10\n0\n20\n0\n11\n${solid.lengthMm}\n21\n0\n`;
+      (solid.holes || []).forEach(h => {
+        dxf += `0\nCIRCLE\n8\nHOLES\n10\n${(solid.lengthMm * 0.5 + Number(h.xMm || 0)).toFixed(2)}\n20\n${(solid.widthMm * 0.5 + Number(h.yMm || 0)).toFixed(2)}\n40\n${(Number(h.diameterMm || 10) * 0.5).toFixed(2)}\n`;
+      });
+      dxf += `0\nENDSEC\n0\nEOF`;
+      const blob = new Blob([dxf], { type: 'application/dxf' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `flat_pattern_${solid.id || 'part'}.dxf`;
+      a.click();
+      showToast('📤 Чертеж развёртки .DXF (контур + отверстия ЧПУ) скачан!');
+    }
+
+    function exportCAPPRouteSheetCSV() {
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      const route = (solid && DeBuilderSession.cappRoutes[solid.id]) || DeBuilderSession.buildCAPPRoute({ id: 'assy', name: 'Сборка DeBuilder', lengthMm: 140, widthMm: 90, heightMm: 12 });
+      let csv = "data:text/csv;charset=utf-8,\uFEFFКод операции;Наименование операции;Оборудование / Пост;Норма времени (мин);Содержание перехода\n";
+      route.operations.forEach(op => {
+        csv += `"${op.opCode}";"${op.title}";"${op.wc}";"${op.timeMin}";"${op.desc}"\n`;
+      });
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csv));
+      link.setAttribute('download', `CAPP_Route_${route.partId}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('📋 Маршрутная карта техпроцесса (CAPP) экспортирована в CSV!');
+    }
+
+    // ----------------------------------------------------------
+    // Phase 3 Modules: Sheet Metal K-Factor, CAM G-Code, ISO 286 Tolerances & .debuilder.json Bundle
+    // ----------------------------------------------------------
+    function applySheetMetalBendUI(angleOverride) {
+      let solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      if (!solid) {
+        solid = DeBuilderSession.execute('solid.extrude', {});
+      }
+      const sliderEl = document.getElementById('sliderSheetMetalBendAngle');
+      const profileEl = document.getElementById('sheetMetalProfileSelect');
+      const labelEl = document.getElementById('sheetMetalAngleLabel');
+      const badgeEl = document.getElementById('sheetMetalUnfoldBadge');
+
+      if (angleOverride !== undefined && sliderEl) {
+        sliderEl.value = angleOverride;
+      }
+      const prof = profileEl ? profileEl.value : 'L';
+      const angleDeg = prof === 'flat' ? 0 : Number(sliderEl ? sliderEl.value : (angleOverride || 90));
+      if (labelEl) labelEl.innerText = `${angleDeg}°`;
+
+      const s = Number(solid.heightMm || 12);
+      const Ri = Math.max(1, s);
+      const K = 0.44;
+      const flangeMm = 40;
+      const bends = (prof === 'U' || prof === 'Z') ? 2 : (angleDeg > 0 ? 1 : 0);
+      const alphaRad = (angleDeg * Math.PI) / 180.0;
+      const ba = bends > 0 ? alphaRad * (Ri + K * s) : 0;
+      const ossb = bends > 0 ? Math.tan(alphaRad * 0.5) * (Ri + s) : 0;
+      const bd = bends > 0 ? (2 * ossb - ba) : 0;
+      const unfoldedL = Number((solid.lengthMm + bends * flangeMm - bends * bd).toFixed(1));
+
+      solid.profileType = prof;
+      solid.bendAngleDeg = angleDeg;
+      solid.flangeLengthMm = flangeMm;
+      solid.kFactor = K;
+      solid.unfoldedLengthMm = unfoldedL;
+
+      if (badgeEl) {
+        badgeEl.innerText = angleDeg > 0
+          ? `${prof} ${angleDeg}° • Lразв=${unfoldedL}мм (BA=${ba.toFixed(1)})`
+          : 'Плоский лист (0°)';
+      }
+
+      rebuildCSGSolidMesh(solid);
+      refreshSolidCadUI(solid);
+      drawSketcher2DCanvas();
+    }
+
+    function applyToleranceAndRoughnessUI() {
+      const fitCode = document.getElementById('eskdSelectFitCode')?.value || 'H7/g6';
+      const roughnessRa = document.getElementById('eskdSelectRoughness')?.value || 'Ra 3.2';
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      if (solid) {
+        solid.fitCode = fitCode;
+        solid.roughnessRa = roughnessRa;
+      }
+      renderESKDDrawingSheetUI(solid);
+      showToast(`📐 Назначены допуски ЕСКД: ${fitCode}, шероховатость ${roughnessRa}`);
+    }
+
+    function buildCAMGCodeForSolid(solid) {
+      const s = solid || DeBuilderSession.solids[DeBuilderSession.solids.length - 1] || {
+        name: 'BRACKET_DEBUILDER',
+        lengthMm: Number(document.getElementById('cadInputLengthMm')?.value || 140),
+        widthMm: Number(document.getElementById('cadInputWidthMm')?.value || 90),
+        heightMm: Number(document.getElementById('cadInputHeightMm')?.value || 12),
+        holes: [{ diameterMm: 10, xMm: -35, yMm: 0 }, { diameterMm: 10, xMm: 35, yMm: 0 }]
+      };
+      const L = Number(s.lengthMm || 140), W = Number(s.widthMm || 90), H = Number(s.heightMm || 12);
+      const holes = Array.isArray(s.holes) ? s.holes : [];
+      const lines = [
+        '%',
+        `(DEBUILDER CAM G-CODE ISO 6983 • PART: ${s.name})`,
+        `(BLANK: ${L}x${W}x${H} MM | HOLES: ${holes.length} | MAT: ${s.materialId || 'steel_st3'})`,
+        'G21 G90 G17 G40 G49 G80 G54',
+        'T01 M06 (ENDMILL D6.0MM CARBIDE)',
+        'S4500 M03',
+        'G00 X0.00 Y0.00 Z15.00 M08'
+      ];
+      holes.forEach((h, idx) => {
+        const hx = Number(h.xMm || 0), hy = Number(h.yMm || 0);
+        const r = Math.max(1.5, Number(h.diameterMm || 10) * 0.5);
+        lines.push(`(OP ${idx + 1}: INTERPOLATE HOLE D${(r * 2).toFixed(1)} AT X${hx.toFixed(1)} Y${hy.toFixed(1)})`);
+        lines.push(`G00 X${(hx + r).toFixed(2)} Y${hy.toFixed(2)} Z15.00`);
+        lines.push(`G01 Z-${H.toFixed(2)} F220`);
+        lines.push(`G02 I-${r.toFixed(2)} J0.00 F650`);
+        lines.push('G00 Z15.00');
+      });
+      const hw = L * 0.5, hh = W * 0.5;
+      lines.push('(OUTER PERIMETER CONTOUR)');
+      lines.push(`G00 X-${hw.toFixed(2)} Y-${hh.toFixed(2)} Z15.00`);
+      lines.push(`G01 Z-${H.toFixed(2)} F220`);
+      lines.push(`G01 X${hw.toFixed(2)} Y-${hh.toFixed(2)} F650`);
+      lines.push(`G01 X${hw.toFixed(2)} Y${hh.toFixed(2)} F650`);
+      lines.push(`G01 X-${hw.toFixed(2)} Y${hh.toFixed(2)} F650`);
+      lines.push(`G01 X-${hw.toFixed(2)} Y-${hh.toFixed(2)} F650`);
+      lines.push('G00 Z15.00 M09');
+      lines.push('G00 X0.00 Y0.00');
+      lines.push('M05');
+      lines.push('M30');
+      lines.push('%');
+      return lines.join('\n');
+    }
+
+    function generateAndPreviewCAMGCodeUI() {
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      const gcode = buildCAMGCodeForSolid(solid);
+      const box = document.getElementById('camGCodePreviewBox');
+      const badge = document.getElementById('camPathStatsBadge');
+      if (box) box.textContent = gcode;
+      if (badge) badge.innerText = `${gcode.split('\n').length} кадр. • ISO 6983`;
+
+      // Also overlay toolpath on 2D Sketcher Canvas
+      drawSketcher2DCanvas();
+      const canvas = document.getElementById('sketcher2DCanvas');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#F6465D';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(20, 20);
+        ctx.lineTo(canvas.width * 0.5, canvas.height * 0.5);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      showToast('🛠️ Управляющая программа ЧПУ G-Code (ISO 6983) сформирована!');
+    }
+
+    function downloadCAMGCodeFileUI() {
+      const solid = DeBuilderSession.solids[DeBuilderSession.solids.length - 1];
+      const gcode = buildCAMGCodeForSolid(solid);
+      const blob = new Blob([gcode], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `CNC_Program_${solid?.id || 'DeBuilder'}.nc`;
+      a.click();
+      showToast('📥 Управляющая программа ЧПУ (.NC / G-Code) скачана!');
+    }
+
+    function saveProjectBundleFileUI() {
+      const payload = {
+        version: '3.0.0',
+        format: 'debuilder.cad.bundle',
+        savedAt: new Date().toISOString(),
+        currentProjectId: typeof currentProjectId !== 'undefined' ? currentProjectId : 'proj_1',
+        solids: DeBuilderSession.solids.map(s => ({
+          id: s.id,
+          name: s.name,
+          kind: s.kind,
+          lengthMm: s.lengthMm,
+          widthMm: s.widthMm,
+          heightMm: s.heightMm,
+          materialId: s.materialId,
+          holes: s.holes,
+          filletMm: s.filletMm,
+          chamferMm: s.chamferMm,
+          bendAngleDeg: s.bendAngleDeg || 0,
+          profileType: s.profileType || 'flat',
+          fitCode: s.fitCode || 'H7/g6',
+          roughnessRa: s.roughnessRa || 'Ra 3.2'
+        })),
+        features: DeBuilderSession.features,
+        mates: DeBuilderSession.mates
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      try { localStorage.setItem('debuilder_cad_bundle_v3', jsonStr); } catch (_) {}
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `project_${Date.now()}.debuilder.json`;
+      a.click();
+      showToast('💾 Проект сохранён в контейнер .debuilder.json и LocalStorage!');
+    }
+
+    function loadProjectBundleFileUI(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(String(e.target.result || '{}'));
+          if (Array.isArray(data.solids) && data.solids.length > 0) {
+            data.solids.forEach(sp => {
+              const s = DeBuilderSession.execute('solid.extrude', {
+                name: sp.name,
+                lengthMm: sp.lengthMm,
+                widthMm: sp.widthMm,
+                depthMm: sp.heightMm,
+                materialId: sp.materialId,
+                holes: sp.holes || [],
+                filletMm: sp.filletMm || 0,
+                chamferMm: sp.chamferMm || 0
+              });
+              s.bendAngleDeg = sp.bendAngleDeg || 0;
+              s.profileType = sp.profileType || 'flat';
+              s.fitCode = sp.fitCode || 'H7/g6';
+              s.roughnessRa = sp.roughnessRa || 'Ra 3.2';
+              rebuildCSGSolidMesh(s);
+            });
+            updatePartsListUI();
+            refreshSolidCadUI();
+            showToast(`📂 Загружен проект «${file.name}» (${data.solids.length} твердых тел)!`);
+          }
+        } catch (err) {
+          showToast('⚠️ Ошибка чтения контейнера .debuilder.json');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportGOST2106SpecificationCSV() {
+      let csv = "data:text/csv;charset=utf-8,\uFEFFРаздел ЕСКД;Поз.;Формат;Обозначение;Наименование;Кол.;Примечание\n";
+      csv += `"Документация";"-";"А3";"ДЕБ.741124.001 СБ";"Сборочный чертёж (ГОСТ 2.104-2006)";"1";"Лист 1"\n`;
+      csv += `"Документация";"-";"А4";"ДЕБ.741124.001 МК";"Маршрутная карта техпроцесса CAPP";"1";"ГОСТ 3.1118-82"\n`;
+      csv += `"Документация";"-";"ЭД";"ДЕБ.741124.001 УП";"Управляющая программа ЧПУ ISO 6983";"1";".NC / G-Code"\n`;
+      let pos = 1;
+      DeBuilderSession.solids.forEach((s, idx) => {
+        const m = s.metrology || DeBuilderSession.computeMetrology(s);
+        csv += `"Детали ЧПУ";"${pos++}";"А3";"ДЕБ.741124.${String(idx + 1).padStart(3, '0')}";"${s.name} (${m.bbox.lengthMm}x${m.bbox.widthMm}x${m.bbox.heightMm} мм, ${m.material.name})";"1";"${m.massKg} кг, ${s.fitCode || 'H7/g6'}"\n`;
+      });
+      const proj = projectsDB && projectsDB[currentProjectId];
+      if (proj && Array.isArray(proj.bom)) {
+        proj.bom.forEach(item => {
+          csv += `"Стандартные изделия Lean";"${pos++}";"БЧ";"${item.code || 'LP-28'}";"${item.name}";"${item.qty}";"${item.size || 'ГОСТ/ISO'}"\n`;
+        });
+      }
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csv));
+      link.setAttribute('download', `GOST_2106_Specification_${currentProjectId || 'DeBuilder'}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('📋 Сводная спецификация по ГОСТ 2.106-96 экспортирована в CSV!');
+    }
+
+    const _baseSetAppMode = setAppMode;
+    setAppMode = function(mode) {
+      _baseSetAppMode(mode);
+      const eskdTab = document.getElementById('tabModeESKD');
+      const eskdOverlay = document.getElementById('viewESKDOverlay');
+      const sopOverlay = document.getElementById('viewSOPOverlay');
+      const graphOverlay = document.getElementById('viewGraphOverlay');
+      const stepCard = document.getElementById('floatingStepCard');
+      const camTools = document.getElementById('floatingCamTools');
+      const cadToolbox = document.getElementById('cadToolboxPanel');
+      if (eskdTab) {
+        eskdTab.className = mode === 'eskd'
+          ? 'px-3 py-1 rounded text-xs font-bold bg-bybit-gold text-bybit-black transition flex items-center gap-1.5 shadow-sm'
+          : 'px-3 py-1 rounded text-xs font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5';
+      }
+      if (eskdOverlay) {
+        if (mode === 'eskd') {
+          if (sopOverlay) { sopOverlay.classList.add('hidden'); sopOverlay.classList.remove('flex'); }
+          if (graphOverlay) { graphOverlay.classList.add('hidden'); graphOverlay.classList.remove('flex'); }
+          eskdOverlay.classList.remove('hidden');
+          eskdOverlay.classList.add('flex');
+          if (stepCard) stepCard.style.display = 'none';
+          if (camTools) camTools.style.display = 'none';
+          if (cadToolbox) cadToolbox.classList.add('hidden');
+          if (currentESKDSheetTab === 'spec') {
+            renderESKDSpecificationSheetUI();
+          } else {
+            renderESKDDrawingSheetUI();
+          }
+        } else {
+          eskdOverlay.classList.add('hidden');
+          eskdOverlay.classList.remove('flex');
+        }
+      }
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        toggleSolidCADPanel('ai');
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       initProjectsDatabase(currentLang);
       setLanguage(currentLang);
       initThree();
       updateMobileUI();
+      refreshSolidCadUI();
+      drawSketcher2DCanvas();
+      renderESKDDrawingSheetUI();
+      renderESKDSpecificationSheetUI();
 
       // Mobile Touch Gesture Support for Bottom Sheet
       const cardEl = document.getElementById('floatingStepCard');

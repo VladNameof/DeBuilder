@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeBuilder Studio — Векторный Bento-Макет (Figma SVG Reference)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #05070D;
+      color: #F8FAFC;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+    }
+    .header-bar {
+      max-width: 1440px;
+      width: 100%;
+      background: #0E1424;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-info h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .header-info p {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      background: #4F46E5;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #6366F1;
+    }
+    .btn-secondary {
+      background: #1E293B;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #CBD5E1;
+    }
+    .btn-secondary:hover {
+      background: #334155;
+    }
+    .svg-container {
+      max-width: 1440px;
+      width: 100%;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #070A12;
+    }
+    .svg-container img, .svg-container object {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div class="header-info">
+      <h1>📐 DeBuilder — Векторный Bento-Макет (Чистый SVG для Figma)</h1>
+      <p>100% Векторная математическая геометрия (Matlab/CAD подход) • Готов к Drag & Drop в Figma • Без растра и без генеративных багов</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="./assets/debuilder_presentation_bento.svg" download="debuilder_presentation_bento.svg">⬇ Скачать SVG для Figma</a>
+      <a class="btn btn-secondary" href="./index.html">🚀 Открыть DeBuilder 3D</a>
+    </div>
+  </div>
+
+  <div class="svg-container">
+    <object data="./assets/debuilder_presentation_bento.svg" type="image/svg+xml"></object>
+  </div>
+
+</body>
+</html>

@@ -196,6 +196,61 @@ it('projectsDB is explicitly declared to prevent ReferenceError', () => {
 });
 
 // ----------------------------------------------------
+// TEST GROUP 6: STORYTOLD L0-L5 CAD/CAPP & AI ENGINE
+// ----------------------------------------------------
+console.log('\n⚙️  Test Group 6: Storytold L0–L5 CAD/CAPP Studio & AI Bridge');
+
+it('All 5 CAD/CAPP Studio Pillars & Contextual HUD exist in index.html', () => {
+  assert(html.includes('id="solidCadStudioModal"'), 'Missing #solidCadStudioModal');
+  assert(html.includes('id="contextualCadHUD"'), 'Missing #contextualCadHUD');
+  assert(html.includes('id="paneCadBrep"'), 'Missing Pillar 1 #paneCadBrep');
+  assert(html.includes('id="paneCadCapp"'), 'Missing Pillar 2 #paneCadCapp');
+  assert(html.includes('id="paneCadMates"'), 'Missing Pillar 3 #paneCadMates');
+  assert(html.includes('id="paneCadCodecs"'), 'Missing Pillar 4 #paneCadCodecs');
+  assert(html.includes('id="paneCadAI"'), 'Missing Pillar 5 #paneCadAI');
+});
+
+it('Unified Command Session (window.DeBuilderSession) & handlers are integrated', () => {
+  assert(html.includes('window.DeBuilderSession = DeBuilderSession;'), 'Missing window.DeBuilderSession');
+  assert(html.includes('function execCadCommandUI('), 'Missing execCadCommandUI');
+  assert(html.includes('function runAITechnologistPromptUI('), 'Missing runAITechnologistPromptUI');
+  assert(html.includes('function runClashDetectionUI('), 'Missing runClashDetectionUI');
+  assert(html.includes('function exportCAPPRouteSheetCSV('), 'Missing exportCAPPRouteSheetCSV');
+});
+
+it('Comprehensive Modules 1–4 (2D Sketcher OSNAP, CSG Extrude Holes, GOST ESKD Sheet, CAPP 3D Stages & Kinematic Drive) are active', () => {
+  assert(html.includes('id="tabModeESKD"'), 'Missing #tabModeESKD button');
+  assert(html.includes('id="viewESKDOverlay"'), 'Missing #viewESKDOverlay container');
+  assert(html.includes('id="sketcher2DCanvas"'), 'Missing #sketcher2DCanvas');
+  assert(html.includes('function rebuildCSGSolidMesh('), 'Missing rebuildCSGSolidMesh');
+  assert(html.includes('function drawSketcher2DCanvas('), 'Missing drawSketcher2DCanvas');
+  assert(html.includes('function renderESKDDrawingSheetUI('), 'Missing renderESKDDrawingSheetUI');
+  assert(html.includes('function previewCAPPStageIn3D('), 'Missing previewCAPPStageIn3D');
+  assert(html.includes('function onKinematicDriveChangeUI('), 'Missing onKinematicDriveChangeUI');
+});
+
+it('Phase 3 Release Candidate Modules (Sheet Metal K-Factor, CAM G-Code ISO 6983, ISO 286 Tolerances & GOST 2.106 Specification) are active', () => {
+  assert(html.includes('function applySheetMetalBendUI('), 'Missing applySheetMetalBendUI');
+  assert(html.includes('function applyToleranceAndRoughnessUI('), 'Missing applyToleranceAndRoughnessUI');
+  assert(html.includes('function generateAndPreviewCAMGCodeUI('), 'Missing generateAndPreviewCAMGCodeUI');
+  assert(html.includes('function saveProjectBundleFileUI('), 'Missing saveProjectBundleFileUI');
+  assert(html.includes('function exportGOST2106SpecificationCSV('), 'Missing exportGOST2106SpecificationCSV');
+});
+
+it('Phase 3 Release Suite: Interactive GOST 2.106-96 Specification Sheet UI, Sheet Switch Tabs & Vector PDF Print', () => {
+  assert(html.includes('id="btnESKDTabDrawing"'), 'Missing #btnESKDTabDrawing');
+  assert(html.includes('id="btnESKDTabSpec"'), 'Missing #btnESKDTabSpec');
+  assert(html.includes('id="btnESKDPrint"'), 'Missing #btnESKDPrint');
+  assert(html.includes('id="eskdSpecificationSheetContainer"'), 'Missing #eskdSpecificationSheetContainer');
+  assert(html.includes('function setESKDSheetTab('), 'Missing setESKDSheetTab');
+  assert(html.includes('function buildESKDSpecificationSVGMarkup('), 'Missing buildESKDSpecificationSVGMarkup');
+  assert(html.includes('function renderESKDSpecificationSheetUI('), 'Missing renderESKDSpecificationSheetUI');
+  assert(html.includes('function printESKDSheetUI('), 'Missing printESKDSheetUI');
+  assert(html.includes('@media print'), 'Missing @media print style');
+  assert(html.includes('margin: 5mm 5mm 5mm 20mm;'), 'Missing GOST 2.104 binding margin 20mm in print styles');
+});
+
+// ----------------------------------------------------
 // SUMMARY
 // ----------------------------------------------------
 console.log('\n====================================================');
