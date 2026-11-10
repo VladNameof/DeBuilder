@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title id="htmlTitle">Instrukcja montażu kieszeni bocznej na drabinę (kąt 15°) — Lean Pipe Ø28 mm</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js + OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bybit: {
+              black: '#0B0E14',
+              surface: '#12161F',
+              card: '#181C26',
+              border: '#262C3A',
+              gold: '#F7A600',
+              goldHover: '#FFB82E',
+              goldDark: '#B87A00',
+              gray: '#848E9C',
+              lightGray: '#ADB5BD',
+              green: '#0ECB81',
+              red: '#F6465D',
+              blue: '#3888FF'
+            }
+          },
+          screens: { 'xs': '420px' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --app-height: 100dvh; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: #0B0E14;
+      color: #E5E7EB;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      height: 100vh;
+      height: var(--app-height);
+    }
+    #canvas-container { width: 100%; height: 100%; position: relative; }
+    canvas { outline: none; display: block; touch-action: none; }
+
+    .bybit-panel {
+      background: rgba(18, 22, 31, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #262C3A;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .bybit-card { background: #181C26; border: 1px solid #262C3A; }
+    .bybit-btn-gold {
+      background: #F7A600; color: #0B0E14; font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bybit-btn-gold:hover {
+      background: #FFB82E;
+      box-shadow: 0 4px 14px rgba(247, 166, 0, 0.35);
+      transform: translateY(-1px);
+    }
+    .bybit-btn-secondary {
+      background: #181C26; border: 1px solid #262C3A; color: #ADB5BD;
+      transition: all 0.2s ease;
+    }
+    .bybit-btn-secondary:hover { background: #202634; border-color: #384256; color: #FFFFFF; }
+
+    @keyframes bybitSlideUp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-step { animation: bybitSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #0B0E14; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #262C3A; border-radius: 3px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #F7A600; }
+    .active-scale:active { transform: scale(0.96); }
+    .safe-bottom { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="flex flex-col select-none antialiased overflow-hidden">
+
+  <!-- TOP NAVBAR -->
+  <header class="border-b border-bybit-border bg-bybit-surface/95 backdrop-blur z-40 px-2.5 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between shadow-lg flex-shrink-0">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-bybit-black text-xs sm:text-sm shadow-md shadow-bybit-gold/25 tracking-tighter flex-shrink-0">
+        L·P
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 truncate">
+          <span id="headerTitle" class="truncate">Instrukcja montażu kieszeni bocznej na drabinę</span>
+          <span id="headerBadge" class="hidden md:inline-block text-[10px] bg-bybit-gold/15 text-bybit-gold border border-bybit-gold/30 px-2 py-0.5 rounded font-mono font-semibold flex-shrink-0">
+            Ø28 mm • Kąt 15° (łatwe wyjmowanie) • 8× HJ-1 + 4× HJ-2
+          </span>
+        </h1>
+        <p id="headerSubtitle" class="hidden sm:block text-[11px] text-bybit-gray truncate">
+          Kieszeń 490×440×110 mm z pochyleniem 15° w stronę operatora • Odstępy 5 cm • Montaż na 2 poręczach
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 text-xs flex-shrink-0">
+      <!-- Language Selector (PL default | RU | EN) -->
+      <div id="langSelector" class="flex items-center bg-bybit-card rounded-lg p-0.5 border border-bybit-border text-[11px] font-bold shadow-sm">
+        <button data-lang="pl" class="lang-btn px-2 py-1 rounded transition text-bybit-gold bg-bybit-gold/20 active-scale">PL</button>
+        <button data-lang="ru" class="lang-btn px-2 py-1 rounded transition text-bybit-gray hover:text-white active-scale">RU</button>
+        <button data-lang="en" class="lang-btn px-2 py-1 rounded transition text-bybit-gray hover:text-white active-scale">EN</button>
+      </div>
+
+      <button id="btnOpenDrawing" class="px-2.5 py-1.5 rounded-lg bybit-btn-secondary flex items-center gap-1.5 text-xs active-scale" title="Rysunek techniczny / Схема">
+        <span>📐</span>
+        <span id="btnDrawingText" class="hidden md:inline">Szkic 15° i zaciski</span>
+      </button>
+
+      <a href="https://github.com/VladNameof/ladder-shelf-guide" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bybit-btn-secondary flex items-center gap-1.5 text-xs active-scale" title="GitHub Repository">
+        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current text-bybit-gold" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        <span class="hidden lg:inline">GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MOBILE VIEW SWITCHER (< lg) -->
+  <div id="mobileModeBar" class="lg:hidden bg-bybit-surface border-b border-bybit-border px-2 py-1.5 flex gap-1.5 z-30 flex-shrink-0">
+    <button id="btnModeSplit" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 bybit-btn-gold active-scale">
+      <span id="lblModeSplit">📱 Podział</span>
+    </button>
+    <button id="btnMode3D" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1 bg-bybit-card text-bybit-gray hover:text-white active-scale">
+      <span id="lblMode3D">🧊 Model 3D</span>
+    </button>
+    <button id="btnModeSteps" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1 bg-bybit-card text-bybit-gray hover:text-white active-scale">
+      <span id="lblModeSteps">📝 Instrukcja</span>
+    </button>
+  </div>
+
+  <!-- MAIN WORKSPACE GRID -->
+  <main id="mainLayout" class="flex-1 flex flex-col lg:grid lg:grid-cols-12 overflow-hidden relative min-h-0">
+
+    <!-- 3D VIEWPORT (8 cols on desktop) -->
+    <div id="viewport3D" class="lg:col-span-8 bg-bybit-black relative h-[44dvh] lg:h-full flex items-center justify-center overflow-hidden">
+      <div id="canvas-container"></div>
+
+      <!-- Top Floating HUD & Dropdowns -->
+      <div class="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between pointer-events-none z-20 gap-2">
+        <!-- Left HUD Status -->
+        <div class="pointer-events-auto bybit-panel px-2.5 py-1.5 rounded-lg text-xs shadow-xl max-w-[210px] sm:max-w-xs">
+          <div class="font-bold text-white flex items-center gap-1.5 truncate">
+            <span class="w-2 h-2 rounded-full bg-bybit-gold animate-pulse flex-shrink-0"></span>
+            <span id="hudStatus" class="truncate text-[11px] sm:text-xs">Kieszeń pochylona (kąt 15°)</span>
+          </div>
+          <div id="hudRotate" class="hidden md:block text-[10px] text-bybit-gray mt-0.5">
+            • Obrót: <strong>LPM / 1 palec</strong> | Przybliżenie: <strong>kółko / 2 palce</strong>
+          </div>
+        </div>
+
+        <!-- Right Menus: Angle Switcher + Camera Views + Layers/Color -->
+        <div class="pointer-events-auto flex items-center gap-1.5 flex-shrink-0">
+
+          <!-- Interactive Angle Switcher Button (15° vs 0°) -->
+          <button id="btnToggleAngle" class="bybit-panel px-2.5 py-1.5 rounded-lg text-xs font-semibold text-bybit-gold border border-bybit-gold/40 flex items-center gap-1.5 shadow-lg active-scale" title="Przełącz kąt pochylenia (15° ergonomiczny vs 0° pionowy)">
+            <span>📐</span>
+            <span id="lblAngleToggle">Kąt: <strong>15° (Ergo)</strong></span>
+          </button>
+
+          <!-- Camera Presets Dropdown -->
+          <div class="relative">
+            <button id="btnToggleViews" class="bybit-panel px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1 shadow-lg active-scale">
+              <span id="viewsBtnLabel">📐 Widoki</span>
+              <span class="text-[10px] text-bybit-gold">▾</span>
+            </button>
+            <div id="viewsDropdown" class="hidden absolute right-0 top-9 w-60 bybit-panel p-2 rounded-xl text-xs space-y-1 shadow-2xl z-30 border border-bybit-border">
+              <div class="font-bold text-bybit-gold text-[11px] uppercase tracking-wider flex items-center justify-between pb-1 mb-1 border-b border-bybit-border/60">
+                <span id="viewsDropdownTitle">Ujęcia kamery</span>
+                <button id="btnCloseViews" class="text-bybit-gray hover:text-white px-1">✕</button>
+              </div>
+              <button data-cam="iso" class="cam-opt w-full text-left px-2.5 py-1.5 rounded-lg bg-bybit-gold/15 text-bybit-gold font-semibold transition hover:bg-bybit-gold/25">
+                📐 <span id="camIso">Izometria (kieszeń z boku)</span>
+              </button>
+              <button data-cam="ergo" class="cam-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-bybit-card hover:text-white transition">
+                🖐️ <span id="camErgo">Ergonomia sięgania (widok z oczu)</span>
+              </button>
+              <button data-cam="sketchSide" class="cam-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-bybit-card hover:text-white transition">
+                ✏️ <span id="camSide">Profil z boku (kąt 15°)</span>
+              </button>
+              <button data-cam="photo1" class="cam-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-bybit-card hover:text-white transition">
+                👷 <span id="camInside">Widok z podestu operatora</span>
+              </button>
+              <button data-cam="photo2" class="cam-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-bybit-card hover:text-white transition">
+                🗄️ <span id="camOutside">Widok z zewnątrz (front kieszeni)</span>
+              </button>
+              <button data-cam="top" class="cam-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-bybit-card hover:text-white transition">
+                🔽 <span id="camTop">Z góry (odstępy 5 cm)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Layers & Pipe Color Dropdown -->
+          <div class="relative">
+            <button id="btnToggleLayers" class="bybit-panel px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1 shadow-lg active-scale">
+              <span id="layersBtnLabel">⚙️ Warstwy</span>
+              <span class="text-[10px] text-bybit-gold">▾</span>
+            </button>
+            <div id="layersDropdown" class="hidden absolute right-0 top-9 w-60 bybit-panel p-2.5 rounded-xl text-xs space-y-2 shadow-2xl z-30 border border-bybit-border">
+              <div class="font-bold text-bybit-gold text-[11px] uppercase tracking-wider flex items-center justify-between pb-1 border-b border-bybit-border/60">
+                <span id="layersDropdownTitle">Warstwy 3D i kolor</span>
+                <button id="btnCloseLayers" class="text-bybit-gray hover:text-white px-1">✕</button>
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkDims" checked class="accent-bybit-gold rounded">
+                <span id="lblDims" class="text-bybit-gold font-semibold">📏 Wymiary i odstępy 5 cm</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkAngleArc" checked class="accent-bybit-gold rounded">
+                <span id="lblAngleArc" class="text-amber-400 font-semibold">📐 Kąt 15° i wektor sięgania</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkGhost" class="accent-bybit-gold rounded">
+                <span id="lblGhost" class="text-sky-400 font-semibold">👻 Przezroczyste ścianki (wnętrze)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkLadder" checked class="accent-bybit-gold rounded">
+                <span id="lblLadder">🪜 Drabina i podest</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkItems" checked class="accent-bybit-gold rounded">
+                <span id="lblItems">📱 Tablet i narzędzia w kieszeni</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkRack" checked class="accent-bybit-gold rounded">
+                <span id="lblRack">🗄️ Szafa rack + Compute Shelf</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                <input type="checkbox" id="chkScanner" checked class="accent-bybit-gold rounded">
+                <span id="lblScanner">🔦 Uchwyt skanera</span>
+              </label>
+
+              <div class="pt-1.5 border-t border-bybit-border/60">
+                <div id="lblPipeColor" class="text-[10px] text-bybit-gray uppercase font-bold mb-1.5">Kolor rur Ø28 mm:</div>
+                <div class="grid grid-cols-3 gap-1">
+                  <button data-theme="burgundy" class="pipe-color-btn py-1 rounded text-[11px] font-semibold text-white bg-[#82182B] border border-bybit-gold">Bordowy</button>
+                  <button data-theme="black" class="pipe-color-btn py-1 rounded text-[11px] font-medium text-gray-200 bg-[#1c2026] border border-bybit-border">ESD</button>
+                  <button data-theme="chrome" class="pipe-color-btn py-1 rounded text-[11px] font-semibold text-gray-900 bg-[#cbd5e1] border border-transparent">Chrom</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Quick Controls (Explode + Wall X-ray Toggle) -->
+      <div class="absolute bottom-2.5 left-2.5 right-12 sm:right-auto z-20 flex flex-wrap items-center gap-2 pointer-events-none">
+        <div class="pointer-events-auto bybit-panel px-2.5 py-1.5 rounded-lg flex items-center gap-2 text-[11px]">
+          <span id="lblExplode" class="text-bybit-gray whitespace-nowrap">💥 Rozstrzał:</span>
+          <input id="explodedSlider" type="range" min="0" max="100" value="0" class="w-16 sm:w-24 accent-bybit-gold cursor-pointer">
+          <span id="explodedVal" class="font-mono text-bybit-gold w-7 text-right">0%</span>
+        </div>
+        <button id="btnQuickXray" class="pointer-events-auto bybit-panel px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white active-scale">
+          👻 <span id="lblQuickXray">Prześwit ścianek</span>
+        </button>
+      </div>
+
+      <!-- Bottom-Right Camera Zoom / Reset Buttons -->
+      <div class="absolute bottom-2.5 right-2.5 flex flex-col gap-1 z-20">
+        <button id="btnResetCam" class="w-8 h-8 rounded-lg bybit-panel text-slate-200 hover:text-white flex items-center justify-center text-sm shadow-xl active-scale" title="Reset Camera">⟲</button>
+        <button id="btnZoomIn" class="w-8 h-8 rounded-lg bybit-panel text-slate-200 hover:text-white flex items-center justify-center text-base font-bold shadow-xl active-scale">+</button>
+        <button id="btnZoomOut" class="w-8 h-8 rounded-lg bybit-panel text-slate-200 hover:text-white flex items-center justify-center text-base font-bold shadow-xl active-scale">−</button>
+      </div>
+    </div>
+
+    <!-- RIGHT / BOTTOM SIDEBAR (4 cols on desktop) -->
+    <div id="sidebarPanel" class="lg:col-span-4 bg-bybit-surface border-t lg:border-t-0 lg:border-l border-bybit-border flex flex-col flex-1 min-h-0 overflow-hidden">
+
+      <!-- Sidebar Top Tabs -->
+      <div class="p-2 border-b border-bybit-border bg-bybit-surface flex gap-2 flex-shrink-0">
+        <button id="tabStepper" class="flex-1 min-h-[36px] py-1.5 px-2 rounded-lg bybit-btn-gold text-xs font-bold transition active-scale flex items-center justify-center">
+          Etapy montażu (1–5)
+        </button>
+        <button id="tabBOM" class="flex-1 min-h-[36px] py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-bybit-gray hover:text-white font-medium text-xs transition active-scale flex items-center justify-center">
+          📋 Specyfikacja BOM
+        </button>
+      </div>
+
+      <!-- TAB 1: STEP-BY-STEP GUIDE -->
+      <div id="panelStepper" class="flex-1 flex flex-col overflow-y-auto custom-scroll min-h-0">
+        <div class="p-3 border-b border-bybit-border bg-bybit-surface/90 sticky top-0 z-10 backdrop-blur">
+          <div class="flex items-center justify-between mb-2">
+            <span id="stepBadge" class="text-xs font-bold uppercase tracking-wider text-bybit-gold">Gotowy model</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btnOverviewMode" class="hidden text-[11px] px-2 py-0.5 rounded bg-bybit-card hover:bg-slate-800 text-bybit-gold border border-bybit-gold/30 font-semibold transition active-scale">
+                🌟 Cały model
+              </button>
+              <span id="stepCounter" class="text-xs font-mono bg-bybit-card text-slate-200 px-2 py-0.5 rounded border border-bybit-border">Złożony</span>
+            </div>
+          </div>
+          <div class="w-full bg-bybit-card h-1.5 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-bybit-gold h-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+          <div class="grid grid-cols-6 gap-1 mt-2.5">
+            <button data-goto="0" class="goto-pill py-1 rounded text-[11px] font-bold bg-bybit-gold text-bybit-black">★</button>
+            <button data-goto="1" class="goto-pill py-1 rounded text-[11px] font-bold bg-bybit-card text-bybit-gray hover:text-white">1</button>
+            <button data-goto="2" class="goto-pill py-1 rounded text-[11px] font-bold bg-bybit-card text-bybit-gray hover:text-white">2</button>
+            <button data-goto="3" class="goto-pill py-1 rounded text-[11px] font-bold bg-bybit-card text-bybit-gray hover:text-white">3</button>
+            <button data-goto="4" class="goto-pill py-1 rounded text-[11px] font-bold bg-bybit-card text-bybit-gray hover:text-white">4</button>
+            <button data-goto="5" class="goto-pill py-1 rounded text-[11px] font-bold bg-bybit-card text-bybit-gray hover:text-white">5</button>
+          </div>
+        </div>
+
+        <div id="stepContent" class="p-3.5 sm:p-4 flex-1 space-y-3"></div>
+
+        <div id="stepFooterNav" class="p-3 border-t border-bybit-border bg-bybit-surface flex items-center justify-between gap-2 safe-bottom flex-shrink-0">
+          <button id="btnPrev" class="px-3.5 py-2 rounded-lg bybit-btn-secondary font-medium text-xs transition active-scale">← Wstecz</button>
+          <button id="btnNext" class="flex-1 py-2 px-4 rounded-lg bybit-btn-gold text-xs transition shadow-md active-scale">Rozpocznij montaż (Krok 1 z 5) →</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPLETE BOM & CUTTING LIST -->
+      <div id="panelBOM" class="hidden flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4 custom-scroll safe-bottom min-h-0"></div>
+    </div>
+  </main>
+
+  <!-- MODAL: TECHNICAL DRAWING (SZKIC 15°) & HJ-1 / HJ-2 CLAMP SPEC -->
+  <div id="modalDrawing" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 hidden">
+    <div class="bybit-panel w-full max-w-3xl rounded-2xl border border-bybit-border p-4 sm:p-6 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between pb-3 border-b border-bybit-border">
+        <div>
+          <h3 id="modalDrawTitle" class="text-sm sm:text-base font-bold text-white">Rysunek techniczny kieszeni 15° i złączy HJ-1 / HJ-2</h3>
+          <p id="modalDrawSub" class="text-xs text-bybit-gray">Przekrój boczny z kątem 15°, odstępy 5 cm, wektor łatwego sięgania i specyfikacja zacisków</p>
+        </div>
+        <button id="btnCloseDrawing" class="w-8 h-8 rounded-lg bg-bybit-card text-bybit-gray hover:text-white border border-bybit-border flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- SVG 1: Side View with 15° Ergonomic Incline -->
+        <div class="bybit-card rounded-xl p-3">
+          <div id="svgTitleSide" class="text-xs font-bold text-bybit-gold mb-2">1. Przekrój z boku: Kąt pochylenia 15° (łatwe sięganie)</div>
+          <svg viewBox="0 0 340 260" class="w-full h-auto bg-[#0D1119] rounded-lg border border-bybit-border">
+            <!-- Ladder vertical post & rails -->
+            <rect x="70" y="30" width="14" height="215" fill="#CBD5E1" opacity="0.25"/>
+            <!-- Top round rail at Y=0 -->
+            <circle cx="77" cy="50" r="9" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+            <!-- Middle round rail at Y=-440 -->
+            <circle cx="77" cy="195" r="9" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+
+            <!-- Top Standoff 145mm -->
+            <rect x="77" y="45" width="70" height="10" rx="3" fill="#82182B"/>
+            <circle cx="77" cy="50" r="8" fill="#505A67" stroke="#F7A600" stroke-width="1.5"/>
+
+            <!-- Bottom Standoff 30mm -->
+            <rect x="77" y="190" width="22" height="10" rx="3" fill="#82182B"/>
+            <circle cx="77" cy="195" r="8" fill="#505A67" stroke="#F7A600" stroke-width="1.5"/>
+
+            <!-- Angled Pocket Body (15° Incline) -->
+            <!-- Rear inclined pipe (Length ~450mm) -->
+            <line x1="99" y1="195" x2="147" y2="50" stroke="#82182B" stroke-width="10" stroke-linecap="round"/>
+            <!-- Front inclined pipe (Length ~450mm, depth offset 110mm) -->
+            <line x1="162" y1="195" x2="210" y2="50" stroke="#9B1C33" stroke-width="10" stroke-linecap="round"/>
+
+            <!-- Pocket top & bottom depth links (110mm) -->
+            <line x1="147" y1="50" x2="210" y2="50" stroke="#9B1C33" stroke-width="10" stroke-linecap="round"/>
+            <line x1="99" y1="195" x2="162" y2="195" stroke="#9B1C33" stroke-width="10" stroke-linecap="round"/>
+
+            <!-- 4x HJ-2 3D Corner Joints -->
+            <circle cx="210" cy="50" r="8.5" fill="#505A67" stroke="#F7A600" stroke-width="2"/>
+            <circle cx="162" cy="195" r="8.5" fill="#505A67" stroke="#F7A600" stroke-width="2"/>
+
+            <!-- Cushioned Floor -->
+            <line x1="104" y1="190" x2="157" y2="190" stroke="#C47B35" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Tablet inside pocket (tilted at 15°, screen visible, sticking up for grip!) -->
+            <polygon points="122,32 134,32 110,185 98,185" fill="#0EA5E9" stroke="#0284C7" stroke-width="1.5"/>
+            <!-- Orange bumper on top edge -->
+            <rect x="119" y="26" width="17" height="6" rx="2" fill="#F7A600"/>
+
+            <!-- 15° Angle Arc & Annotation -->
+            <line x1="99" y1="195" x2="99" y2="50" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <path d="M 99 110 A 85 85 0 0 1 120 112" fill="none" stroke="#F7A600" stroke-width="2.5"/>
+            <text x="135" y="112" fill="#F7A600" font-size="12" font-weight="bold" font-family="monospace">15°</text>
+
+            <!-- Ergonomic Pull-out Vector Arrow -->
+            <line x1="130" y1="42" x2="155" y2="-5" stroke="#10B981" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <polygon points="155,-5 146,3 151,10" fill="#10B981"/>
+            <text x="195" y="15" fill="#10B981" font-size="10" font-weight="bold" text-anchor="middle">Łatwe wyciąganie</text>
+            <text x="195" y="27" fill="#6EE7B7" font-size="9" text-anchor="middle">(pod naturalnym kątem ręki)</text>
+
+            <!-- Labels -->
+            <text x="40" y="118" fill="#CBD5E1" font-size="10" font-weight="bold" text-anchor="middle">Bok drabiny</text>
+            <text x="40" y="132" fill="#94A3B8" font-size="9" text-anchor="middle">(2 poręcze)</text>
+            <text x="268" y="125" fill="#F7A600" font-size="11" font-weight="bold" text-anchor="middle">Kieszeń 15°</text>
+            <text x="268" y="140" fill="#CBD5E1" font-size="10" font-family="monospace" text-anchor="middle">440 mm wys.</text>
+            <text x="130" y="222" fill="#38BDF8" font-size="10" font-family="monospace" text-anchor="middle">Głęb. 110 mm</text>
+            <text x="110" y="70" fill="#ADB5BD" font-size="8" font-family="monospace">góra 145 mm</text>
+            <text x="108" y="180" fill="#ADB5BD" font-size="8" font-family="monospace">dół 30 mm</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Top Rail Margins (5 cm) + HJ-1/HJ-2 summary -->
+        <div class="bybit-card rounded-xl p-3 flex flex-col justify-between gap-3">
+          <div>
+            <div id="svgTitleTop" class="text-xs font-bold text-bybit-gold mb-2">2. Odstępy 5 cm od końców poręczy (600 mm)</div>
+            <svg viewBox="0 0 320 115" class="w-full h-auto bg-[#0D1119] rounded-lg border border-bybit-border">
+              <rect x="16" y="44" width="20" height="24" fill="#CBD5E1" stroke="#64748B"/>
+              <rect x="284" y="44" width="20" height="24" fill="#CBD5E1" stroke="#64748B"/>
+              <rect x="36" y="50" width="248" height="12" fill="#94A3B8"/>
+              <!-- Scanner holder right -->
+              <rect x="260" y="45" width="22" height="22" rx="3" fill="#18181B" stroke="#F7A600" stroke-width="1"/>
+              <!-- HJ-1 Clamps -->
+              <rect x="60" y="46" width="14" height="20" rx="2" fill="#505A67" stroke="#E2E8F0" stroke-width="1"/>
+              <rect x="82" y="46" width="14" height="20" rx="2" fill="#505A67" stroke="#E2E8F0" stroke-width="1"/>
+              <rect x="224" y="46" width="14" height="20" rx="2" fill="#505A67" stroke="#E2E8F0" stroke-width="1"/>
+              <rect x="246" y="46" width="14" height="20" rx="2" fill="#505A67" stroke="#E2E8F0" stroke-width="1"/>
+              <!-- Pocket top opening tilted towards operator -->
+              <rect x="62" y="16" width="196" height="26" rx="4" fill="none" stroke="#82182B" stroke-width="3"/>
+              <!-- 5 cm marks -->
+              <line x1="36" y1="34" x2="60" y2="34" stroke="#10B981" stroke-width="2"/>
+              <text x="48" y="28" fill="#10B981" font-size="10" font-weight="bold" text-anchor="middle">5 cm</text>
+              <line x1="260" y1="34" x2="284" y2="34" stroke="#10B981" stroke-width="2"/>
+              <text x="272" y="28" fill="#10B981" font-size="10" font-weight="bold" text-anchor="middle">5 cm</text>
+              <text x="160" y="94" fill="#F7A600" font-size="10" font-family="monospace" text-anchor="middle">Szerokość: 490 mm • Kąt 15° do kosza drabiny</text>
+            </svg>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-[#0D1119] border border-bybit-border text-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span id="hjSpecTitle" class="font-bold text-white">🔩 Zaciski z projektu Compute Shelf:</span>
+              <span class="px-2 py-0.5 rounded bg-bybit-gold/20 text-bybit-gold font-mono font-bold">8× HJ-1 + 4× HJ-2</span>
+            </div>
+            <p id="hjSpecDesc" class="text-[11px] text-bybit-gray">
+              • <strong>8× HJ-1 (trójnik T):</strong> obrót na okrągłych poręczach drabiny precyzyjnie ustala kąt 15° bez żadnego gięcia rur.<br>
+              • <strong>4× HJ-2 (narożnik 3D):</strong> łączą przednie narożniki pod kątem 90°×90°×90° — gładkie czoło bez ostrych krawędzi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTILINGUAL DICTIONARY + THREE.JS ENGINE -->
+  <script>
+    // =========================================================================
+    // 1. TRANSLATIONS (PL DEFAULT | RU | EN)
+    // =========================================================================
+    const I18N = {
+      pl: {
+        pageTitle: "Instrukcja montażu kieszeni bocznej na drabinę (kąt 15°) — Lean Pipe Ø28 mm",
+        headerTitle: "Instrukcja montażu kieszeni bocznej na drabinę",
+        headerBadge: "Ø28 mm • Kąt 15° (łatwe wyjmowanie) • 8× HJ-1 + 4× HJ-2",
+        headerSubtitle: "Kieszeń 490×440×110 mm z pochyleniem 15° w stronę operatora • Odstępy 5 cm • Montaż na 2 poręczach",
+        btnDrawingText: "Szkic 15° i zaciski",
+        modeSplit: "📱 Podział",
+        mode3D: "🧊 Model 3D",
+        modeSteps: "📝 Instrukcja",
+        hudStatus: "Kieszeń pochylona (kąt 15°)",
+        hudRotate: "• Obrót: <strong>LPM / 1 palec</strong> | Przybliżenie: <strong>kółko / 2 palce</strong>",
+        viewsBtnLabel: "📐 Widoki",
+        viewsDropdownTitle: "Ujęcia kamery",
+        camIso: "Izometria (kieszeń z boku)",
+        camErgo: "Ergonomia sięgania (widok z oczu)",
+        camSide: "Profil z boku (kąt 15°)",
+        camInside: "Widok z podestu operatora",
+        camOutside: "Widok z zewnątrz (front kieszeni)",
+        camTop: "Z góry (odstępy 5 cm)",
+        layersBtnLabel: "⚙️ Warstwy",
+        layersDropdownTitle: "Warstwy 3D i kolor",
+        lblDims: "📏 Wymiary i odstępy 5 cm",
+        lblAngleArc: "📐 Kąt 15° i wektor sięgania",
+        lblGhost: "👻 Przezroczyste ścianki (wnętrze)",
+        lblLadder: "🪜 Drabina i podest",
+        lblItems: "📱 Tablet i narzędzia w kieszeni",
+        lblRack: "🗄️ Szafa rack + Compute Shelf",
+        lblScanner: "🔦 Uchwyt skanera",
+        lblPipeColor: "Kolor rur Ø28 mm:",
+        pipeColors: ["Bordowy", "ESD", "Chrom"],
+        lblExplode: "💥 Rozstrzał:",
+        lblQuickXray: "Prześwit ścianek",
+        tabStepper: "Etapy montażu (1–5)",
+        tabBOM: "📋 Specyfikacja BOM",
+        stepBadgeIntro: "Gotowy model",
+        stepBadgeStep: "Instrukcja krok po kroku",
+        stepCounterAssembled: "Złożony",
+        stepCounterStep: "Krok {n} z 5",
+        btnOverview: "🌟 Cały model",
+        btnPrev: "← Wstecz",
+        btnStart: "Rozpocznij montaż (Krok 1 z 5) →",
+        btnNext: "Następny krok →",
+        btnFinish: "✓ Zakończ (Cały model)",
+        reqPartsTitle: "Wymagane elementy w tym kroku:",
+        angleToggleText15: "Kąt: <strong>15° (Ergo)</strong>",
+        angleToggleText0: "Kąt: <strong>0° (Pion)</strong>",
+        overview: {
+          title: "Kieszeń robocza z pochyleniem 15° na bok drabiny (Lean Pipe Ø28 mm)",
+          desc: "Zamiast niewygodnej pionowej szczeliny, konstrukcja tworzy <strong>ergonomiczną kieszeń pochyloną pod kątem 15°</strong> w stronę podestu drabiny. Dzięki zróżnicowanej długości wsporników (górny 145 mm, dolny 30 mm) oraz obrotowym zaciskom HJ-1, gardziel kieszeni otwiera się wprost pod dłoń i wzrok technika: <strong>wyciąganie tabletu, podkładki A4 i narzędzi odbywa się jednym płynnym ruchem bez zahaczania dłonią o górną poręcz</strong>. Zachowano odstępy 5 cm od skanera i bezpieczny prześwit do szafy Compute Shelf.",
+          m1Label: "Wymiary i kąt:", m1Val: "490×440×110 mm • 15°",
+          m2Label: "Odstępy boczne:", m2Val: "po 5 cm (lewo i skaner)",
+          m3Label: "Rury Ø28 mm:", m3Val: "10 szt. (3,00 m netto)",
+          m4Label: "Zaciski:", m4Val: "8× HJ-1 + 4× HJ-2",
+          btnBOMCard: "Otwórz kartę cięcia rur i wykaz BOM →",
+          btnSketchCard: "Zobacz rysunek techniczny (przekrój 15°) →"
+        },
+        steps: [
+          {
+            title: "Montaż pionowych słupków bazowych na poręczach (X = ±195 mm)",
+            desc: "Odmierz po 5 cm (50 mm) od tylnego słupka kwadratowego i uchwytu skanera. Zamocuj 2 pionowe rury bazowe (420 mm) do górnej oraz środkowej okrągłej poręczy drabiny za pomocą 4 zacisków HJ-1. Tworzy to stabilną bazę i wyznacza oś montażową.",
+            parts: ["2 szt. × 420 mm (słupki bazowe)", "4 szt. zacisków HJ-1 + śruby M6"]
+          },
+          {
+            title: "Montaż wsporników o zróżnicowanej długości (Kąt 15°)",
+            desc: "Na zewnątrz słupków bazowych (X = ±240 mm) zamontuj wsporniki wyjścia: na górnej poręczy 2 rury po 145 mm, a na środkowej poręczy 2 rury po 30 mm (4× HJ-1). Dzięki obrotowi zacisków HJ-1 na okrągłych poręczach drabiny różnica 115 mm automatycznie tworzy idealny kąt pochylenia 15° w stronę operatora.",
+            parts: ["2 szt. × 145 mm (górne wsporniki)", "2 szt. × 30 mm (dolne wsporniki)", "4 szt. zacisków HJ-1"]
+          },
+          {
+            title: "Montaż pochylonej ramy przedniej na narożnikach 3D (HJ-2)",
+            desc: "Połącz 2 pochylone rury pionowe (450 mm pod kątem 15°) i 2 belki poziome (460 mm) z końcami wsporników za pomocą 4 przestrzennych złączy HJ-2 (po 2 śruby M6 w rowkach). Przednia krawędź jest całkowicie gładka i nie zaczepia o przewody serwerowe.",
+            parts: ["2 szt. × 450 mm (słupki przednie 15°)", "2 szt. × 460 mm (belki przednie)", "4 szt. zacisków narożnych HJ-2"]
+          },
+          {
+            title: "Montaż ścianek z ergonomicznym dostępem i wygłuszonego dna",
+            desc: "Przykręć wkrętami 4,2×25 mm ścianki z PCW/sklejki 8 mm: tylną (490×450 mm), przednią (490×400 mm z obniżoną krawędzią dla łatwego chwytu), 2 boki trapezowe (110×450 mm) oraz dno (480×110×12 mm) wyłożone matą amortyzującą.",
+            parts: ["Ścianka tylna 490×450×8 mm (1 szt.)", "Ścianka przednia 490×400×8 mm (1 szt.)", "Ścianki boczne 110×450×8 mm (2 szt.)", "Dno 480×110×12 mm + mata piankowa"]
+          },
+          {
+            title: "Błyskawiczne wyjmowanie tabletu i narzędzi (Kąt 15°)",
+            desc: "Kieszeń jest gotowa! Pochylenie 15° sprawia, że tablet w pancernym etui i podkładka A4 opierają się stabilnie o tylną ściankę, a ich górne krawędzie wystają ponad przedni rant. Wyciągasz je jedną ręką pod naturalnym kątem przedramienia — bez zawadzania o poręcz!",
+            parts: ["Pancerny tablet i podkładka A4", "Gotowa kieszeń pochylona 15° na drabinie"]
+          }
+        ],
+        dims: {
+          depth: ["110 mm", "głębokość kieszeni"],
+          width: ["490 mm", "szerokość kieszeni"],
+          height: ["440 mm", "wysokość poręczy"],
+          angle: ["15°", "kąt pochylenia kieszeni"],
+          left5: ["5 cm (50 mm)", "odstęp z lewej"],
+          right5: ["5 cm (50 mm)", "strefa skanera"]
+        },
+        bom: {
+          title: "Karta cięcia rur i wykaz materiałów (BOM)",
+          sub: "Pochylenie 15° uzyskiwane w 100% z typowych rur Ø28 mm i zacisków HJ-1 / HJ-2 z projektu Compute Shelf.",
+          sec1: "1. Karta cięcia rur Lean Pipe Ø28 mm",
+          badge1: "10 odcinków • 3,00 m netto",
+          colPart: "Element", colLen: "Długość", colQty: "Ilość",
+          pipes: [
+            { n: "Słupki bazowe tylne (pionowe, X = ±195 mm)*", l: "420 mm", q: "2 szt." },
+            { n: "Słupki przednie ramy (pochylone pod kątem 15°)", l: "450 mm", q: "2 szt." },
+            { n: "Górne wsporniki dystansowe (górna poręcz)", l: "145 mm", q: "2 szt." },
+            { n: "Dolne wsporniki dystansowe (środkowa poręcz)", l: "30 mm", q: "2 szt." },
+            { n: "Belki poziome przednie (góra + dół)", l: "460 mm", q: "2 szt." }
+          ],
+          note: "* Przed cięciem słupków zmierz dokładny rozstaw osiowy między górną a środkową poręczą Twojej drabiny (~420–440 mm).",
+          totalLabel: "Całkowita długość rur netto:",
+          totalVal: "3,00 m (2 970 mm)",
+          orderTip: "💡 <strong>Zakup rur:</strong> wystarczą <strong>2 standardowe odcinki po 2,0 m</strong> (lub 1 laska 3,0 m + naddatek na rzaz piły).",
+          sec2: "2. Zaciski HJ-1 / HJ-2 i panele kieszeni",
+          items: [
+            { n: "Zacisk teowy HJ-1 (1 śruba M6)", q: "8 szt.", d: "4× na słupki bazowe + 4× na wsporniki do poręczy (płynny obrót kąta 15°)." },
+            { n: "Zacisk narożny 3D HJ-2 (2 śruby M6)", q: "4 szt.", d: "4 przednie narożniki kieszeni 90°×90°×90° (jak w stacji Compute Shelf)." },
+            { n: "Panele kieszeni (PCW spienione / sklejka 8–12 mm)", q: "5 szt.", d: "Tył 490×450 (1×), Przód 490×400 (1×), Boki 110×450 (2×), Dno 480×110×12 mm (1×) + pianka amortyzująca." },
+            { n: "Wkręty samowiercące z podkładką 4,2 × 25 mm", q: "16 szt.", d: "Mocowanie paneli bezpośrednio do rur Lean Pipe." }
+          ],
+          sec3: "3. Wymagane narzędzia",
+          tools: [
+            "Klucz imbusowy 5 mm (16 śrub M6 w zaciskach HJ-1 i HJ-2, 10 N·m)",
+            "Wkrętarka z bitem PH2 (przykręcenie ścianek kieszeni)",
+            "Obcinak krążkowy do rur Ø28 mm + gratownik",
+            "Miarka zwijana 3 m i marker"
+          ]
+        },
+        modal: {
+          title: "Rysunek techniczny kieszeni 15° i złączy HJ-1 / HJ-2",
+          sub: "Przekrój boczny z kątem 15°, odstępy 5 cm, wektor łatwego sięgania i specyfikacja zacisków",
+          side: "1. Przekrój z boku: Kąt pochylenia 15° (łatwe sięganie)",
+          top: "2. Odstępy 5 cm od końców poręczy (600 mm)",
+          hjTitle: "🔩 Zaciski z projektu Compute Shelf:",
+          hjDesc: "• <strong>8× HJ-1 (trójnik T):</strong> obrót na okrągłych poręczach drabiny precyzyjnie ustala kąt 15° bez żadnego gięcia rur.<br>• <strong>4× HJ-2 (narożnik 3D):</strong> łączą przednie narożniki pod kątem 90°×90°×90° — gładkie czoło bez ostrych krawędzi."
+        }
+      },
+
+      ru: {
+        pageTitle: "Карман на бок лестницы с наклоном 15° — 3D Инструкция (Lean Pipe Ø28 мм)",
+        headerTitle: "Карман на боковое ограждение лестницы",
+        headerBadge: "Ø28 мм • Угол 15° (легко доставать) • 8× HJ-1 + 4× HJ-2",
+        headerSubtitle: "Карман 490×440×110 мм с наклоном 15° к оператору • Отступы по 5 см • Крепление на 2 поручня",
+        btnDrawingText: "Схема 15° и зажимы",
+        modeSplit: "📱 50/50",
+        mode3D: "🧊 3D Модель",
+        modeSteps: "📝 Инструкция",
+        hudStatus: "Карман с наклоном (угол 15°)",
+        hudRotate: "• Вращение: <strong>ЛКМ / 1 палец</strong> | Зум: <strong>колесо / 2 пальца</strong>",
+        viewsBtnLabel: "📐 Виды",
+        viewsDropdownTitle: "Ракурсы камеры",
+        camIso: "Изометрия (карман сбоку)",
+        camErgo: "Эргономика извлечения (вид из глаз)",
+        camSide: "Профиль сбоку (угол 15°)",
+        camInside: "Вид с площадки оператора",
+        camOutside: "Вид снаружи (лицо кармана)",
+        camTop: "Сверху (отступы 5 см)",
+        layersBtnLabel: "⚙️ Слои",
+        layersDropdownTitle: "Слои 3D и цвет труб",
+        lblDims: "📏 Размеры и отступы 5 см",
+        lblAngleArc: "📐 Угол 15° и линия извлечения",
+        lblGhost: "👻 Прозрачные стенки (внутрь)",
+        lblLadder: "🪜 Лестница и площадка",
+        lblItems: "📱 Планшет и инструмент внутри",
+        lblRack: "🗄️ Стойка + Compute Shelf",
+        lblScanner: "🔦 Держатель сканера",
+        lblPipeColor: "Цвет труб Ø28 мм:",
+        pipeColors: ["Бордо", "ESD", "Хром"],
+        lblExplode: "💥 Взрыв:",
+        lblQuickXray: "Просветить стенки",
+        tabStepper: "Этапы сборки (1–5)",
+        tabBOM: "📋 Спецификация BOM",
+        stepBadgeIntro: "Готовая модель",
+        stepBadgeStep: "Пошаговая сборка",
+        stepCounterAssembled: "В сборе",
+        stepCounterStep: "Шаг {n} из 5",
+        btnOverview: "🌟 Вся модель",
+        btnPrev: "← Назад",
+        btnStart: "Начать сборку (Шаг 1 из 5) →",
+        btnNext: "Следующий шаг →",
+        btnFinish: "✓ Завершить (Вся модель)",
+        reqPartsTitle: "Детали на этом шаге:",
+        angleToggleText15: "Угол: <strong>15° (Эрго)</strong>",
+        angleToggleText0: "Угол: <strong>0° (Прямо)</strong>",
+        overview: {
+          title: "Рабочий карман с эргономичным наклоном 15° на боковину лестницы",
+          desc: "Вместо неудобного вертикального колодца карман выполнен с <strong>эргономичным наклоном 15° наружу/к оператору</strong>. Благодаря разной длине распорок (верхняя 145 мм, нижняя 30 мм) и повороту хомутов HJ-1 на круглых поручнях лестницы, зев кармана открыт прямо навстречу руке и взгляду: <strong>планшет, документация А4 и инструмент достаются одним легким движением без задевания верхнего поручня</strong>. Сохранены отступы по 5 см от сканера и безопасный габарит у стойки Compute Shelf.",
+          m1Label: "Габариты и наклон:", m1Val: "490×440×110 мм • 15°",
+          m2Label: "Отступы с боков:", m2Val: "по 5 см (лево и сканер)",
+          m3Label: "Трубы Ø28 мм:", m3Val: "10 шт. (3.00 м нетто)",
+          m4Label: "Зажимы:", m4Val: "8× HJ-1 + 4× HJ-2",
+          btnBOMCard: "Открыть карту нарезки и BOM →",
+          btnSketchCard: "Открыть схему (профиль 15°) →"
+        },
+        steps: [
+          {
+            title: "Монтаж задних базовых стоек на поручни лестницы (X = ±195 мм)",
+            desc: "Отступите по 5 см от задней стойки и сканера. Закрепите 2 вертикальные трубы (420 мм) между верхним и средним круглыми поручнями 4 Т-зажимами HJ-1. Они создают жесткую основу и задают монтажную базу.",
+            parts: ["2 шт. × 420 мм (базовые стойки)", "4 шт. зажимов HJ-1 + болты М6"]
+          },
+          {
+            title: "Монтаж разновысоких распорок выноса (угол наклона 15°)",
+            desc: "Установите распорки разной длины: 2 верхние по 145 мм на верхнем поручне и 2 нижние по 30 мм на среднем поручне (4× HJ-1). Круглая форма поручней позволяет хомутам HJ-1 свободно повернуться, формируя идеальный угол 15° к площадке без сложной гибки труб.",
+            parts: ["2 шт. × 145 мм (верхние распорки)", "2 шт. × 30 мм (нижние распорки)", "4 шт. зажимов HJ-1"]
+          },
+          {
+            title: "Сборка наклонного каркаса на 3D-углах HJ-2",
+            desc: "Соедините 2 наклонные стойки (450 мм под углом 15°) и 2 передние перекладины (460 мм) с концами распорок при помощи 4 угловых 3D-зажимов HJ-2 (по 2 болта М6). Все передние углы получаются гладкими и безопасными для кабелей.",
+            parts: ["2 шт. × 450 мм (стойки под углом 15°)", "2 шт. × 460 мм (передние перекладины)", "4 шт. зажимов HJ-2"]
+          },
+          {
+            title: "Обшивка стенками с пониженным бортом и установка дна",
+            desc: "Прикрутите саморезами 4.2×25 мм листы 8 мм: задний (490×450 мм), передний (490×400 мм с заниженным эргономичным краем для мгновенного захвата планшета), 2 трапециевидных боковины (110×450 мм) и дно (480×110×12 мм) с мягким ковриком.",
+            parts: ["Стенка задняя 490×450×8 мм (1 шт.)", "Стенка передняя 490×400×8 мм (1 шт.)", "Боковины 110×450×8 мм (2 шт.)", "Дно 480×110×12 мм + мягкий вкладыш"]
+          },
+          {
+            title: "Удобное извлечение планшета и инструмента под углом 15°",
+            desc: "Карман готов! Благодаря наклону 15° планшет в защитном чехле и папка А4 надежно опираются на наклонную спинку, а их верхний край выступает над передним бортом. Предметы вынимаются одной рукой по естественной траектории движения руки!",
+            parts: ["Планшет, папка А4 и инструмент", "Готовый карман с наклоном 15° на лестнице"]
+          }
+        ],
+        dims: {
+          depth: ["110 мм", "глубина кармана"],
+          width: ["490 мм", "ширина кармана"],
+          height: ["440 мм", "высота поручней"],
+          angle: ["15°", "угол наклона кармана"],
+          left5: ["5 см (50 мм)", "отступ слева"],
+          right5: ["5 см (50 мм)", "зона сканера"]
+        },
+        bom: {
+          title: "Карта нарезки труб и комплектация (BOM)",
+          sub: "Наклон 15° собирается из стандартных труб Ø28 мм и зажимов HJ-1 / HJ-2 от фикстуры Compute Shelf.",
+          sec1: "1. Нарезка труб Lean Pipe Ø28 мм",
+          badge1: "10 деталей • 3.00 м нетто",
+          colPart: "Деталь", colLen: "Длина", colQty: "Кол-во",
+          pipes: [
+            { n: "Базовые вертикальные стойки (X = ±195 мм)*", l: "420 мм", q: "2 шт." },
+            { n: "Стойки передние (наклон 15°)", l: "450 мм", q: "2 шт." },
+            { n: "Верхние распорки выноса (верхний поручень)", l: "145 мм", q: "2 шт." },
+            { n: "Нижние распорки выноса (средний поручень)", l: "30 мм", q: "2 шт." },
+            { n: "Перекладины передние (верх + низ)", l: "460 мм", q: "2 шт." }
+          ],
+          note: "* Перед резкой стоек измерьте точный просвет между верхним и средним поручнями вашей лестницы (~420–440 мм).",
+          totalLabel: "Суммарный метраж труб нетто:",
+          totalVal: "3.00 м (2 970 мм)",
+          orderTip: "💡 <strong>Закупка:</strong> достаточно <strong>2 стандартных отрезков по 2.0 м</strong> (или 1 хлыста 3.0 м с учетом распила).",
+          sec2: "2. Зажимы HJ-1 / HJ-2 и стенки кармана",
+          items: [
+            { n: "Зажим Т-образный HJ-1 (1 болт М6)", q: "8 шт.", d: "4× на базовые стойки + 4× на распорки к поручням (поворот на угол 15°)." },
+            { n: "Зажим 3D-угловой HJ-2 (2 болта М6)", q: "4 шт.", d: "4 передних угла кармана 90°×90°×90° (те же, что на фикстуре Compute Shelf)." },
+            { n: "Стенки и дно (ПВХ / фанера 8–12 мм)", q: "5 дет.", d: "Зад 490×450 (1×), Перед 490×400 (1×), Бока 110×450 (2×), Дно 480×110×12 мм (1×) + мягкий вкладыш." },
+            { n: "Саморезы с прессшайбой 4.2 × 25 мм", q: "16 шт.", d: "Крепление обшивки кармана непосредственно к трубам Lean Pipe." }
+          ],
+          sec3: "3. Инструмент",
+          tools: [
+            "Шестигранный ключ 5 мм (16 болтов М6 в зажимах HJ-1 и HJ-2, 10 Н·м)",
+            "Шуруповерт с битой PH2 (прикручивание стенок)",
+            "Труборез для труб Ø28 мм + гратосниматель",
+            "Рулетка 3 м и маркер"
+          ]
+        },
+        modal: {
+          title: "Техническая схема кармана 15° и узлов HJ-1 / HJ-2",
+          sub: "Профиль сбоку с углом 15°, отступы 5 см, вектор удобного извлечения и зажимы",
+          side: "1. Вид сбоку: Угол наклона 15° (легко доставать)",
+          top: "2. Отступы по 5 см от краев поручня (600 мм)",
+          hjTitle: "🔩 Зажимы из проекта Compute Shelf:",
+          hjDesc: "• <strong>8× HJ-1 (Т-стык):</strong> поворот на круглых поручнях лестницы точно задает угол 15° без гибки труб.<br>• <strong>4× HJ-2 (3D-угол):</strong> формируют 4 передних угла 90°×90°×90° с гладким безопасным профилем."
+        }
+      },
+
+      en: {
+        pageTitle: "15° Tilted Ladder Side Pocket Guide — Lean Pipe Ø28 mm",
+        headerTitle: "15° Tilted Ladder Side Pocket — 3D Guide",
+        headerBadge: "Ø28 mm • 15° Ergonomic Tilt • 8× HJ-1 + 4× HJ-2",
+        headerSubtitle: "490×440×110 mm Pocket with 15° Tilt toward Operator • 5 cm Margins • Dual-Rail Mount",
+        btnDrawingText: "15° Blueprint & Clamps",
+        modeSplit: "📱 Split",
+        mode3D: "🧊 3D Model",
+        modeSteps: "📝 Guide",
+        hudStatus: "15° Tilted Pocket (Easy Reach)",
+        hudRotate: "• Orbit: <strong>LMB / 1 finger</strong> | Zoom: <strong>wheel / pinch</strong>",
+        viewsBtnLabel: "📐 Views",
+        viewsDropdownTitle: "Camera Presets",
+        camIso: "Isometric Side Pocket",
+        camErgo: "Reach Ergonomics (Operator POV)",
+        camSide: "Side Profile (15° Incline)",
+        camInside: "Platform Operator POV",
+        camOutside: "Outside Front Face POV",
+        camTop: "Top View (5 cm Margins)",
+        layersBtnLabel: "⚙️ Layers",
+        layersDropdownTitle: "3D Layers & Finish",
+        lblDims: "📏 Dimensions & 5 cm Margins",
+        lblAngleArc: "📐 15° Angle & Extraction Path",
+        lblGhost: "👻 Transparent Walls (X-Ray)",
+        lblLadder: "🪜 Ladder & Platform",
+        lblItems: "📱 Tablet & Tools Inside",
+        lblRack: "🗄️ Server Rack + Compute Shelf",
+        lblScanner: "🔦 Scanner Mount",
+        lblPipeColor: "Ø28 mm Pipe Finish:",
+        pipeColors: ["Burgundy", "ESD", "Chrome"],
+        lblExplode: "💥 Explode:",
+        lblQuickXray: "X-Ray Walls",
+        tabStepper: "Assembly Steps (1–5)",
+        tabBOM: "📋 BOM & Cut List",
+        stepBadgeIntro: "Complete Assembly",
+        stepBadgeStep: "Step-by-Step Guide",
+        stepCounterAssembled: "Assembled",
+        stepCounterStep: "Step {n} of 5",
+        btnOverview: "🌟 Full Model",
+        btnPrev: "← Back",
+        btnStart: "Start Assembly (Step 1 of 5) →",
+        btnNext: "Next Step →",
+        btnFinish: "✓ Finish (Full Model)",
+        reqPartsTitle: "Components for this step:",
+        angleToggleText15: "Angle: <strong>15° (Ergo)</strong>",
+        angleToggleText0: "Angle: <strong>0° (Vertical)</strong>",
+        overview: {
+          title: "15° Ergonomic Tilted Ladder Pocket (Lean Pipe Ø28 mm)",
+          desc: "Instead of an awkward vertical slot, the assembly forms an <strong>ergonomic 15° outward-tilted pocket</strong> facing the technician on the platform. Differential standoffs (145 mm top, 30 mm bottom) swiveling freely on the ladder's round rails angle the mouth right toward the operator's eye-line and natural arm trajectory: <strong>retrieving the rugged tablet, A4 clipboard, and hand tools is effortless with one hand, never scraping the top rail</strong>. Preserves 5 cm scanner margin and safe clearance to Compute Shelf.",
+          m1Label: "Pocket & Angle:", m1Val: "490×440×110 mm • 15°",
+          m2Label: "Side Margins:", m2Val: "5 cm left & scanner side",
+          m3Label: "Ø28 mm Pipes:", m3Val: "10 pcs (3.00 m net)",
+          m4Label: "Clamps:", m4Val: "8× HJ-1 + 4× HJ-2",
+          btnBOMCard: "Open Pipe Cut List & BOM →",
+          btnSketchCard: "View Technical Blueprint (15° Incline) →"
+        },
+        steps: [
+          {
+            title: "Mount Rear Vertical Base Posts onto Ladder Rails (X = ±195 mm)",
+            desc: "Leave 5 cm (50 mm) margins from the rear post and front scanner mount. Clamp 2 vertical base pipes (420 mm) across the top and middle round ladder rails using 4× HJ-1 T-clamps.",
+            parts: ["2 pcs × 420 mm (base vertical posts)", "4 pcs HJ-1 clamps + M6 bolts"]
+          },
+          {
+            title: "Install Differential Standoffs (Setting 15° Ergonomic Tilt)",
+            desc: "Outside the base posts (X = ±240 mm), clamp 2 top standoffs (145 mm) to the top rail and 2 bottom standoffs (30 mm) to the middle rail (4× HJ-1). Because the rails are round, the clamps swivel smoothly, effortlessly setting the exact 15° tilt without pipe bending.",
+            parts: ["2 pcs × 145 mm (top standoffs)", "2 pcs × 30 mm (bottom standoffs)", "4 pcs HJ-1 clamps"]
+          },
+          {
+            title: "Assemble 15° Inclined Front Frame with 4× HJ-2 3D Corner Clamps",
+            desc: "Join 2 inclined vertical pipes (450 mm at 15°) and 2 horizontal bars (460 mm) to the standoff tips using 4× HJ-2 3D corner joints. Creates a snag-free front frame that won't catch server cables.",
+            parts: ["2 pcs × 450 mm (15° inclined verticals)", "2 pcs × 460 mm (front horizontals)", "4 pcs HJ-2 3D corners"]
+          },
+          {
+            title: "Attach Enclosure Walls with Lowered Front Lip & Cushioned Bottom",
+            desc: "Fasten 8 mm PVC/plywood panels: back (490×450 mm), front (490×400 mm with lowered front lip for easy finger access), 2 trapezoidal side walls (110×450 mm), and cushioned floor (480×110×12 mm).",
+            parts: ["Back wall 490×450×8 mm (1 pc)", "Front wall 490×400×8 mm (1 pc)", "Side walls 110×450×8 mm (2 pcs)", "Bottom 480×110×12 mm + rubber pad"]
+          },
+          {
+            title: "Effortless Retrieval of Tablet & Tools (15° Incline)",
+            desc: "The 15° pocket is ready! Rugged tablet and A4 clipboard rest securely against the inclined back wall with top rims sticking out for an instant grip. Pulling items out follows your arm's natural motion with zero friction!",
+            parts: ["Rugged tablet, A4 clipboard & tools", "Completed 15° tilted ladder pocket"]
+          }
+        ],
+        dims: {
+          depth: ["110 mm", "pocket depth"],
+          width: ["490 mm", "pocket width"],
+          height: ["440 mm", "rail height"],
+          angle: ["15°", "pocket tilt angle"],
+          left5: ["5 cm (50 mm)", "left margin"],
+          right5: ["5 cm (50 mm)", "scanner zone"]
+        },
+        bom: {
+          title: "Pipe Cutting Chart & Bill of Materials (BOM)",
+          sub: "15° tilt created entirely with standard Ø28 mm Lean Pipes and HJ-1 / HJ-2 clamps from Compute Shelf.",
+          sec1: "1. Lean Pipe Ø28 mm Cut List",
+          badge1: "10 cuts • 3.00 m net",
+          colPart: "Component", colLen: "Length", colQty: "Qty",
+          pipes: [
+            { n: "Rear vertical base posts (X = ±195 mm)*", l: "420 mm", q: "2 pcs" },
+            { n: "Front vertical posts (tilted at 15°)", l: "450 mm", q: "2 pcs" },
+            { n: "Top depth standoffs (top rail)", l: "145 mm", q: "2 pcs" },
+            { n: "Bottom depth standoffs (middle rail)", l: "30 mm", q: "2 pcs" },
+            { n: "Front horizontal bars (top + bottom)", l: "460 mm", q: "2 pcs" }
+          ],
+          note: "* Measure exact spacing between top and middle round rails on your ladder (~420–440 mm) before cutting.",
+          totalLabel: "Total net pipe length:",
+          totalVal: "3.00 m (2 970 mm)",
+          orderTip: "💡 <strong>Stock:</strong> <strong>2× 2.0 m pipes</strong> (or 1× 3.0 m pipe + kerf allowance).",
+          sec2: "2. Clamps & Enclosure Panels",
+          items: [
+            { n: "HJ-1 T-Clamp (1× M6 bolt)", q: "8 pcs", d: "4× on base posts + 4× on standoffs to rails (swivel locks 15° tilt)." },
+            { n: "HJ-2 3D Corner Clamp (2× M6 bolts)", q: "4 pcs", d: "4 front 90°×90°×90° pocket corners (same as Compute Shelf)." },
+            { n: "Pocket Panels (8–12 mm PVC / Plywood)", q: "5 pcs", d: "Back 490×450 (1×), Front 490×400 (1×), Sides 110×450 (2×), Floor 480×110×12 mm (1×) + foam pad." },
+            { n: "4.2 × 25 mm Self-Drilling Screws", q: "16 pcs", d: "Secures enclosure panels directly to Lean Pipe frame." }
+          ],
+          sec3: "3. Required Tools",
+          tools: [
+            "5 mm Hex Allen key (16× M6 bolts in HJ-1 & HJ-2, 10 N·m)",
+            "Cordless drill/driver with PH2 bit",
+            "Ø28 mm rotary pipe cutter + deburring tool",
+            "3 m tape measure & marker"
+          ]
+        },
+        modal: {
+          title: "Technical Blueprint: 15° Tilt & HJ-1 / HJ-2 Clamps",
+          sub: "Side profile with 15° incline, 5 cm margins, easy pull-out vector and clamp specs",
+          side: "1. Side Profile: 15° Tilt Angle (Easy Reach)",
+          top: "2. 5 cm Side Rail Margins (600 mm Span)",
+          hjTitle: "🔩 Compute Shelf Fixture Clamps:",
+          hjDesc: "• <strong>8× HJ-1 (T-joint):</strong> swivels smoothly on round rails to establish the 15° tilt without bending pipes.<br>• <strong>4× HJ-2 (3D corner):</strong> connect 4 front corners under 90°×90°×90° with a snag-free profile."
+        }
+      }
+    };
+
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let currentLang = (urlLang && I18N[urlLang]) ? urlLang : 'pl';
+    let currentStep = 0; // 0 = Full Pocket Overview
+    let currentAngleDeg = 15; // 15 = Ergonomic Incline (default), 0 = Vertical comparison
+
+    // =========================================================================
+    // 2. THREE.JS SCENE SETUP (1 unit = 1 mm)
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0B0E14);
+
+    const camera = new THREE.PerspectiveCamera(42, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 5, 8000);
+    camera.position.set(-740, 390, 890);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.target.set(0, -180, 50);
+    controls.maxPolarAngle = Math.PI * 0.65;
+    controls.minDistance = 240;
+    controls.maxDistance = 3200;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x1e293b, 0.85));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    mainLight.position.set(-500, 1200, 900);
+    mainLight.castShadow = true;
+    mainLight.shadow.mapSize.set(2048, 2048);
+    mainLight.shadow.camera.near = 100; mainLight.shadow.camera.far = 3500;
+    mainLight.shadow.camera.left = -1200; mainLight.shadow.camera.right = 1200;
+    mainLight.shadow.camera.top = 1200; mainLight.shadow.camera.bottom = -1200;
+    mainLight.shadow.bias = -0.0005;
+    scene.add(mainLight);
+
+    const rimGold = new THREE.DirectionalLight(0xF7A600, 0.50);
+    rimGold.position.set(700, 350, -700);
+    scene.add(rimGold);
+
+    const rimCool = new THREE.DirectionalLight(0x93c5fd, 0.70);
+    rimCool.position.set(600, 500, 750);
+    scene.add(rimCool);
+
+    const grid = new THREE.GridHelper(3200, 32, 0x334155, 0x161B26);
+    grid.position.y = -1100;
+    scene.add(grid);
+
+    // =========================================================================
+    // 3. PBR MATERIALS
+    // =========================================================================
+    const pipePrimaryMat = new THREE.MeshStandardMaterial({ color: 0x82182B, metalness: 0.38, roughness: 0.26 });
+    const pipeBraceMat   = new THREE.MeshStandardMaterial({ color: 0x9B1C33, metalness: 0.40, roughness: 0.24 });
+    const clampMetalMat  = new THREE.MeshStandardMaterial({ color: 0x505A67, metalness: 0.84, roughness: 0.32 });
+    const clampBoltMat   = new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.88, roughness: 0.22 });
+    const slotDepthMat   = new THREE.MeshStandardMaterial({ color: 0x262C36, metalness: 0.75, roughness: 0.45 });
+
+    const pocketWallMat  = new THREE.MeshStandardMaterial({
+      color: 0x263040, roughness: 0.52, metalness: 0.14, transparent: true, opacity: 1.0
+    });
+    const pocketSideMat  = new THREE.MeshStandardMaterial({
+      color: 0x334155, roughness: 0.48, metalness: 0.18, transparent: true, opacity: 1.0
+    });
+    const pocketFloorMat = new THREE.MeshStandardMaterial({ color: 0xC47B35, roughness: 0.58, metalness: 0.04 });
+    const rubberMat      = new THREE.MeshStandardMaterial({ color: 0x181E27, roughness: 0.85, metalness: 0.05 });
+
+    const ladderPaintMat = new THREE.MeshStandardMaterial({ color: 0xD4D9DF, metalness: 0.28, roughness: 0.42 });
+    const ladderDarkMat  = new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.65, roughness: 0.38 });
+
+    // =========================================================================
+    // 4. PIPE, HJ-1 (T-CLAMP) & HJ-2 (3D CORNER) GENERATORS
+    // =========================================================================
+    const R_pipe = 14;
+
+    function createPipe(p1, p2, mat = pipePrimaryMat, radius = R_pipe) {
+      const v = new THREE.Vector3().subVectors(p2, p1);
+      const len = v.length();
+      if (len < 0.1) return new THREE.Group();
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 28), mat);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      mesh.position.copy(p1).addScaledVector(v, 0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize());
+      return mesh;
+    }
+
+    function createHJ1(pos, throughDir, buttDir) {
+      const g = new THREE.Group();
+      g.position.copy(pos);
+      const vT = throughDir.clone().normalize();
+      const vB = buttDir.clone().normalize();
+      let vN = new THREE.Vector3().crossVectors(vT, vB);
+      if (vN.lengthSq() < 0.001) vN = new THREE.Vector3(0, 1, 0);
+      vN.normalize();
+
+      const rOuter = R_pipe + 3.6;
+      const collarLen = 38, sleeveLen = 44;
+
+      const collarMesh = new THREE.Mesh(new THREE.CylinderGeometry(rOuter, rOuter, collarLen, 24), clampMetalMat);
+      collarMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vT);
+      collarMesh.castShadow = true;
+      g.add(collarMesh);
+
+      const lipGeo = new THREE.CylinderGeometry(rOuter + 1.6, rOuter + 1.6, 3.2, 24);
+      const lip1 = new THREE.Mesh(lipGeo, clampMetalMat);
+      lip1.position.copy(vT.clone().multiplyScalar(collarLen / 2 - 1.6)); lip1.quaternion.copy(collarMesh.quaternion);
+      const lip2 = new THREE.Mesh(lipGeo, clampMetalMat);
+      lip2.position.copy(vT.clone().multiplyScalar(-collarLen / 2 + 1.6)); lip2.quaternion.copy(collarMesh.quaternion);
+      g.add(lip1, lip2);
+
+      const sleeveMesh = new THREE.Mesh(new THREE.CylinderGeometry(rOuter, rOuter, sleeveLen, 24), clampMetalMat);
+      sleeveMesh.position.copy(vB.clone().multiplyScalar(sleeveLen / 2 + 2));
+      sleeveMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vB);
+      sleeveMesh.castShadow = true;
+      g.add(sleeveMesh);
+
+      const lip3 = new THREE.Mesh(lipGeo, clampMetalMat);
+      lip3.position.copy(vB.clone().multiplyScalar(sleeveLen + 0.5)); lip3.quaternion.copy(sleeveMesh.quaternion);
+      g.add(lip3);
+
+      const earGeo = new THREE.BoxGeometry(3.2, sleeveLen * 0.72, 7.5);
+      const ear1 = new THREE.Mesh(earGeo, clampMetalMat);
+      ear1.position.copy(vB.clone().multiplyScalar(sleeveLen * 0.55)).addScaledVector(vN, rOuter * 0.92);
+      ear1.quaternion.copy(sleeveMesh.quaternion);
+      const ear2 = new THREE.Mesh(earGeo, clampMetalMat);
+      ear2.position.copy(vB.clone().multiplyScalar(sleeveLen * 0.55)).addScaledVector(vN, -rOuter * 0.92);
+      ear2.quaternion.copy(sleeveMesh.quaternion);
+      g.add(ear1, ear2);
+
+      const boltCenter = vB.clone().multiplyScalar(sleeveLen * 0.55);
+      const boltRod = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, rOuter * 2.7, 14), clampBoltMat);
+      boltRod.position.copy(boltCenter); boltRod.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vN);
+      const washerGeo = new THREE.CylinderGeometry(6.8, 6.8, 1.4, 16);
+      const w1 = new THREE.Mesh(washerGeo, clampBoltMat); w1.position.copy(boltCenter).addScaledVector(vN, rOuter + 1.0); w1.quaternion.copy(boltRod.quaternion);
+      const w2 = new THREE.Mesh(washerGeo, clampBoltMat); w2.position.copy(boltCenter).addScaledVector(vN, -rOuter - 1.0); w2.quaternion.copy(boltRod.quaternion);
+      const headMesh = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 5.5, 16), clampBoltMat);
+      headMesh.position.copy(boltCenter).addScaledVector(vN, rOuter + 4.2); headMesh.quaternion.copy(boltRod.quaternion);
+      const nutMesh = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 5.0, 6), clampBoltMat);
+      nutMesh.position.copy(boltCenter).addScaledVector(vN, -rOuter - 4.0); nutMesh.quaternion.copy(boltRod.quaternion);
+      g.add(boltRod, w1, w2, headMesh, nutMesh);
+
+      return g;
+    }
+
+    // High-fidelity 3D Corner Clamp HJ-2 (same geometry as Compute Shelf fixture)
+    function createHJ2(pos, xDir, yDir, zDir) {
+      const g = new THREE.Group();
+      g.position.copy(pos);
+      const vx = xDir.clone().normalize();
+      const vy = yDir.clone().normalize();
+      const vz = zDir.clone().normalize();
+
+      const rOuter = R_pipe + 3.6;
+      const sleeveLen = 44;
+
+      const meshY = new THREE.Mesh(new THREE.CylinderGeometry(rOuter, rOuter, sleeveLen, 24), clampMetalMat);
+      meshY.position.copy(vy.clone().multiplyScalar(sleeveLen * 0.48));
+      meshY.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vy);
+      meshY.castShadow = true;
+      g.add(meshY);
+
+      const vLip = new THREE.Mesh(new THREE.CylinderGeometry(rOuter + 1.4, rOuter + 1.4, 3.2, 24), clampMetalMat);
+      vLip.position.copy(vy.clone().multiplyScalar(sleeveLen * 0.94));
+      vLip.quaternion.copy(meshY.quaternion);
+      g.add(vLip);
+
+      const cornerMesh = new THREE.Mesh(new THREE.SphereGeometry(rOuter * 1.15, 18, 18), clampMetalMat);
+      cornerMesh.castShadow = true;
+      g.add(cornerMesh);
+
+      function addBranch(dir, boltNorm) {
+        const vD = dir.clone().normalize();
+        const vN = boltNorm.clone().normalize();
+        const sMesh = new THREE.Mesh(new THREE.CylinderGeometry(rOuter, rOuter, sleeveLen, 24), clampMetalMat);
+        sMesh.position.copy(vD.clone().multiplyScalar(sleeveLen * 0.50));
+        sMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vD);
+        sMesh.castShadow = true;
+        g.add(sMesh);
+
+        const lip = new THREE.Mesh(new THREE.CylinderGeometry(rOuter + 1.4, rOuter + 1.4, 3.2, 24), clampMetalMat);
+        lip.position.copy(vD.clone().multiplyScalar(sleeveLen - 1.5));
+        lip.quaternion.copy(sMesh.quaternion);
+        g.add(lip);
+
+        const boltCenter = vD.clone().multiplyScalar(sleeveLen * 0.55);
+        const qBolt = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), vN);
+        const pIn1 = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 2.5, 14), slotDepthMat);
+        pIn1.position.copy(boltCenter).addScaledVector(vN, rOuter * 0.9); pIn1.quaternion.copy(qBolt);
+        const pIn2 = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 2.5, 14), slotDepthMat);
+        pIn2.position.copy(boltCenter).addScaledVector(vN, -rOuter * 0.9); pIn2.quaternion.copy(qBolt);
+        const boltRod = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, rOuter * 2.7, 12), clampBoltMat);
+        boltRod.position.copy(boltCenter); boltRod.quaternion.copy(qBolt);
+        const head = new THREE.Mesh(new THREE.CylinderGeometry(5.0, 5.0, 4.5, 6), clampBoltMat);
+        head.position.copy(boltCenter).addScaledVector(vN, rOuter + 3.2); head.quaternion.copy(qBolt);
+        const nut = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 4.5, 6), clampBoltMat);
+        nut.position.copy(boltCenter).addScaledVector(vN, -rOuter - 3.2); nut.quaternion.copy(qBolt);
+        g.add(pIn1, pIn2, boltRod, head, nut);
+      }
+
+      addBranch(vx, vz);
+      addBranch(vz, vx);
+      return g;
+    }
+
+    // =========================================================================
+    // 5. STATIC SURROUNDINGS (LADDER, SCANNER, SERVER RACK)
+    // =========================================================================
+    const ladderGroup = new THREE.Group();
+    const scannerGroup = new THREE.Group();
+    const rackGroup = new THREE.Group();
+    const dimsGroup = new THREE.Group();
+    const angleGroup = new THREE.Group();
+
+    // Step assembly groups
+    const step1Group = new THREE.Group(); // Rear base vertical posts (420 mm) + 4× HJ-1
+    const step2Group = new THREE.Group(); // Standoffs (top 145mm, bottom 30mm) + 4× HJ-1
+    const step3Group = new THREE.Group(); // 15° Inclined front frame + 4× HJ-2
+    const step4Group = new THREE.Group(); // 5 Pocket walls + bottom floor
+    const step5Group = new THREE.Group(); // Tablet, clipboard & tools inside pocket
+
+    scene.add(ladderGroup, scannerGroup, rackGroup, dimsGroup, angleGroup);
+    scene.add(step1Group, step2Group, step3Group, step4Group, step5Group);
+
+    const xRearInner = -300, xFrontInner = 300;
+    const yTopRail = 0, yMidRail = -440, yPlatform = -900;
+    const basketWidthZ = 580;
+
+    // Ladder Guardrail & Platform
+    ladderGroup.add(createPipe(new THREE.Vector3(xRearInner, yTopRail, 0), new THREE.Vector3(xFrontInner + 15, yTopRail, 0), ladderPaintMat, 14));
+    ladderGroup.add(createPipe(new THREE.Vector3(xRearInner, yMidRail, 0), new THREE.Vector3(xFrontInner + 15, yMidRail, 0), ladderPaintMat, 14));
+
+    const greenDot = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 1.5, 16), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 }));
+    greenDot.position.set(xRearInner + 38, yTopRail + 13.8, 4); greenDot.rotation.x = 0.25;
+    ladderGroup.add(greenDot);
+
+    const sqPostGeo = new THREE.BoxGeometry(30, 930, 30);
+    const rearSqPost = new THREE.Mesh(sqPostGeo, ladderPaintMat); rearSqPost.position.set(xRearInner - 15, -450, 0); rearSqPost.castShadow = true;
+    const hollowTop = new THREE.Mesh(new THREE.BoxGeometry(22, 6, 22), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 }));
+    hollowTop.position.set(xRearInner - 15, 13, 0);
+    const frontSqPost = new THREE.Mesh(sqPostGeo, ladderPaintMat); frontSqPost.position.set(xFrontInner + 15, -450, 0); frontSqPost.castShadow = true;
+    ladderGroup.add(rearSqPost, hollowTop, frontSqPost);
+
+    ladderGroup.add(createPipe(new THREE.Vector3(xFrontInner + 15, yTopRail, 0), new THREE.Vector3(xFrontInner + 15, yTopRail, -basketWidthZ), ladderPaintMat, 14));
+    ladderGroup.add(createPipe(new THREE.Vector3(xFrontInner + 15, yMidRail, 0), new THREE.Vector3(xFrontInner + 15, yMidRail, -basketWidthZ), ladderPaintMat, 14));
+    const farFrontPost = new THREE.Mesh(sqPostGeo, ladderPaintMat); farFrontPost.position.set(xFrontInner + 15, -450, -basketWidthZ);
+    const farRearPost = new THREE.Mesh(sqPostGeo, ladderPaintMat); farRearPost.position.set(xRearInner - 15, -450, -basketWidthZ);
+    ladderGroup.add(farFrontPost, farRearPost);
+    ladderGroup.add(createPipe(new THREE.Vector3(xRearInner, yTopRail, -basketWidthZ), new THREE.Vector3(xFrontInner + 15, yTopRail, -basketWidthZ), ladderPaintMat, 14));
+    ladderGroup.add(createPipe(new THREE.Vector3(xRearInner, yMidRail, -basketWidthZ), new THREE.Vector3(xFrontInner + 15, yMidRail, -basketWidthZ), ladderPaintMat, 14));
+    ladderGroup.add(createPipe(new THREE.Vector3(xRearInner - 15, yTopRail, 0), new THREE.Vector3(xRearInner - 320, -200, 0), ladderPaintMat, 14));
+    ladderGroup.add(createPipe(new THREE.Vector3(xRearInner - 15, -10, 0), new THREE.Vector3(xRearInner - 260, yPlatform, 0), ladderPaintMat, 13));
+
+    const platMesh = new THREE.Mesh(new THREE.BoxGeometry(630, 22, basketWidthZ), ladderDarkMat);
+    platMesh.position.set(0, yPlatform, -basketWidthZ / 2); platMesh.receiveShadow = true;
+    const toeSide = new THREE.Mesh(new THREE.BoxGeometry(630, 80, 6), ladderPaintMat); toeSide.position.set(0, yPlatform + 40, -3);
+    const toeFront = new THREE.Mesh(new THREE.BoxGeometry(6, 80, basketWidthZ), ladderPaintMat); toeFront.position.set(xFrontInner + 12, yPlatform + 40, -basketWidthZ / 2);
+    ladderGroup.add(platMesh, toeSide, toeFront);
+
+    // Existing Scanner Holder in right 5 cm zone
+    const blkPlasticMat = new THREE.MeshStandardMaterial({ color: 0x181A1F, roughness: 0.38, metalness: 0.15 });
+    const scClamp = new THREE.Mesh(new THREE.BoxGeometry(44, 42, 42), blkPlasticMat); scClamp.position.set(277, yTopRail + 4, 0);
+    const scTube = new THREE.Mesh(new THREE.CylinderGeometry(22, 20, 125, 24), blkPlasticMat); scTube.position.set(277, yTopRail - 45, 22); scTube.rotation.set(-0.25, 0, 0.35);
+    scannerGroup.add(scClamp, scTube);
+
+    // Server Rack + Compute Shelf
+    const rackX = 490;
+    const rackPostMat = new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.72, roughness: 0.32 });
+    const rPost1 = new THREE.Mesh(new THREE.BoxGeometry(45, 1600, 45), rackPostMat); rPost1.position.set(rackX, -300, -40);
+    const rPost2 = new THREE.Mesh(new THREE.BoxGeometry(45, 1600, 45), rackPostMat); rPost2.position.set(rackX, -300, -560);
+    const sidePanel = new THREE.Mesh(new THREE.BoxGeometry(380, 1600, 8), new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.6, roughness: 0.4, transparent: true, opacity: 0.85 }));
+    sidePanel.position.set(rackX + 190, -300, -20);
+    const csChassis = new THREE.Mesh(new THREE.BoxGeometry(360, 118, 480), new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.82, roughness: 0.22 }));
+    csChassis.position.set(rackX + 170, 95, -300);
+    const csFace = new THREE.Mesh(new THREE.BoxGeometry(6, 106, 465), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.5 }));
+    csFace.position.set(rackX - 12, 95, -300);
+    const portStrip = new THREE.Mesh(new THREE.BoxGeometry(8, 22, 220), new THREE.MeshStandardMaterial({ color: 0xEAB308, emissive: 0xCA8A04, emissiveIntensity: 0.25 }));
+    portStrip.position.set(rackX - 14, 72, -260);
+    rackGroup.add(rPost1, rPost2, sidePanel, csChassis, csFace, portStrip);
+
+    // =========================================================================
+    // 6. BUILD DYNAMIC ANGLED POCKET (15° ERGONOMIC TILT VS 0° VERTICAL)
+    // =========================================================================
+    const xBackPost = 195;   // Rear vertical base posts at X = ±195 mm
+    const xPocketOut = 240;  // Pocket frame span at X = ±240 mm (5 cm margin to both ends!)
+    const pocketDepth = 110; // Pocket depth (110 mm)
+
+    // Dynamic objects that update during angle change
+    let wallFrontMesh, wallBackMesh, wallLeftMesh, wallRightMesh, floorGroupMesh, topLipTrimMesh;
+    let tabletGroupMesh, clipboardGroupMesh, driverGroupMesh;
+
+    function buildPocketScene(angleDeg) {
+      // Clear step groups
+      while (step1Group.children.length > 0) step1Group.remove(step1Group.children[0]);
+      while (step2Group.children.length > 0) step2Group.remove(step2Group.children[0]);
+      while (step3Group.children.length > 0) step3Group.remove(step3Group.children[0]);
+      while (step4Group.children.length > 0) step4Group.remove(step4Group.children[0]);
+      while (step5Group.children.length > 0) step5Group.remove(step5Group.children[0]);
+      while (angleGroup.children.length > 0) angleGroup.remove(angleGroup.children[0]);
+
+      const rad = (angleDeg * Math.PI) / 180;
+      const sinA = Math.sin(rad), cosA = Math.cos(rad);
+
+      // Coordinates calculation:
+      // Middle rail at Y = -440 mm, Z = 0
+      // Bottom standoff brings bottom rear to Z_bot
+      const zBotRear = 30; // 30 mm standoff at bottom rail
+      // Over height H = 440 mm, incline tilts top outward by deltaZ = 440 * tan(angle)
+      const deltaZ = 440 * Math.tan(rad);
+      const zTopRear = zBotRear + deltaZ; // e.g. 30 + 115 = 145 mm at 15°
+
+      const zBotFront = zBotRear + pocketDepth; // 140 mm
+      const zTopFront = zTopRear + pocketDepth; // 255 mm
+
+      // STEP 1: Rear vertical base posts (420 mm) at X = ±195 mm (fixed to rails)
+      step1Group.add(createPipe(new THREE.Vector3(-xBackPost, yTopRail, 0), new THREE.Vector3(-xBackPost, yMidRail, 0), pipePrimaryMat));
+      step1Group.add(createPipe(new THREE.Vector3(xBackPost, yTopRail, 0), new THREE.Vector3(xBackPost, yMidRail, 0), pipePrimaryMat));
+      step1Group.add(createHJ1(new THREE.Vector3(-xBackPost, yTopRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)));
+      step1Group.add(createHJ1(new THREE.Vector3(xBackPost, yTopRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)));
+      step1Group.add(createHJ1(new THREE.Vector3(-xBackPost, yMidRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)));
+      step1Group.add(createHJ1(new THREE.Vector3(xBackPost, yMidRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)));
+
+      // STEP 2: Differential Standoffs (Top = zTopRear, Bottom = zBotRear) on HJ-1 clamps
+      // Top standoffs (from Z = 0 to Z = zTopRear at Y = 0)
+      step2Group.add(createPipe(new THREE.Vector3(-xPocketOut, yTopRail, 0), new THREE.Vector3(-xPocketOut, yTopRail, zTopRear), pipePrimaryMat));
+      step2Group.add(createPipe(new THREE.Vector3(xPocketOut, yTopRail, 0), new THREE.Vector3(xPocketOut, yTopRail, zTopRear), pipePrimaryMat));
+      step2Group.add(createHJ1(new THREE.Vector3(-xPocketOut, yTopRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)));
+      step2Group.add(createHJ1(new THREE.Vector3(xPocketOut, yTopRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)));
+
+      // Bottom standoffs (from Z = 0 to Z = zBotRear at Y = -440)
+      step2Group.add(createPipe(new THREE.Vector3(-xPocketOut, yMidRail, 0), new THREE.Vector3(-xPocketOut, yMidRail, zBotRear), pipePrimaryMat));
+      step2Group.add(createPipe(new THREE.Vector3(xPocketOut, yMidRail, 0), new THREE.Vector3(xPocketOut, yMidRail, zBotRear), pipePrimaryMat));
+      step2Group.add(createHJ1(new THREE.Vector3(-xPocketOut, yMidRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)));
+      step2Group.add(createHJ1(new THREE.Vector3(xPocketOut, yMidRail, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)));
+
+      // STEP 3: Inclined Frame with 4× HJ-2 3D Corner Joints
+      // Rear inclined vertical pipes (from Y = -440 to Y = 0)
+      step3Group.add(createPipe(new THREE.Vector3(-xPocketOut, yMidRail, zBotRear), new THREE.Vector3(-xPocketOut, yTopRail, zTopRear), pipePrimaryMat));
+      step3Group.add(createPipe(new THREE.Vector3(xPocketOut, yMidRail, zBotRear), new THREE.Vector3(xPocketOut, yTopRail, zTopRear), pipePrimaryMat));
+
+      // Front inclined vertical pipes
+      step3Group.add(createPipe(new THREE.Vector3(-xPocketOut, yMidRail, zBotFront), new THREE.Vector3(-xPocketOut, yTopRail, zTopFront), pipeBraceMat));
+      step3Group.add(createPipe(new THREE.Vector3(xPocketOut, yMidRail, zBotFront), new THREE.Vector3(xPocketOut, yTopRail, zTopFront), pipeBraceMat));
+
+      // Top & Bottom front horizontal crossbars (460 mm)
+      step3Group.add(createPipe(new THREE.Vector3(-xPocketOut, yTopRail, zTopFront), new THREE.Vector3(xPocketOut, yTopRail, zTopFront), pipeBraceMat));
+      step3Group.add(createPipe(new THREE.Vector3(-xPocketOut, yMidRail, zBotFront), new THREE.Vector3(xPocketOut, yMidRail, zBotFront), pipeBraceMat));
+
+      // Top & Bottom depth spacers (110 mm)
+      step3Group.add(createPipe(new THREE.Vector3(-xPocketOut, yTopRail, zTopRear), new THREE.Vector3(-xPocketOut, yTopRail, zTopFront), pipePrimaryMat));
+      step3Group.add(createPipe(new THREE.Vector3(xPocketOut, yTopRail, zTopRear), new THREE.Vector3(xPocketOut, yTopRail, zTopFront), pipePrimaryMat));
+      step3Group.add(createPipe(new THREE.Vector3(-xPocketOut, yMidRail, zBotRear), new THREE.Vector3(-xPocketOut, yMidRail, zBotFront), pipePrimaryMat));
+      step3Group.add(createPipe(new THREE.Vector3(xPocketOut, yMidRail, zBotRear), new THREE.Vector3(xPocketOut, yMidRail, zBotFront), pipePrimaryMat));
+
+      // 4× HJ-2 Corners at Front Frame
+      step3Group.add(createHJ2(new THREE.Vector3(-xPocketOut, yTopRail, zTopFront), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -cosA, -sinA), new THREE.Vector3(0, 0, -1)));
+      step3Group.add(createHJ2(new THREE.Vector3(xPocketOut, yTopRail, zTopFront), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -cosA, -sinA), new THREE.Vector3(0, 0, -1)));
+      step3Group.add(createHJ2(new THREE.Vector3(-xPocketOut, yMidRail, zBotFront), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, cosA, sinA), new THREE.Vector3(0, 0, -1)));
+      step3Group.add(createHJ2(new THREE.Vector3(xPocketOut, yMidRail, zBotFront), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, cosA, sinA), new THREE.Vector3(0, 0, -1)));
+
+      // 4× HJ-1 at rear joints connecting standoffs to inclined verticals
+      step3Group.add(createHJ1(new THREE.Vector3(-xPocketOut, yTopRail, zTopRear), new THREE.Vector3(0, cosA, sinA), new THREE.Vector3(0, 0, 1)));
+      step3Group.add(createHJ1(new THREE.Vector3(xPocketOut, yTopRail, zTopRear), new THREE.Vector3(0, cosA, sinA), new THREE.Vector3(0, 0, 1)));
+      step3Group.add(createHJ1(new THREE.Vector3(-xPocketOut, yMidRail, zBotRear), new THREE.Vector3(0, cosA, sinA), new THREE.Vector3(0, 0, 1)));
+      step3Group.add(createHJ1(new THREE.Vector3(xPocketOut, yMidRail, zBotRear), new THREE.Vector3(0, cosA, sinA), new THREE.Vector3(0, 0, 1)));
+
+      // STEP 4: Pocket Walls & Cushioned Floor
+      const yMid = (yTopRail + yMidRail) / 2; // -220 mm
+      const zMidRear = (zTopRear + zBotRear) / 2;
+      const zMidFront = (zTopFront + zBotFront) / 2;
+
+      // Rear Wall (490 × 455 × 8 mm, tilted by angle)
+      wallBackMesh = new THREE.Mesh(new THREE.BoxGeometry(490, 455, 8), pocketWallMat);
+      wallBackMesh.position.set(0, yMid, zMidRear + 4);
+      wallBackMesh.rotation.x = rad;
+      wallBackMesh.castShadow = true; wallBackMesh.receiveShadow = true;
+
+      // Front Wall (490 × 405 × 8 mm, slightly lowered front lip for rapid reach!)
+      wallFrontMesh = new THREE.Mesh(new THREE.BoxGeometry(490, 405, 8), pocketWallMat);
+      wallFrontMesh.position.set(0, yMid - 18, zMidFront + 4);
+      wallFrontMesh.rotation.x = rad;
+      wallFrontMesh.castShadow = true; wallFrontMesh.receiveShadow = true;
+
+      // Left & Right Side Walls (trapezoidal / tilted)
+      wallLeftMesh = new THREE.Mesh(new THREE.BoxGeometry(8, 455, pocketDepth), pocketSideMat);
+      wallLeftMesh.position.set(-245, yMid, (zMidRear + zMidFront) / 2 + 4);
+      wallLeftMesh.rotation.x = rad;
+      wallLeftMesh.castShadow = true;
+
+      wallRightMesh = new THREE.Mesh(new THREE.BoxGeometry(8, 455, pocketDepth), pocketSideMat);
+      wallRightMesh.position.set(245, yMid, (zMidRear + zMidFront) / 2 + 4);
+      wallRightMesh.rotation.x = rad;
+      wallRightMesh.castShadow = true;
+
+      // Floor Board + Cushion
+      floorGroupMesh = new THREE.Group();
+      floorGroupMesh.position.set(0, yMidRail + 14, (zBotRear + zBotFront) / 2 + 2);
+      const floorBoard = new THREE.Mesh(new THREE.BoxGeometry(480, 12, 100), pocketFloorMat);
+      floorBoard.castShadow = true; floorBoard.receiveShadow = true;
+      const foamPad = new THREE.Mesh(new THREE.BoxGeometry(470, 10, 90), rubberMat);
+      foamPad.position.y = 11;
+      floorGroupMesh.add(floorBoard, foamPad);
+
+      // Gold Top Safety Lip Trim along front rim
+      topLipTrimMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(492, 6, 10),
+        new THREE.MeshStandardMaterial({ color: 0xF7A600, metalness: 0.65, roughness: 0.28 })
+      );
+      topLipTrimMesh.position.set(0, yTopRail - 18, zTopFront + 4);
+      topLipTrimMesh.rotation.x = rad;
+
+      step4Group.add(wallFrontMesh, wallBackMesh, wallLeftMesh, wallRightMesh, floorGroupMesh, topLipTrimMesh);
+
+      // STEP 5: Items inside pocket (Tablet, Clipboard, Screwdriver)
+      tabletGroupMesh = new THREE.Group();
+      tabletGroupMesh.position.set(-85, -145, zMidRear + 45);
+      tabletGroupMesh.rotation.x = rad;
+      const tabBody = new THREE.Mesh(new THREE.BoxGeometry(210, 290, 16), new THREE.MeshStandardMaterial({ color: 0x0F131A, roughness: 0.35, metalness: 0.25 }));
+      tabBody.castShadow = true;
+      const tabScreen = new THREE.Mesh(new THREE.PlaneGeometry(186, 260), new THREE.MeshBasicMaterial({ color: 0x0284C7 }));
+      tabScreen.position.set(0, 0, -8.5); tabScreen.rotation.y = Math.PI;
+      const bumperMat = new THREE.MeshStandardMaterial({ color: 0xF7A600, roughness: 0.4 });
+      const topBumper = new THREE.Mesh(new THREE.BoxGeometry(214, 14, 18), bumperMat);
+      topBumper.position.y = 142;
+      tabletGroupMesh.add(tabBody, tabScreen, topBumper);
+
+      clipboardGroupMesh = new THREE.Group();
+      clipboardGroupMesh.position.set(110, -160, zMidRear + 35);
+      clipboardGroupMesh.rotation.x = rad;
+      const cbPlate = new THREE.Mesh(new THREE.BoxGeometry(200, 295, 5), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 }));
+      const cbPaper = new THREE.Mesh(new THREE.BoxGeometry(184, 265, 2), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.9 }));
+      cbPaper.position.z = 3.5;
+      const cbClip = new THREE.Mesh(new THREE.BoxGeometry(65, 24, 12), clampMetalMat);
+      cbClip.position.set(0, 134, 6);
+      clipboardGroupMesh.add(cbPlate, cbPaper, cbClip);
+
+      driverGroupMesh = new THREE.Group();
+      driverGroupMesh.position.set(215, -180, zMidRear + 55);
+      driverGroupMesh.rotation.x = rad;
+      const drvHandle = new THREE.Mesh(new THREE.CylinderGeometry(11, 13, 105, 14), new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.4 }));
+      drvHandle.position.y = 85;
+      const drvShaft = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 150, 10), clampBoltMat);
+      drvShaft.position.y = -40;
+      driverGroupMesh.add(drvHandle, drvShaft);
+
+      step5Group.add(tabletGroupMesh, clipboardGroupMesh, driverGroupMesh);
+
+      // ANGLE INDICATOR & EXTRACTION TRAJECTORY (3D Arc + Arrow)
+      if (angleDeg > 1) {
+        const xInd = -xPocketOut - 18;
+        // Vertical dashed reference line from bottom pivot
+        const refPts = [new THREE.Vector3(xInd, yMidRail, zBotRear), new THREE.Vector3(xInd, yTopRail, zBotRear)];
+        const refLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(refPts),
+          new THREE.LineDashedMaterial({ color: 0x64748B, dashSize: 10, gapSize: 6, depthTest: false })
+        );
+        refLine.computeLineDistances();
+        angleGroup.add(refLine);
+
+        // Inclined reference line
+        const incPts = [new THREE.Vector3(xInd, yMidRail, zBotRear), new THREE.Vector3(xInd, yTopRail, zTopRear)];
+        const incLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(incPts),
+          new THREE.LineBasicMaterial({ color: 0xF7A600, depthTest: false, transparent: true, opacity: 0.85 })
+        );
+        angleGroup.add(incLine);
+
+        // Angle Arc Curve
+        const arcPts = [];
+        const arcR = 180;
+        for (let i = 0; i <= 24; i++) {
+          const a = (i / 24) * rad;
+          arcPts.push(new THREE.Vector3(xInd, yMidRail + arcR * Math.cos(a), zBotRear + arcR * Math.sin(a)));
+        }
+        const arcLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(arcPts),
+          new THREE.LineBasicMaterial({ color: 0xF7A600, linewidth: 3, depthTest: false })
+        );
+        angleGroup.add(arcLine);
+
+        // Angle 15° Sprite Badge
+        const angleSprite = createLabelSprite(angleDeg + '°', currentLang === 'pl' ? 'Kąt sięgania' : (currentLang === 'ru' ? 'Угол извлечения' : 'Reach angle'), '#F7A600');
+        angleSprite.position.set(xInd, yMidRail + arcR * 0.85, zBotRear + arcR * Math.sin(rad * 0.5) + 35);
+        angleGroup.add(angleSprite);
+
+        // Cyan Pull-out Trajectory Arrow (showing how tablet glides out along 15°)
+        const arrowDir = new THREE.Vector3(0, Math.cos(rad), Math.sin(rad)).normalize();
+        const arrowOrigin = new THREE.Vector3(-85, yTopRail + 20, zTopRear + 45);
+        const arrowHelper = new THREE.ArrowHelper(arrowDir, arrowOrigin, 160, 0x10B981, 35, 20);
+        arrowHelper.line.material.depthTest = false;
+        arrowHelper.cone.material.depthTest = false;
+        angleGroup.add(arrowHelper);
+      }
+
+      rebuildDimensions();
+    }
+
+    // =========================================================================
+    // 7. LOCALIZED 3D DIMENSION CALLOUTS
+    // =========================================================================
+    function createLabelSprite(mainText, subText, color) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 340; canvas.height = 96;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'rgba(18, 22, 31, 0.94)';
+      ctx.strokeStyle = color; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(6, 6, 328, 84, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = color; ctx.font = 'bold 29px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(mainText, 170, subText ? 42 : 56);
+      if (subText) {
+        ctx.fillStyle = '#CBD5E1'; ctx.font = '20px sans-serif';
+        ctx.fillText(subText, 170, 72);
+      }
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), depthTest: false }));
+      sprite.scale.set(118, 34, 1);
+      return sprite;
+    }
+
+    function rebuildDimensions() {
+      while (dimsGroup.children.length > 0) dimsGroup.remove(dimsGroup.children[0]);
+      const d = I18N[currentLang].dims;
+      const rad = (currentAngleDeg * Math.PI) / 180;
+      const deltaZ = 440 * Math.tan(rad);
+      const zTop = 30 + deltaZ;
+      const zFront = zTop + pocketDepth;
+
+      function addDim(p1, p2, offset, pair, hex = 0xF7A600, str = '#F7A600') {
+        const a = p1.clone().add(offset), b = p2.clone().add(offset);
+        dimsGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: hex, depthTest: false, transparent: true, opacity: 0.9 })));
+        const extMat = new THREE.LineDashedMaterial({ color: hex, dashSize: 8, gapSize: 6, depthTest: false, transparent: true, opacity: 0.55 });
+        const e1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, a]), extMat); e1.computeLineDistances();
+        const e2 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p2, b]), extMat); e2.computeLineDistances();
+        dimsGroup.add(e1, e2);
+        const sp = createLabelSprite(pair[0], pair[1], str);
+        sp.position.copy(a).add(b).multiplyScalar(0.5);
+        dimsGroup.add(sp);
+      }
+
+      addDim(new THREE.Vector3(xPocketOut, yTopRail, zTop), new THREE.Vector3(xPocketOut, yTopRail, zFront), new THREE.Vector3(45, 25, 0), d.depth);
+      addDim(new THREE.Vector3(-245, yMidRail, 140 + 22), new THREE.Vector3(245, yMidRail, 140 + 22), new THREE.Vector3(0, -55, 20), d.width);
+      addDim(new THREE.Vector3(-xPocketOut, yTopRail, zFront), new THREE.Vector3(-xPocketOut, yMidRail, 140), new THREE.Vector3(-75, 0, 20), d.height, 0x3888FF, '#60A5FA');
+      addDim(new THREE.Vector3(xRearInner, yTopRail, 0), new THREE.Vector3(-xPocketOut - 15, yTopRail, 0), new THREE.Vector3(0, 75, -15), d.left5, 0x0ECB81, '#0ECB81');
+      addDim(new THREE.Vector3(xPocketOut + 15, yTopRail, 0), new THREE.Vector3(xFrontInner, yTopRail, 0), new THREE.Vector3(0, 75, -15), d.right5, 0x0ECB81, '#0ECB81');
+    }
+
+    // =========================================================================
+    // 8. CAMERA TWEEN, EXPLODED VIEW & INTERACTIVE ANGLE SWITCHER
+    // =========================================================================
+    function tweenCamera(posObj, targetObj) {
+      const sPos = camera.position.clone(), sTgt = controls.target.clone();
+      const ePos = new THREE.Vector3(posObj.x, posObj.y, posObj.z);
+      const eTgt = new THREE.Vector3(targetObj.x, targetObj.y, targetObj.z);
+      let t0 = null;
+      function frame(now) {
+        if (!t0) t0 = now;
+        const p = Math.min((now - t0) / 550, 1);
+        const ease = 0.5 - Math.cos(p * Math.PI) / 2;
+        camera.position.lerpVectors(sPos, ePos, ease);
+        controls.target.lerpVectors(sTgt, eTgt, ease);
+        controls.update();
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function togglePocketAngle() {
+      const targetDeg = (currentAngleDeg === 15) ? 0 : 15;
+      const startDeg = currentAngleDeg;
+      const t0 = performance.now();
+      const dur = 420;
+
+      function stepAngle(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const ease = 0.5 - Math.cos(p * Math.PI) / 2;
+        currentAngleDeg = Math.round(startDeg + (targetDeg - startDeg) * ease);
+        buildPocketScene(currentAngleDeg);
+        updateAngleButtonLabel();
+        if (p < 1) requestAnimationFrame(stepAngle);
+      }
+      requestAnimationFrame(stepAngle);
+    }
+
+    function updateAngleButtonLabel() {
+      const btnLabel = document.getElementById('lblAngleToggle');
+      if (btnLabel) {
+        btnLabel.innerHTML = (currentAngleDeg === 15)
+          ? I18N[currentLang].angleToggleText15
+          : I18N[currentLang].angleToggleText0;
+      }
+    }
+
+    function applyExplosion(pct) {
+      const t = pct / 100;
+      const rad = (currentAngleDeg * Math.PI) / 180;
+      const sinA = Math.sin(rad), cosA = Math.cos(rad);
+
+      step2Group.position.set(0, 0, t * 50);
+      step3Group.position.set(0, -t * 40 * sinA, t * 110 * cosA);
+      if (wallFrontMesh) wallFrontMesh.position.z = ((145 + 30) / 2 + 110) + t * 180 * cosA;
+      if (topLipTrimMesh) topLipTrimMesh.position.z = (145 + 110) + t * 180 * cosA;
+      if (wallBackMesh) wallBackMesh.position.z = ((145 + 30) / 2 + 4) - t * 45;
+      if (wallLeftMesh) wallLeftMesh.position.x = -245 - t * 85;
+      if (wallRightMesh) wallRightMesh.position.x = 245 + t * 85;
+      if (floorGroupMesh) floorGroupMesh.position.y = (yMidRail + 14) - t * 90;
+      if (step5Group) {
+        // Items glide up and out along the 15° inclined extraction trajectory
+        step5Group.position.set(0, t * 240 * cosA, t * 240 * sinA);
+      }
+    }
+
+    let isXray = false;
+    function setXray(enabled) {
+      isXray = enabled;
+      document.getElementById('chkGhost').checked = enabled;
+      pocketWallMat.opacity = enabled ? 0.28 : 1.0;
+      pocketSideMat.opacity = enabled ? 0.35 : 1.0;
+      pocketWallMat.depthWrite = !enabled;
+      pocketSideMat.depthWrite = !enabled;
+      const btn = document.getElementById('btnQuickXray');
+      btn.className = enabled
+        ? 'pointer-events-auto bybit-panel px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-bybit-gold border-bybit-gold active-scale'
+        : 'pointer-events-auto bybit-panel px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white active-scale';
+    }
+
+    // =========================================================================
+    // 9. UI RENDERING (STEPPER, BOM, I18N)
+    // =========================================================================
+    const stepCameras = [
+      { cam: { x: -740, y: 390, z: 890 }, target: { x: 0, y: -180, z: 50 } },   // 0: Overview
+      { cam: { x: -480, y: -120, z: 760 }, target: { x: 0, y: -220, z: 0 } },   // 1: Base posts
+      { cam: { x: -640, y: 180, z: 740 }, target: { x: 0, y: -200, z: 60 } },   // 2: Standoffs (15°)
+      { cam: { x: -660, y: 200, z: 780 }, target: { x: 0, y: -200, z: 90 } },   // 3: Front HJ-2 frame
+      { cam: { x: -680, y: 260, z: 840 }, target: { x: 0, y: -200, z: 70 } },   // 4: Pocket walls
+      { cam: { x: -260, y: 340, z: -260 }, target: { x: -40, y: -150, z: 120 } } // 5: Operator Reach POV
+    ];
+
+    function renderStepPanel() {
+      const t = I18N[currentLang];
+      const stepContent = document.getElementById('stepContent');
+      const btnOverview = document.getElementById('btnOverviewMode');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+
+      document.querySelectorAll('.goto-pill').forEach(p => {
+        const idx = parseInt(p.dataset.goto);
+        p.className = (idx === currentStep)
+          ? 'goto-pill py-1 rounded text-[11px] font-bold bg-bybit-gold text-bybit-black shadow'
+          : 'goto-pill py-1 rounded text-[11px] font-bold bg-bybit-card text-bybit-gray hover:text-white';
+      });
+
+      if (currentStep === 0) {
+        document.getElementById('stepBadge').textContent = t.stepBadgeIntro;
+        document.getElementById('stepCounter').textContent = t.stepCounterAssembled;
+        document.getElementById('progressBar').style.width = '100%';
+        btnOverview.classList.add('hidden');
+        btnPrev.classList.add('hidden');
+        btnNext.textContent = t.btnStart;
+
+        const ov = t.overview;
+        stepContent.innerHTML = `
+          <div class="animate-step space-y-3">
+            <h2 class="text-sm sm:text-base font-bold text-white leading-snug">${ov.title}</h2>
+            <p class="text-xs text-bybit-lightGray leading-relaxed">${ov.desc}</p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="bybit-card p-2.5 rounded-xl">
+                <div class="text-[10px] text-bybit-gray">${ov.m1Label}</div>
+                <div class="text-xs font-bold text-bybit-gold mt-0.5">${ov.m1Val}</div>
+              </div>
+              <div class="bybit-card p-2.5 rounded-xl">
+                <div class="text-[10px] text-bybit-gray">${ov.m2Label}</div>
+                <div class="text-xs font-bold text-emerald-400 mt-0.5">${ov.m2Val}</div>
+              </div>
+              <div class="bybit-card p-2.5 rounded-xl">
+                <div class="text-[10px] text-bybit-gray">${ov.m3Label}</div>
+                <div class="text-xs font-bold text-white mt-0.5">${ov.m3Val}</div>
+              </div>
+              <div class="bybit-card p-2.5 rounded-xl">
+                <div class="text-[10px] text-bybit-gray">${ov.m4Label}</div>
+                <div class="text-xs font-bold text-white mt-0.5">${ov.m4Val}</div>
+              </div>
+            </div>
+            <div class="space-y-2 pt-1">
+              <button id="cardOpenBOM" class="w-full p-2.5 rounded-xl bybit-card hover:border-bybit-gold/60 text-left text-xs font-semibold text-bybit-gold transition flex items-center justify-between">
+                <span>📋 ${ov.btnBOMCard}</span>
+              </button>
+              <button id="cardOpenSketch" class="w-full p-2.5 rounded-xl bybit-card hover:border-bybit-gold/60 text-left text-xs font-semibold text-slate-200 transition flex items-center justify-between">
+                <span>📐 ${ov.btnSketchCard}</span>
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('cardOpenBOM').addEventListener('click', () => switchSidebarTab('bom'));
+        document.getElementById('cardOpenSketch').addEventListener('click', () => document.getElementById('modalDrawing').classList.remove('hidden'));
+      } else {
+        const s = t.steps[currentStep - 1];
+        document.getElementById('stepBadge').textContent = t.stepBadgeStep;
+        document.getElementById('stepCounter').textContent = t.stepCounterStep.replace('{n}', currentStep);
+        document.getElementById('progressBar').style.width = `${(currentStep / 5) * 100}%`;
+        btnOverview.classList.remove('hidden');
+        btnOverview.textContent = t.btnOverview;
+        btnPrev.classList.remove('hidden');
+        btnNext.textContent = (currentStep === 5) ? t.btnFinish : t.btnNext;
+
+        let partsHtml = '';
+        s.parts.forEach(p => {
+          partsHtml += `<li class="flex items-start gap-2 text-xs text-slate-200">
+            <span class="text-bybit-gold font-bold">•</span>
+            <span>${p}</span>
+          </li>`;
+        });
+
+        stepContent.innerHTML = `
+          <div class="animate-step space-y-3">
+            <h3 class="text-sm font-bold text-white leading-snug">${s.title}</h3>
+            <p class="text-xs text-bybit-lightGray leading-relaxed">${s.desc}</p>
+            <div class="bybit-card p-3 rounded-xl space-y-1.5 border border-bybit-border">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-bybit-gold">${t.reqPartsTitle}</div>
+              <ul class="space-y-1">${partsHtml}</ul>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderBOMPanel() {
+      const b = I18N[currentLang].bom;
+      const panel = document.getElementById('panelBOM');
+
+      let pipesRows = '';
+      b.pipes.forEach((p, idx) => {
+        pipesRows += `
+          <tr class="border-b border-bybit-border/40 hover:bg-bybit-card/50 transition">
+            <td class="py-2 px-2.5 font-mono text-bybit-gold text-xs font-bold">${idx + 1}</td>
+            <td class="py-2 px-2 text-xs text-white">${p.n}</td>
+            <td class="py-2 px-2 font-mono text-emerald-400 text-xs font-semibold">${p.l}</td>
+            <td class="py-2 px-2 font-mono text-white text-xs font-bold">${p.q}</td>
+          </tr>
+        `;
+      });
+
+      let itemsRows = '';
+      b.items.forEach(it => {
+        itemsRows += `
+          <div class="p-2.5 rounded-xl bybit-card border border-bybit-border flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white">${it.n}</div>
+              <div class="text-[11px] text-bybit-gray mt-0.5 leading-relaxed">${it.d}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-bybit-gold/15 text-bybit-gold font-mono font-bold text-xs flex-shrink-0">${it.q}</span>
+          </div>
+        `;
+      });
+
+      let toolsHtml = '';
+      b.tools.forEach(t => {
+        toolsHtml += `<li class="flex items-center gap-2 text-xs text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-bybit-gold flex-shrink-0"></span>
+          <span>${t}</span>
+        </li>`;
+      });
+
+      panel.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">${b.title}</h2>
+            <p class="text-xs text-bybit-gray mt-0.5">${b.sub}</p>
+          </div>
+
+          <!-- Section 1: Pipe Cut List -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-bybit-gold">${b.sec1}</h3>
+              <span class="text-[10px] bg-bybit-gold/20 text-bybit-gold px-2 py-0.5 rounded font-mono font-semibold">${b.badge1}</span>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-bybit-border bg-bybit-card">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-bybit-surface border-b border-bybit-border text-[10px] text-bybit-gray uppercase tracking-wider">
+                    <th class="py-2 px-2.5">#</th>
+                    <th class="py-2 px-2">${b.colPart}</th>
+                    <th class="py-2 px-2">${b.colLen}</th>
+                    <th class="py-2 px-2">${b.colQty}</th>
+                  </tr>
+                </thead>
+                <tbody>${pipesRows}</tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-bybit-gray italic">${b.note}</p>
+            <div class="p-2.5 rounded-xl bg-gradient-to-r from-amber-500/10 to-amber-600/5 border border-bybit-gold/30 flex items-center justify-between">
+              <span class="text-xs font-semibold text-white">${b.totalLabel}</span>
+              <span class="text-xs font-bold font-mono text-bybit-gold">${b.totalVal}</span>
+            </div>
+            <div class="p-2.5 rounded-xl bybit-card border border-bybit-border text-xs text-slate-300 leading-relaxed">
+              ${b.orderTip}
+            </div>
+          </div>
+
+          <!-- Section 2: Clamps & Enclosure -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-bybit-gold">${b.sec2}</h3>
+            <div class="space-y-2">${itemsRows}</div>
+          </div>
+
+          <!-- Section 3: Tools -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-bybit-gold">${b.sec3}</h3>
+            <div class="p-3 rounded-xl bybit-card border border-bybit-border">
+              <ul class="space-y-1.5">${toolsHtml}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.className = 'lang-btn px-2 py-1 rounded transition text-bybit-gold bg-bybit-gold/20 active-scale';
+        } else {
+          btn.className = 'lang-btn px-2 py-1 rounded transition text-bybit-gray hover:text-white active-scale';
+        }
+      });
+
+      const t = I18N[lang];
+      document.getElementById('htmlTitle').textContent = t.pageTitle;
+      document.getElementById('headerTitle').textContent = t.headerTitle;
+      document.getElementById('headerBadge').textContent = t.headerBadge;
+      document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+      document.getElementById('btnDrawingText').textContent = t.btnDrawingText;
+
+      document.getElementById('lblModeSplit').textContent = t.modeSplit;
+      document.getElementById('lblMode3D').textContent = t.mode3D;
+      document.getElementById('lblModeSteps').textContent = t.modeSteps;
+
+      document.getElementById('hudStatus').textContent = t.hudStatus;
+      document.getElementById('hudRotate').innerHTML = t.hudRotate;
+
+      document.getElementById('viewsBtnLabel').textContent = t.viewsBtnLabel;
+      document.getElementById('viewsDropdownTitle').textContent = t.viewsDropdownTitle;
+      document.getElementById('camIso').textContent = t.camIso;
+      document.getElementById('camErgo').textContent = t.camErgo;
+      document.getElementById('camSide').textContent = t.camSide;
+      document.getElementById('camInside').textContent = t.camInside;
+      document.getElementById('camOutside').textContent = t.camOutside;
+      document.getElementById('camTop').textContent = t.camTop;
+
+      document.getElementById('layersBtnLabel').textContent = t.layersBtnLabel;
+      document.getElementById('layersDropdownTitle').textContent = t.layersDropdownTitle;
+      document.getElementById('lblDims').textContent = t.lblDims;
+      document.getElementById('lblAngleArc').textContent = t.lblAngleArc;
+      document.getElementById('lblGhost').textContent = t.lblGhost;
+      document.getElementById('lblLadder').textContent = t.lblLadder;
+      document.getElementById('lblItems').textContent = t.lblItems;
+      document.getElementById('lblRack').textContent = t.lblRack;
+      document.getElementById('lblScanner').textContent = t.lblScanner;
+      document.getElementById('lblPipeColor').textContent = t.lblPipeColor;
+
+      document.getElementById('lblExplode').textContent = t.lblExplode;
+      document.getElementById('lblQuickXray').textContent = t.lblQuickXray;
+      document.getElementById('tabStepper').textContent = t.tabStepper;
+      document.getElementById('tabBOM').textContent = t.tabBOM;
+
+      const m = t.modal;
+      document.getElementById('modalDrawTitle').textContent = m.title;
+      document.getElementById('modalDrawSub').textContent = m.sub;
+      document.getElementById('svgTitleSide').textContent = m.side;
+      document.getElementById('svgTitleTop').textContent = m.top;
+      document.getElementById('hjSpecTitle').textContent = m.hjTitle;
+      document.getElementById('hjSpecDesc').innerHTML = m.hjDesc;
+
+      updateAngleButtonLabel();
+      renderStepPanel();
+      renderBOMPanel();
+      rebuildDimensions();
+    }
+
+    function goToStep(idx) {
+      currentStep = Math.max(0, Math.min(5, idx));
+      step1Group.visible = (currentStep === 0 || currentStep >= 1);
+      step2Group.visible = (currentStep === 0 || currentStep >= 2);
+      step3Group.visible = (currentStep === 0 || currentStep >= 3);
+      step4Group.visible = (currentStep === 0 || currentStep >= 4);
+      step5Group.visible = (currentStep === 0 || currentStep >= 5);
+
+      const targetCam = stepCameras[currentStep];
+      if (targetCam) tweenCamera(targetCam.cam, targetCam.target);
+      renderStepPanel();
+    }
+
+    function switchSidebarTab(tab) {
+      const tabS = document.getElementById('tabStepper'), tabB = document.getElementById('tabBOM');
+      const panS = document.getElementById('panelStepper'), panB = document.getElementById('panelBOM');
+      if (tab === 'stepper') {
+        tabS.className = 'flex-1 min-h-[36px] py-1.5 px-2 rounded-lg bybit-btn-gold text-xs font-bold transition active-scale flex items-center justify-center';
+        tabB.className = 'flex-1 min-h-[36px] py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-bybit-gray hover:text-white font-medium text-xs transition active-scale flex items-center justify-center';
+        panS.classList.remove('hidden'); panB.classList.add('hidden');
+      } else {
+        tabB.className = 'flex-1 min-h-[36px] py-1.5 px-2 rounded-lg bybit-btn-gold text-xs font-bold transition active-scale flex items-center justify-center';
+        tabS.className = 'flex-1 min-h-[36px] py-1.5 px-2 rounded-lg bg-bybit-card hover:bg-slate-800 text-bybit-gray hover:text-white font-medium text-xs transition active-scale flex items-center justify-center';
+        panB.classList.remove('hidden'); panS.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+    document.getElementById('tabStepper').addEventListener('click', () => switchSidebarTab('stepper'));
+    document.getElementById('tabBOM').addEventListener('click', () => switchSidebarTab('bom'));
+    document.getElementById('btnPrev').addEventListener('click', () => goToStep(currentStep - 1));
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (currentStep === 0) goToStep(1);
+      else if (currentStep < 5) goToStep(currentStep + 1);
+      else goToStep(0);
+    });
+    document.getElementById('btnOverviewMode').addEventListener('click', () => goToStep(0));
+    document.querySelectorAll('.goto-pill').forEach(p => p.addEventListener('click', () => goToStep(parseInt(p.dataset.goto))));
+
+    // Angle toggle button
+    document.getElementById('btnToggleAngle').addEventListener('click', togglePocketAngle);
+
+    const viewsDropdown = document.getElementById('viewsDropdown'), layersDropdown = document.getElementById('layersDropdown');
+    document.getElementById('btnToggleViews').addEventListener('click', e => { e.stopPropagation(); viewsDropdown.classList.toggle('hidden'); layersDropdown.classList.add('hidden'); });
+    document.getElementById('btnCloseViews').addEventListener('click', () => viewsDropdown.classList.add('hidden'));
+    document.getElementById('btnToggleLayers').addEventListener('click', e => { e.stopPropagation(); layersDropdown.classList.toggle('hidden'); viewsDropdown.classList.add('hidden'); });
+    document.getElementById('btnCloseLayers').addEventListener('click', () => layersDropdown.classList.add('hidden'));
+    window.addEventListener('click', e => {
+      if (!viewsDropdown.contains(e.target)) viewsDropdown.classList.add('hidden');
+      if (!layersDropdown.contains(e.target)) layersDropdown.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.cam-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-opt').forEach(b => b.className = 'cam-opt w-full text-left px-2.5 py-1.5 rounded-lg text-slate-300 hover:bg-bybit-card hover:text-white transition');
+        btn.className = 'cam-opt w-full text-left px-2.5 py-1.5 rounded-lg bg-bybit-gold/15 text-bybit-gold font-semibold transition hover:bg-bybit-gold/25';
+        viewsDropdown.classList.add('hidden');
+        const mode = btn.dataset.cam;
+        if (mode === 'iso') tweenCamera({ x: -740, y: 390, z: 890 }, { x: 0, y: -180, z: 50 });
+        else if (mode === 'ergo') tweenCamera({ x: -260, y: 340, z: -260 }, { x: -40, y: -150, z: 120 });
+        else if (mode === 'sketchSide') tweenCamera({ x: 1040, y: -140, z: 80 }, { x: 0, y: -200, z: 60 });
+        else if (mode === 'photo1') tweenCamera({ x: -240, y: 500, z: -600 }, { x: 20, y: -150, z: 60 });
+        else if (mode === 'photo2') tweenCamera({ x: -120, y: -120, z: 960 }, { x: 0, y: -200, z: 60 });
+        else if (mode === 'top') tweenCamera({ x: 0, y: 1200, z: 60 }, { x: 0, y: 0, z: 60 });
+      });
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => tweenCamera({ x: -740, y: 390, z: 890 }, { x: 0, y: -180, z: 50 }));
+    document.getElementById('btnZoomIn').addEventListener('click', () => { camera.position.lerp(controls.target, 0.18); controls.update(); });
+    document.getElementById('btnZoomOut').addEventListener('click', () => { const dir = camera.position.clone().sub(controls.target).multiplyScalar(1.22); camera.position.copy(controls.target).add(dir); controls.update(); });
+
+    document.getElementById('explodedSlider').addEventListener('input', e => {
+      const v = parseInt(e.target.value);
+      document.getElementById('explodedVal').textContent = `${v}%`;
+      applyExplosion(v);
+    });
+
+    document.getElementById('chkGhost').addEventListener('change', e => setXray(e.target.checked));
+    document.getElementById('btnQuickXray').addEventListener('click', () => setXray(!isXray));
+    document.getElementById('chkDims').addEventListener('change', e => dimsGroup.visible = e.target.checked);
+    document.getElementById('chkAngleArc').addEventListener('change', e => angleGroup.visible = e.target.checked);
+    document.getElementById('chkLadder').addEventListener('change', e => ladderGroup.visible = e.target.checked);
+    document.getElementById('chkItems').addEventListener('change', e => { step5Group.visible = e.target.checked && (currentStep === 0 || currentStep === 5); });
+    document.getElementById('chkRack').addEventListener('change', e => rackGroup.visible = e.target.checked);
+    document.getElementById('chkScanner').addEventListener('change', e => scannerGroup.visible = e.target.checked);
+
+    document.querySelectorAll('.pipe-color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pipe-color-btn').forEach(b => b.classList.remove('border-bybit-gold'));
+        btn.classList.add('border-bybit-gold');
+        const th = btn.dataset.theme;
+        if (th === 'burgundy') {
+          pipePrimaryMat.color.setHex(0x82182B); pipePrimaryMat.metalness = 0.38; pipePrimaryMat.roughness = 0.26;
+          pipeBraceMat.color.setHex(0x9B1C33);   pipeBraceMat.metalness = 0.40;   pipeBraceMat.roughness = 0.24;
+        } else if (th === 'black') {
+          pipePrimaryMat.color.setHex(0x1C2026); pipePrimaryMat.metalness = 0.35; pipePrimaryMat.roughness = 0.38;
+          pipeBraceMat.color.setHex(0x272D36);   pipeBraceMat.metalness = 0.35;   pipeBraceMat.roughness = 0.36;
+        } else {
+          pipePrimaryMat.color.setHex(0xCBD5E1); pipePrimaryMat.metalness = 0.88; pipePrimaryMat.roughness = 0.18;
+          pipeBraceMat.color.setHex(0xE2E8F0);   pipeBraceMat.metalness = 0.90;   pipeBraceMat.roughness = 0.16;
+        }
+      });
+    });
+
+    const viewport3D = document.getElementById('viewport3D'), sidebarPanel = document.getElementById('sidebarPanel');
+    function setMobileMode(mode) {
+      const bSplit = document.getElementById('btnModeSplit'), b3D = document.getElementById('btnMode3D'), bSteps = document.getElementById('btnModeSteps');
+      [bSplit, b3D, bSteps].forEach(b => b.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1 bg-bybit-card text-bybit-gray hover:text-white active-scale');
+      if (mode === 'split') {
+        bSplit.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 bybit-btn-gold active-scale';
+        viewport3D.classList.remove('hidden', 'h-full'); viewport3D.classList.add('h-[44dvh]'); sidebarPanel.classList.remove('hidden');
+      } else if (mode === '3d') {
+        b3D.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 bybit-btn-gold active-scale';
+        viewport3D.classList.remove('hidden', 'h-[44dvh]'); viewport3D.classList.add('h-full', 'flex-1'); sidebarPanel.classList.add('hidden');
+      } else {
+        bSteps.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 bybit-btn-gold active-scale';
+        viewport3D.classList.add('hidden'); sidebarPanel.classList.remove('hidden');
+      }
+      setTimeout(resizeRenderer, 50);
+    }
+    document.getElementById('btnModeSplit').addEventListener('click', () => setMobileMode('split'));
+    document.getElementById('btnMode3D').addEventListener('click', () => setMobileMode('3d'));
+    document.getElementById('btnModeSteps').addEventListener('click', () => setMobileMode('steps'));
+
+    const modalDrawing = document.getElementById('modalDrawing');
+    document.getElementById('btnOpenDrawing').addEventListener('click', () => modalDrawing.classList.remove('hidden'));
+    document.getElementById('btnCloseDrawing').addEventListener('click', () => modalDrawing.classList.add('hidden'));
+    modalDrawing.addEventListener('click', e => { if (e.target === modalDrawing) modalDrawing.classList.add('hidden'); });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') modalDrawing.classList.add('hidden');
+      if (e.key === 'ArrowRight') goToStep(Math.min(5, currentStep + 1));
+      if (e.key === 'ArrowLeft') goToStep(Math.max(0, currentStep - 1));
+    });
+
+    function resizeRenderer() {
+      const w = container.clientWidth, h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    }
+    window.addEventListener('resize', resizeRenderer);
+    new ResizeObserver(resizeRenderer).observe(container);
+
+    // Initial build of pocket scene at 15°
+    buildPocketScene(currentAngleDeg);
+    applyLanguage(currentLang);
+    resizeRenderer();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
