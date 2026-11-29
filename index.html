@@ -1794,15 +1794,19 @@
     "libDev": "В разработке",
     "libDraft": "Черновик",
     "libOpenBtn": "Открыть →",
-    "libTotalCount": "Всего сборок в базе: 4 проекта",
+    "libTotalCount": "Всего сборок в базе: 6 проектов",
     "libCloseBtn": "Закрыть",
     "catWorkstation": "Верстак сборщика",
     "catCart": "Межоперационная тара",
     "catFlowRack": "Гравитационный склад",
+    "catRivetCabinet": "Шкаф 9 нитовниц (65°)",
+    "catRivetTrolley": "Возик 10 нитовниц (35°)",
     "statsFixture": "5 шагов • 11 труб • 12 зажимов",
     "statsWorkstation": "5 шагов • 14 узлов • 9.8 Н·м",
     "statsCart": "4 шага • 16 труб • 4 ролика",
     "statsFlowRack": "4 шага • 20 труб • Ролики",
+    "statsRivetCabinet": "5 шагов • 3×3 гнезда 65° • Замок",
+    "statsRivetTrolley": "5 шагов • 2×5 гнезд 35° • Колеса",
     "bomDrawerTitle": "Ведомость заготовки и резки (BOM)",
     "bomPipesHeader": "1. Трубы Lean Pipe Ø28:",
     "bomHardwareHeader": "2. Крепеж и фурнитура:",
@@ -2027,15 +2031,19 @@
     "libDev": "In Progress",
     "libDraft": "Draft",
     "libOpenBtn": "Open →",
-    "libTotalCount": "Total assemblies in database: 4 projects",
+    "libTotalCount": "Total assemblies in database: 6 projects",
     "libCloseBtn": "Close",
     "catWorkstation": "Assembly Desk",
     "catCart": "Inter-op Containers",
     "catFlowRack": "Gravity Flow",
+    "catRivetCabinet": "9 Rivet Guns Cabinet (65°)",
+    "catRivetTrolley": "10 Rivet Guns Trolley (35°)",
     "statsFixture": "5 steps • 11 pipes • 12 clamps",
     "statsWorkstation": "5 steps • 14 joints • 9.8 N·m",
     "statsCart": "4 steps • 16 pipes • 4 casters",
     "statsFlowRack": "4 steps • 20 pipes • Rollers",
+    "statsRivetCabinet": "5 steps • 3×3 65° holders • Lock",
+    "statsRivetTrolley": "5 steps • 2×5 35° holders • Casters",
     "bomDrawerTitle": "Bill of Materials & Cutting Spec (BOM)",
     "bomPipesHeader": "1. Lean Pipes Ø28 mm:",
     "bomHardwareHeader": "2. Fasteners & Hardware:",
@@ -2260,15 +2268,19 @@
     "libDev": "W opracowaniu",
     "libDraft": "Szkic",
     "libOpenBtn": "Otwórz →",
-    "libTotalCount": "Razem projektów w bazie: 4",
+    "libTotalCount": "Razem projektów w bazie: 6",
     "libCloseBtn": "Zamknij",
     "catWorkstation": "Stół montażowy",
     "catCart": "Pojemniki KLT",
     "catFlowRack": "Regał grawitacyjny",
+    "catRivetCabinet": "Szafa na 9 nitownic (65°)",
+    "catRivetTrolley": "Wózek na 10 nitownic (35°)",
     "statsFixture": "5 kroków • 11 rur • 12 złączy",
     "statsWorkstation": "5 kroków • 14 złączy • 9.8 N·m",
     "statsCart": "4 kroki • 16 rur • 4 koła",
     "statsFlowRack": "4 kroki • 20 rur • Rolki",
+    "statsRivetCabinet": "5 kroków • 3×3 gniazda 65° • Zamek",
+    "statsRivetTrolley": "5 kroków • 2×5 gniazd 35° • Koła",
     "bomDrawerTitle": "Zestawienie materiałowe i cięcie (BOM)",
     "bomPipesHeader": "1. Rury Lean Pipe Ø28 mm:",
     "bomHardwareHeader": "2. Elementy złączne i akcesoria:",
@@ -2945,6 +2957,206 @@
           }
         ]
       }
+    },
+    "rivet_cabinet": {
+      "title": "Шкаф для нитовниц 1750×950×600 (3×3 гнезда 65° + Замок)",
+      "sopSubtitle": "Технологический регламент • Шкаф из труб Lean Pipe с обшивкой Картонпластом и 9 держателями 65°",
+      "libDesc": "Запираемый шкаф 1750×950×600 мм из труб Lean Pipe Ø28 мм, обшитый картонпластом 5 мм. Внутри 3 поперечных ряда по 3 держателя под углом 65° для 9 нитовниц.",
+      "steps": {
+        "0": {
+          "badge": "Шкаф в сборе",
+          "title": "Шкаф для 9 нитовниц готов к эксплуатации",
+          "desc": "Силовой каркас из труб Lean Pipe 1750×950×600 мм, обшитый картонпластом с двустворчатыми распашными дверями на петлях HJ-7 и навесным замком. Внутри расположены 3 поперечные балки с 9 гнездами-держателями (3 в ряд) под углом 65° от задней стенки.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": { "x": 210, "y": 190, "z": 310, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "Рама 1750×950×600 мм (12 труб + 8 зажимов HJ-2)",
+            "3 поперечные траверсы 950 мм + 6 боковых связей 600 мм",
+            "9 держателей нитовниц (3×3) под углом 65° (160 мм + демпферы)",
+            "Обшивка Картонпласт 5 мм + двери с навесным замком"
+          ]
+        },
+        "1": {
+          "badge": "Шаг 1 из 5",
+          "title": "Сборка внешнего каркаса шкафа 1750×950×600 мм",
+          "desc": "Соберите нижний и верхний прямоугольные контуры из труб 950 мм и 600 мм, соедините их 4 вертикальными стойками 1750 мм при помощи 8 угловых 3D-зажимов HJ-2. Вкрутите 4 регулируемые опоры M12.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": { "x": 200, "y": 170, "z": 295, "tx": 0, "ty": 90, "tz": 0 },
+          "parts": [
+            "4 шт. × 1750 мм (вертикальные стойки)",
+            "4 шт. × 950 мм (поперечины верх/низ)",
+            "4 шт. × 600 мм (боковины верх/низ)",
+            "8 шт. угловых зажимов HJ-2 + 4 опоры M12"
+          ]
+        },
+        "2": {
+          "badge": "Шаг 2 из 5",
+          "title": "Монтаж 3 поперечных рядов-траверс внутри шкафа",
+          "desc": "Закрепите боковые опорные трубы 600 мм и установите 3 поперечные балки 950 мм, идущие поперёк шкафа, с помощью Т-образных зажимов HJ-1.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": { "x": -180, "y": 165, "z": 275, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "3 шт. × 950 мм (поперечные траверсы рядов 1–3)",
+            "6 шт. × 600 мм (боковые опоры ярусов)",
+            "12 шт. зажимов HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Шаг 3 из 5",
+          "title": "Установка 9 держателей нитовниц (по 3 в ряд) под углом 65°",
+          "desc": "На каждой из 3 поперечных балок закрепите по 3 зажима HJ-1 с шагом 280 мм. Выставьте наклон патрубков-держателей (160 мм) под углом 65° от задней стенки шкафа и наденьте защитные демпферные кольца.",
+          "torque": "9.8 Н·м (контроль угла 65° угломером)",
+          "cam": { "x": 105, "y": 140, "z": 225, "tx": 0, "ty": 95, "tz": -10 },
+          "parts": [
+            "9 шт. × 160 мм (патрубки-держатели нитовниц 65°)",
+            "9 шт. зажимов HJ-1 (поворот на 65°)",
+            "9 шт. защитных демпферных колец Ø28 мм"
+          ]
+        },
+        "4": {
+          "badge": "Шаг 4 из 5",
+          "title": "Обшивка корпуса шкафа листами Картонпласта",
+          "desc": "Закрепите на каркасе шкафа заднюю стенку (950×1750 мм), две боковые стенки (600×1750 мм), крышу и нижний настил (950×600 мм) из сотового полипропилена (картонпласт 5 мм).",
+          "torque": "5.0 Н·м (клипсы и винты М5 с прессшайбой)",
+          "cam": { "x": -205, "y": 180, "z": -275, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "1 лист Картонпласт 950×1750×5 мм (задняя стенка)",
+            "2 листа Картонпласт 600×1750×5 мм (боковины)",
+            "2 листа Картонпласт 950×600×5 мм (крыша и дно)"
+          ]
+        },
+        "5": {
+          "badge": "Шаг 5 из 5",
+          "title": "Навеска дверей на замок и размещение 9 нитовниц",
+          "desc": "Установите двустворчатые двери из картонпласта на 4 шарнирные петли HJ-7, смонтируйте центральные проушины под навесной замок и вставьте 9 нитовниц (3×3) в держатели под 65°.",
+          "torque": "8.0 Н·м (петли HJ-7 и проушины замка)",
+          "cam": { "x": 185, "y": 170, "z": 295, "tx": 0, "ty": 95, "tz": 10 },
+          "parts": [
+            "2 створки дверей Картонпласт 470×1720×5 мм",
+            "4 шарнирные петли HJ-7 + проушины и навесной замок",
+            "9 шт. нитовниц (аккумуляторных заклёпочников)"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          { "name": "Вертикальные стойки каркаса шкафа", "len": "1750 мм", "qty": "4 шт." },
+          { "name": "Поперечины рамы и 3 траверсы держателей", "len": "950 мм", "qty": "7 шт." },
+          { "name": "Боковые балки каркаса и опор ярусов", "len": "600 мм", "qty": "10 шт." },
+          { "name": "Патрубки-держатели нитовниц (угол 65°)", "len": "160 мм", "qty": "9 шт." }
+        ],
+        "totalLen": "21.09 м (8 хлыстов по 3.0 м)",
+        "hardware": [
+          { "name": "Зажимы HJ-1 (Т-образные, включая 9 держателей 65°)", "qty": "21 шт." },
+          { "name": "Зажимы HJ-2 (3D угловые)", "qty": "8 шт." },
+          { "name": "Шарнирные петли дверей HJ-7", "qty": "4 шт." },
+          { "name": "Панели Картонпласт 5 мм (корпус + 2 створки дверей)", "qty": "7 листов" },
+          { "name": "Запорные проушины + навесной замок с ключами", "qty": "1 компл." },
+          { "name": "Защитные демпферные кольца гнезд Ø28 мм", "qty": "9 шт." },
+          { "name": "Регулируемые опоры M12", "qty": "4 шт." }
+        ]
+      }
+    },
+    "rivet_trolley": {
+      "title": "Мобильный возик на колёсах для 10 нитовниц",
+      "sopSubtitle": "Технологический регламент • Цеховой транспортировочный возик 1150×650×1150 мм (2×5 держателей 35°)",
+      "libDesc": "Полноразмерный мобильный возик 1150×650×1150 мм на 4 поворотных колёсах Ø100 мм с тормозом. Оснащён 2 ярусами по 5 держателей под 35° (на 10 нитовниц) и полкой из картонпласта.",
+      "steps": {
+        "0": {
+          "badge": "Возик в сборе",
+          "title": "Мобильный возик для 10 нитовниц готов к работе",
+          "desc": "Полноразмерная транспортировочная тележка 1150×650×1150 мм для развозки 10 нитовниц и оснастки по производственной линии. 2 поперечных яруса держателей под углом 35°, нижняя полка и борта из картонпласта, ручка и колёса с тормозом.",
+          "torque": "9.8 Н·м (рама) / 12.0 Н·м (колёса)",
+          "cam": { "x": 230, "y": 175, "z": 285, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "Мобильная база 1150×650 мм на 4 колёсах Ø100 мм",
+            "Портальная рама 1050 мм с боковыми связями",
+            "2 траверсы × 5 держателей под 35° (10 мест под нитовницы)",
+            "Полка и защитные экраны Картонпласт + 2 тары KLT"
+          ]
+        },
+        "1": {
+          "badge": "Шаг 1 из 5",
+          "title": "Сборка усиленной базы 1150×650 мм и монтаж колёс",
+          "desc": "Соберите базовую раму из двух продольных труб 1150 мм, двух боковых 650 мм и центральной стяжки 650 мм. Скрепите углы 4 зажимами HJ-2 и установите 4 поворотных колеса Ø100 мм с тормозом.",
+          "torque": "12.0 Н·м (крепление колёс) / 9.8 Н·м (зажимы)",
+          "cam": { "x": 190, "y": 120, "z": 250, "tx": 0, "ty": 30, "tz": 0 },
+          "parts": [
+            "2 шт. × 1150 мм (продольные трубы базы)",
+            "3 шт. × 650 мм (боковины + центральная стяжка)",
+            "4 шт. зажимов HJ-2 + 2 шт. HJ-1",
+            "4 поворотных колеса Ø100 мм с тормозом"
+          ]
+        },
+        "2": {
+          "badge": "Шаг 2 из 5",
+          "title": "Установка вертикальных стоек портала и боковых связей",
+          "desc": "Смонтируйте задние высокие стойки 1050 мм и передние стойки 650 мм, свяжите их боковыми поручнями 650 мм и верхней поперечной балкой 1150 мм для пространственной жёсткости при перевозке.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": { "x": -195, "y": 165, "z": 265, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "2 шт. × 1050 мм (задние стойки портала)",
+            "4 шт. × 650 мм (передние стойки и боковые связи)",
+            "1 шт. × 1150 мм (верхняя стяжка портала)",
+            "6 шт. зажимов HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Шаг 3 из 5",
+          "title": "Монтаж 2 ярусов траверс и 10 держателей под углом 35°",
+          "desc": "Закрепите 2 поперечные балки 1150 мм на нижнем и верхнем ярусах. На каждой балке установите по 5 держателей (180 мм) через зажимы HJ-1 под углом 35° с резиновыми демпферными кольцами.",
+          "torque": "9.8 Н·м (выверка угла 35°)",
+          "cam": { "x": 140, "y": 150, "z": 235, "tx": 0, "ty": 85, "tz": -10 },
+          "parts": [
+            "2 шт. × 1150 мм (поперечные траверсы ярусов 1 и 2)",
+            "10 шт. × 180 мм (держатели нитовниц под 35°)",
+            "14 шт. зажимов HJ-1",
+            "10 шт. защитных демпферных колец Ø28 мм"
+          ]
+        },
+        "4": {
+          "badge": "Шаг 4 из 5",
+          "title": "Обшивка полки и защитных бортов Картонпластом",
+          "desc": "Уложите на основание нижнюю полку из картонпласта (1120×620×5 мм), закрепите задний защитный экран (1120×1050 мм) и боковые борта (620×600 мм) для предотвращения выпадения тары при движении.",
+          "torque": "5.0 Н·м (клипсы крепления картонпласта)",
+          "cam": { "x": -180, "y": 160, "z": -240, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "1 лист Картонпласт 1120×620×5 мм (нижний настил)",
+            "1 лист Картонпласт 1120×1050×5 мм (задний экран)",
+            "2 листа Картонпласт 620×600×5 мм (боковые борта)"
+          ]
+        },
+        "5": {
+          "badge": "Шаг 5 из 5",
+          "title": "Монтаж транспортировочной ручки и загрузка 10 нитовниц",
+          "desc": "Установите боковую выносную ручку 650 мм на кронштейнах 220 мм, поставьте на нижнюю полку 2 контейнера KLT с заклёпками и АКБ, разместите 10 нитовниц в наклонных гнездах 35°.",
+          "torque": "9.8 Н·м (ручка) / Посадка в гнезда 35°",
+          "cam": { "x": 225, "y": 175, "z": 275, "tx": 0, "ty": 70, "tz": 0 },
+          "parts": [
+            "1 шт. × 650 мм (рукоятка) + 2 шт. × 220 мм (выносы)",
+            "2 контейнера KLT 400×300 мм (заклёпки и аккумуляторы)",
+            "10 шт. нитовниц (в держателях 35°)"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          { "name": "Продольные балки рамы, портала и 2 траверс", "len": "1150 мм", "qty": "5 шт." },
+          { "name": "Задние высокие стойки портала", "len": "1050 мм", "qty": "2 шт." },
+          { "name": "Поперечины базы, стойки, связи и ручка", "len": "650 мм", "qty": "8 шт." },
+          { "name": "Кронштейны выноса ручки", "len": "220 мм", "qty": "2 шт." },
+          { "name": "Патрубки-держатели нитовниц (угол 35°)", "len": "180 мм", "qty": "10 шт." }
+        ],
+        "totalLen": "15.29 м (6 хлыстов по 3.0 м)",
+        "hardware": [
+          { "name": "Зажимы HJ-1 (Т-образные, включая 10 гнезд 35°)", "qty": "24 шт." },
+          { "name": "Зажимы HJ-2 (3D угловые основания)", "qty": "4 шт." },
+          { "name": "Колёса поворотные Ø100 мм со стопором-тормозом", "qty": "4 шт." },
+          { "name": "Панели Картонпласт 5 мм (полка, задний щит, 2 борта)", "qty": "4 листа" },
+          { "name": "Защитные демпферные кольца Ø28 мм", "qty": "10 шт." },
+          { "name": "Контейнеры KLT под заклёпки и АКБ", "qty": "2 шт." }
+        ]
+      }
     }
   },
   "en": {
@@ -3565,6 +3777,206 @@
             "name": "M12 Leveling feet",
             "qty": "4 pcs"
           }
+        ]
+      }
+    },
+    "rivet_cabinet": {
+      "title": "Rivet Gun Cabinet 1750×950×600 (3×3 Holders 65° + Lock)",
+      "sopSubtitle": "Standard Operating Procedure • Lean Pipe Cabinet with Cartonplast Cladding & 9 Angled 65° Holders",
+      "libDesc": "Lockable 1750×950×600 mm Lean Pipe Ø28 mm cabinet enclosed in 5 mm Cartonplast panels. Features 3 transverse rows of 3 holders angled at 65° for 9 rivet guns.",
+      "steps": {
+        "0": {
+          "badge": "Cabinet Assembled",
+          "title": "9-Rivet Gun Lockable Cabinet Ready",
+          "desc": "Full 1750×950×600 mm Lean Pipe frame clad in Cartonplast with double doors on HJ-7 hinges and padlock hasp. Inside are 3 transverse beams holding 9 rivet gun holsters (3 per row) tilted at 65° from the rear wall.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 210, "y": 190, "z": 310, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "Frame 1750×950×600 mm (12 pipes + 8 HJ-2 clamps)",
+            "3 transverse bars 950 mm + 6 side braces 600 mm",
+            "9 angled 65° rivet gun holders (3×3, 160 mm + rubber rings)",
+            "5 mm Cartonplast panels + lockable double doors"
+          ]
+        },
+        "1": {
+          "badge": "Step 1 of 5",
+          "title": "Outer Cabinet Frame Assembly 1750×950×600 mm",
+          "desc": "Assemble bottom and top rectangular frames from 950 mm and 600 mm pipes, join them with four 1750 mm vertical uprights using eight 3D corner clamps HJ-2, and fit four M12 leveling feet.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 200, "y": 170, "z": 295, "tx": 0, "ty": 90, "tz": 0 },
+          "parts": [
+            "4 pcs × 1750 mm (vertical uprights)",
+            "4 pcs × 950 mm (top/bottom crossbars)",
+            "4 pcs × 600 mm (top/bottom depth rails)",
+            "8 pcs HJ-2 corner clamps + 4 M12 leveling feet"
+          ]
+        },
+        "2": {
+          "badge": "Step 2 of 5",
+          "title": "Installing 3 Transverse Tool-Holder Beams",
+          "desc": "Attach 600 mm side support rails and mount three 950 mm transverse bars across the cabinet width using HJ-1 T-clamps.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": -180, "y": 165, "z": 275, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "3 pcs × 950 mm (transverse holder beams)",
+            "6 pcs × 600 mm (tier side supports)",
+            "12 pcs HJ-1 clamps"
+          ]
+        },
+        "3": {
+          "badge": "Step 3 of 5",
+          "title": "Mounting 9 Rivet Gun Holders (3 per row) at 65° Angle",
+          "desc": "On each of the 3 transverse beams, fasten 3 HJ-1 clamps spaced at 280 mm. Set the 160 mm holder tubes at a 65° angle pointing away from the rear wall and fit protective rubber rings.",
+          "torque": "9.8 N·m (verify 65° angle)",
+          "cam": { "x": 105, "y": 140, "z": 225, "tx": 0, "ty": 95, "tz": -10 },
+          "parts": [
+            "9 pcs × 160 mm (65° angled holder sleeves)",
+            "9 pcs HJ-1 clamps (set to 65°)",
+            "9 pcs protective rubber bumper rings Ø28 mm"
+          ]
+        },
+        "4": {
+          "badge": "Step 4 of 5",
+          "title": "Cartonplast Panel Enclosure Cladding",
+          "desc": "Mount the rear panel (950×1750 mm), two side panels (600×1750 mm), roof, and bottom deck (950×600 mm) made of 5 mm corrugated polypropylene (Cartonplast).",
+          "torque": "5.0 N·m (panel clips & M5 screws)",
+          "cam": { "x": -205, "y": 180, "z": -275, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "1 Cartonplast sheet 950×1750×5 mm (rear wall)",
+            "2 Cartonplast sheets 600×1750×5 mm (side walls)",
+            "2 Cartonplast sheets 950×600×5 mm (top & bottom)"
+          ]
+        },
+        "5": {
+          "badge": "Step 5 of 5",
+          "title": "Lockable Double Doors & Loading 9 Rivet Guns",
+          "desc": "Hang the double Cartonplast doors on 4 HJ-7 swivel hinges, install the central steel padlock hasp with padlock, and place 9 rivet guns (3×3) into the 65° angled holders.",
+          "torque": "8.0 N·m (HJ-7 hinges & lock hasp)",
+          "cam": { "x": 185, "y": 170, "z": 295, "tx": 0, "ty": 95, "tz": 10 },
+          "parts": [
+            "2 Cartonplast door leaves 470×1720×5 mm",
+            "4 HJ-7 hinges + central hasp & padlock",
+            "9 pcs Cordless Rivet Guns"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          { "name": "Cabinet vertical corner uprights", "len": "1750 mm", "qty": "4 pcs" },
+          { "name": "Frame crossbars & 3 transverse holder bars", "len": "950 mm", "qty": "7 pcs" },
+          { "name": "Frame depth rails & tier side supports", "len": "600 mm", "qty": "10 pcs" },
+          { "name": "Angled 65° rivet gun holder sleeves", "len": "160 mm", "qty": "9 pcs" }
+        ],
+        "totalLen": "21.09 m (8 sticks × 3.0 m)",
+        "hardware": [
+          { "name": "HJ-1 clamps (T-type, incl. nine 65° holders)", "qty": "21 pcs" },
+          { "name": "HJ-2 clamps (3D corner)", "qty": "8 pcs" },
+          { "name": "HJ-7 swivel door hinges", "qty": "4 pcs" },
+          { "name": "5 mm Cartonplast panels (enclosure + 2 doors)", "qty": "7 sheets" },
+          { "name": "Steel padlock hasp + brass padlock", "qty": "1 set" },
+          { "name": "Rubber holder bumper rings Ø28 mm", "qty": "9 pcs" },
+          { "name": "M12 Leveling feet", "qty": "4 pcs" }
+        ]
+      }
+    },
+    "rivet_trolley": {
+      "title": "Mobile Heavy-Duty Trolley for 10 Rivet Guns",
+      "sopSubtitle": "Standard Operating Procedure • Shopfloor Transport Trolley 1150×650×1150 mm (2×5 Holders 35°)",
+      "libDesc": "Full-size mobile transport trolley 1150×650×1150 mm on four Ø100 mm swivel brake casters with 2 tiers of 5 angled 35° holders (10 rivet guns) and Cartonplast deck.",
+      "steps": {
+        "0": {
+          "badge": "Trolley Assembled",
+          "title": "Mobile 10-Rivet Gun Trolley Ready for Operation",
+          "desc": "Full-size 1150×650×1150 mm shopfloor trolley for transporting 10 rivet guns and fasteners across assembly stations. Features 2 transverse rows of 35° holders, Cartonplast shelf and shields, push handle, and brake casters.",
+          "torque": "9.8 N·m (frame) / 12.0 N·m (casters)",
+          "cam": { "x": 230, "y": 175, "z": 285, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "Mobile base 1150×650 mm on 4 casters Ø100 mm",
+            "Portal uprights 1050 mm with side braces",
+            "2 transverse bars × 5 angled 35° holders (10 guns)",
+            "Cartonplast shelf & side shields + 2 KLT bins"
+          ]
+        },
+        "1": {
+          "badge": "Step 1 of 5",
+          "title": "Reinforced 1150×650 mm Base & Casters Installation",
+          "desc": "Assemble base rectangle from two 1150 mm longitudinal pipes, two 650 mm side pipes, and a 650 mm center cross-brace. Secure corners with four HJ-2 clamps and bolt on four Ø100 mm swivel brake casters.",
+          "torque": "12.0 N·m (casters) / 9.8 N·m (clamps)",
+          "cam": { "x": 190, "y": 120, "z": 250, "tx": 0, "ty": 30, "tz": 0 },
+          "parts": [
+            "2 pcs × 1150 mm (base longitudinal pipes)",
+            "3 pcs × 650 mm (sides + center brace)",
+            "4 pcs HJ-2 clamps + 2 pcs HJ-1",
+            "4 swivel casters Ø100 mm with brakes"
+          ]
+        },
+        "2": {
+          "badge": "Step 2 of 5",
+          "title": "Portal Vertical Uprights & Side Stiffeners",
+          "desc": "Mount two 1050 mm rear tall posts and two 650 mm front posts, connecting them with 650 mm side braces and an 1150 mm top portal crossbar for high torsional rigidity.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": -195, "y": 165, "z": 265, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "2 pcs × 1050 mm (rear tall posts)",
+            "4 pcs × 650 mm (front posts & side braces)",
+            "1 pc × 1150 mm (top portal beam)",
+            "6 pcs HJ-1 clamps"
+          ]
+        },
+        "3": {
+          "badge": "Step 3 of 5",
+          "title": "2 Transverse Tiers & 10 Angled 35° Holders",
+          "desc": "Attach two 1150 mm transverse bars on Tier 1 and Tier 2. On each bar, install 5 holder tubes (180 mm) tilted at 35° via HJ-1 clamps with protective rubber rings.",
+          "torque": "9.8 N·m (35° holder alignment)",
+          "cam": { "x": 140, "y": 150, "z": 235, "tx": 0, "ty": 85, "tz": -10 },
+          "parts": [
+            "2 pcs × 1150 mm (Tier 1 & Tier 2 transverse bars)",
+            "10 pcs × 180 mm (35° rivet gun holders)",
+            "14 pcs HJ-1 clamps",
+            "10 pcs protective rubber rings Ø28 mm"
+          ]
+        },
+        "4": {
+          "badge": "Step 4 of 5",
+          "title": "Cartonplast Lower Shelf & Protective Shields",
+          "desc": "Fit the lower Cartonplast deck (1120×620×5 mm), rear protective backboard (1120×1050 mm), and side retaining walls (620×600 mm) to keep containers secure during transport.",
+          "torque": "5.0 N·m (Cartonplast clips)",
+          "cam": { "x": -180, "y": 160, "z": -240, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "1 Cartonplast sheet 1120×620×5 mm (lower deck)",
+            "1 Cartonplast sheet 1120×1050×5 mm (rear shield)",
+            "2 Cartonplast sheets 620×600×5 mm (side walls)"
+          ]
+        },
+        "5": {
+          "badge": "Step 5 of 5",
+          "title": "Push Handle, KLT Bins & Loading 10 Rivet Guns",
+          "desc": "Mount the 650 mm push handle on 220 mm outriggers, place 2 KLT bins with blind rivets and batteries on the lower deck, and load 10 rivet guns into the 35° holders.",
+          "torque": "9.8 N·м (handle) / Holster seating",
+          "cam": { "x": 225, "y": 175, "z": 275, "tx": 0, "ty": 70, "tz": 0 },
+          "parts": [
+            "1 pc × 650 mm (handle) + 2 pcs × 220 mm (outriggers)",
+            "2 KLT 400×300 mm bins (rivets & battery packs)",
+            "10 pcs Cordless Rivet Guns (in 35° holders)"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          { "name": "Longitudinal base, portal & 2 holder bars", "len": "1150 mm", "qty": "5 pcs" },
+          { "name": "Rear tall portal uprights", "len": "1050 mm", "qty": "2 pcs" },
+          { "name": "Base crossbars, front posts, braces & handle", "len": "650 mm", "qty": "8 pcs" },
+          { "name": "Push handle outriggers", "len": "220 mm", "qty": "2 pcs" },
+          { "name": "Angled 35° rivet gun holder tubes", "len": "180 mm", "qty": "10 pcs" }
+        ],
+        "totalLen": "15.29 m (6 sticks × 3.0 m)",
+        "hardware": [
+          { "name": "HJ-1 clamps (T-type, incl. ten 35° holders)", "qty": "24 pcs" },
+          { "name": "HJ-2 clamps (3D base corners)", "qty": "4 pcs" },
+          { "name": "Swivel casters Ø100 mm with total brake", "qty": "4 pcs" },
+          { "name": "5 mm Cartonplast panels (deck, rear shield, 2 sides)", "qty": "4 sheets" },
+          { "name": "Rubber holder bumper rings Ø28 mm", "qty": "10 pcs" },
+          { "name": "KLT storage bins for rivets & batteries", "qty": "2 pcs" }
         ]
       }
     }
@@ -4189,6 +4601,206 @@
           }
         ]
       }
+    },
+    "rivet_cabinet": {
+      "title": "Szafa na nitownice 1750×950×600 (3×3 gniazda 65° + Zamek)",
+      "sopSubtitle": "Procedura technologiczna • Szafa z rur Lean Pipe z obudową z Kartonplastu i 9 uchwytami 65°",
+      "libDesc": "Zamykana na kłódkę szafa 1750×950×600 mm z rur Lean Pipe Ø28 mm, obudowana płytami Kartonplast 5 mm. Wewnątrz 3 poprzeczne rzędy po 3 uchwyty pod kątem 65° na 9 nitownic.",
+      "steps": {
+        "0": {
+          "badge": "Szafa zmontowana",
+          "title": "Szafa na 9 nitownic gotowa do pracy",
+          "desc": "Konstrukcja z rur Lean Pipe 1750×950×600 mm obudowana płytami z kartonplastu z dwuskrzydłowymi drzwiami na zawiasach HJ-7 i zamknięciem na kłódkę. Wewnątrz 3 belki poprzeczne z 9 gniazdami na nitownice (3 w rzędzie) pod kątem 65° od tylnej ścianki.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 210, "y": 190, "z": 310, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "Rama 1750×950×600 mm (12 rur + 8 złączy HJ-2)",
+            "3 trawersy poprzeczne 950 mm + 6 podpór bocznych 600 mm",
+            "9 uchwytów na nitownice (3×3) pod kątem 65° (160 mm + odbojniki)",
+            "Poszycie Kartonplast 5 mm + drzwi zamykane na zamek"
+          ]
+        },
+        "1": {
+          "badge": "Krok 1 z 5",
+          "title": "Montaż ramy zewnętrznej szafy 1750×950×600 mm",
+          "desc": "Złóż dolną i górną ramę prostokątną z rur 950 mm i 600 mm, połącz je 4 pionowymi słupkami 1750 mm za pomocą 8 narożnych złączy 3D HJ-2 i wkręć 4 stopki regulacyjne M12.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 200, "y": 170, "z": 295, "tx": 0, "ty": 90, "tz": 0 },
+          "parts": [
+            "4 szt. × 1750 mm (słupki pionowe)",
+            "4 szt. × 950 mm (poprzeczki góra/dół)",
+            "4 szt. × 600 mm (boki góra/dół)",
+            "8 szt. złączy narożnych HJ-2 + 4 stopki M12"
+          ]
+        },
+        "2": {
+          "badge": "Krok 2 z 5",
+          "title": "Montaż 3 poprzecznych belek pod uchwyty wewnątrz szafy",
+          "desc": "Zamocuj boczne rury podporowe 600 mm i zainstaluj 3 belki poprzeczne 950 mm biegnące w poprzek szafy przy użyciu złączy HJ-1.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": -180, "y": 165, "z": 275, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "3 szt. × 950 mm (belki poprzeczne rzędów 1–3)",
+            "6 szt. × 600 mm (podpory boczne poziomów)",
+            "12 szt. złączy HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Krok 3 z 5",
+          "title": "Instalacja 9 uchwytów na nitownice (3 w rzędzie) pod kątem 65°",
+          "desc": "Na każdej z 3 belek poprzecznych zamontuj po 3 złącza HJ-1 w rozstawie co 280 mm. Ustaw tuleje uchwytów (160 mm) pod kątem 65° od tylnej ścianki szafy i załóż pierścienie ochronne.",
+          "torque": "9.8 N·m (kontrola kąta 65°)",
+          "cam": { "x": 105, "y": 140, "z": 225, "tx": 0, "ty": 95, "tz": -10 },
+          "parts": [
+            "9 szt. × 160 mm (tuleje uchwytów na nitownice 65°)",
+            "9 szt. złączy HJ-1 (ustawione pod 65°)",
+            "9 szt. gumowych pierścieni ochronnych Ø28 mm"
+          ]
+        },
+        "4": {
+          "badge": "Krok 4 z 5",
+          "title": "Obudowa korpusu szafy płytami z Kartonplastu",
+          "desc": "Zamocuj do stelaża tylną ściankę (950×1750 mm), dwie ścianki boczne (600×1750 mm), dach oraz dno (950×600 mm) z polipropylenu kanalikowego (Kartonplast 5 mm).",
+          "torque": "5.0 N·m (klipsy i śruby M5 z podkładką)",
+          "cam": { "x": -205, "y": 180, "z": -275, "tx": 0, "ty": 95, "tz": 0 },
+          "parts": [
+            "1 płyta Kartonplast 950×1750×5 mm (ściana tylna)",
+            "2 płyty Kartonplast 600×1750×5 mm (ściany boczne)",
+            "2 płyty Kartonplast 950×600×5 mm (dach i dno)"
+          ]
+        },
+        "5": {
+          "badge": "Krok 5 z 5",
+          "title": "Montaż drzwi na zamek i rozmieszczenie 9 nitownic",
+          "desc": "Zawieś dwuskrzydłowe drzwi z kartonplastu na 4 zawiasach HJ-7, zamontuj centralny skobel z kłódką i umieść 9 nitownic (3×3) w gniazdach pod kątem 65°.",
+          "torque": "8.0 N·m (zawiasy HJ-7 i zamknięcie)",
+          "cam": { "x": 185, "y": 170, "z": 295, "tx": 0, "ty": 95, "tz": 10 },
+          "parts": [
+            "2 skrzydła drzwi Kartonplast 470×1720×5 mm",
+            "4 zawiasy HJ-7 + skobel z kłódką",
+            "9 szt. nitownic akumulatorowych"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          { "name": "Słupki pionowe stelaża szafy", "len": "1750 mm", "qty": "4 szt." },
+          { "name": "Poprzeczki ramy i 3 trawersy uchwytów", "len": "950 mm", "qty": "7 szt." },
+          { "name": "Rury boczne ramy i podpór poziomów", "len": "600 mm", "qty": "10 szt." },
+          { "name": "Tuleje uchwytów na nitownice (kąt 65°)", "len": "160 mm", "qty": "9 szt." }
+        ],
+        "totalLen": "21.09 m (8 lasek po 3.0 m)",
+        "hardware": [
+          { "name": "Złącza HJ-1 (teowe, w tym 9 uchwytów 65°)", "qty": "21 szt." },
+          { "name": "Złącza HJ-2 (narożne 3D)", "qty": "8 szt." },
+          { "name": "Zawiasy drzwiowe obrotowe HJ-7", "qty": "4 szt." },
+          { "name": "Płyty Kartonplast 5 mm (korpus + 2 skrzydła drzwi)", "qty": "7 arkuszy" },
+          { "name": "Skobel stalowy + kłódka z kluczami", "qty": "1 kpl." },
+          { "name": "Pierścienie odbojowe gniazd Ø28 mm", "qty": "9 szt." },
+          { "name": "Stopki regulacyjne M12", "qty": "4 szt." }
+        ]
+      }
+    },
+    "rivet_trolley": {
+      "title": "Mobilny wózek na kołach na 10 nitownic",
+      "sopSubtitle": "Procedura technologiczna • Wózek transportowy 1150×650×1150 mm (2×5 uchwytów 35°)",
+      "libDesc": "Pełnowymiarowy mobilny wózek 1150×650×1150 mm na 4 kołach skrętnych Ø100 mm z hamulcem. Wyposażony w 2 rzędy po 5 uchwytów pod kątem 35° (na 10 nitownic) i półkę z kartonplastu.",
+      "steps": {
+        "0": {
+          "badge": "Wózek zmontowany",
+          "title": "Mobilny wózek na 10 nitownic gotowy do pracy",
+          "desc": "Pełnowymiarowy wózek transportowy 1150×650×1150 mm do rozwożenia 10 nitownic i osprzętu wzdłuż linii montażowej. 2 poprzeczne poziomy uchwytów pod kątem 35°, dolna półka i osłony z kartonplastu, uchwyt do pchania i koła z hamulcem.",
+          "torque": "9.8 N·m (rama) / 12.0 N·m (koła)",
+          "cam": { "x": 230, "y": 175, "z": 285, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "Podstawa mobilna 1150×650 mm na 4 kołach Ø100 mm",
+            "Rama portalowa 1050 mm ze stężeniami bocznymi",
+            "2 trawersy × 5 uchwytów pod kątem 35° (10 nitownic)",
+            "Półka i osłony Kartonplast + 2 pojemniki KLT"
+          ]
+        },
+        "1": {
+          "badge": "Krok 1 z 5",
+          "title": "Montaż wzmocnionej podstawy 1150×650 mm i kół",
+          "desc": "Złóż ramę podstawy z dwóch rur wzdłużnych 1150 mm, dwóch bocznych 650 mm i środkowej poprzeczki 650 mm. Skręć narożniki 4 złączami HJ-2 i zamontuj 4 koła skrętne Ø100 mm z hamulcem.",
+          "torque": "12.0 N·m (koła) / 9.8 N·m (złącza)",
+          "cam": { "x": 190, "y": 120, "z": 250, "tx": 0, "ty": 30, "tz": 0 },
+          "parts": [
+            "2 szt. × 1150 mm (rury wzdłużne podstawy)",
+            "3 szt. × 650 mm (boki + poprzeczka środkowa)",
+            "4 szt. złączy HJ-2 + 2 szt. HJ-1",
+            "4 koła skrętne Ø100 mm z hamulcem"
+          ]
+        },
+        "2": {
+          "badge": "Krok 2 z 5",
+          "title": "Montaż słupków pionowych portalu i wiązań bocznych",
+          "desc": "Zainstaluj tylne wysokie słupki 1050 mm oraz przednie słupki 650 mm, połącz je bocznymi poręczami 650 mm i górną belką poprzeczną 1150 mm dla pełnej sztywności podczas jazdy.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": -195, "y": 165, "z": 265, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "2 szt. × 1050 mm (tylne słupki portalu)",
+            "4 szt. × 650 mm (przednie słupki i wiązania boczne)",
+            "1 szt. × 1150 mm (górna belka portalu)",
+            "6 szt. złączy HJ-1"
+          ]
+        },
+        "3": {
+          "badge": "Krok 3 z 5",
+          "title": "Montaż 2 poziomów trawers i 10 uchwytów pod kątem 35°",
+          "desc": "Zamocuj 2 belki poprzeczne 1150 mm na dolnym i górnym poziomie. Na każdej belce zamontuj po 5 uchwytów (180 mm) przez złącza HJ-1 pod kątem 35° z gumowymi pierścieniami ochronnymi.",
+          "torque": "9.8 N·m (ustawienie kąta 35°)",
+          "cam": { "x": 140, "y": 150, "z": 235, "tx": 0, "ty": 85, "tz": -10 },
+          "parts": [
+            "2 szt. × 1150 mm (trawersy poprzeczne poziomów 1 i 2)",
+            "10 szt. × 180 mm (uchwyty na nitownice pod 35°)",
+            "14 szt. złączy HJ-1",
+            "10 szt. pierścieni ochronnych Ø28 mm"
+          ]
+        },
+        "4": {
+          "badge": "Krok 4 z 5",
+          "title": "Montaż dolnej półki i osłon bocznych z Kartonplastu",
+          "desc": "Ułóż na podstawie dolną półkę z kartonplastu (1120×620×5 mm), zamocuj tylną osłonę (1120×1050 mm) oraz burty boczne (620×600 mm) zabezpieczające pojemniki w trakcie jazdy.",
+          "torque": "5.0 N·m (klipsy mocujące kartonplast)",
+          "cam": { "x": -180, "y": 160, "z": -240, "tx": 0, "ty": 65, "tz": 0 },
+          "parts": [
+            "1 płyta Kartonplast 1120×620×5 mm (półka dolna)",
+            "1 płyta Kartonplast 1120×1050×5 mm (ekran tylny)",
+            "2 płyty Kartonplast 620×600×5 mm (burty boczne)"
+          ]
+        },
+        "5": {
+          "badge": "Krok 5 z 5",
+          "title": "Montaż uchwytu do pchania i załadunek 10 nitownic",
+          "desc": "Zamontuj boczny uchwyt manewrowy 650 mm na wysięgnikach 220 mm, ustaw na dolnej półce 2 pojemniki KLT z nitami i akumulatorami oraz umieść 10 nitownic w gniazdach 35°.",
+          "torque": "9.8 N·m (uchwyt) / Osadzenie w gniazdach 35°",
+          "cam": { "x": 225, "y": 175, "z": 275, "tx": 0, "ty": 70, "tz": 0 },
+          "parts": [
+            "1 szt. × 650 mm (rękojeść) + 2 szt. × 220 mm (wysięgniki)",
+            "2 pojemniki KLT 400×300 mm (nity zrywalne i akumulatory)",
+            "10 szt. nitownic (w uchwytach 35°)"
+          ]
+        }
+      },
+      "bom": {
+        "pipes": [
+          { "name": "Belki wzdłużne ramy, portalu i 2 trawers", "len": "1150 mm", "qty": "5 szt." },
+          { "name": "Tylne wysokie słupki portalu", "len": "1050 mm", "qty": "2 szt." },
+          { "name": "Poprzeczki podstawy, słupki, wiązania i uchwyt", "len": "650 mm", "qty": "8 szt." },
+          { "name": "Wysięgniki uchwytu manewrowego", "len": "220 mm", "qty": "2 szt." },
+          { "name": "Tuleje uchwytów na nitownice (kąt 35°)", "len": "180 mm", "qty": "10 szt." }
+        ],
+        "totalLen": "15.29 m (6 lasek po 3.0 m)",
+        "hardware": [
+          { "name": "Złącza HJ-1 (teowe, w tym 10 gniazd 35°)", "qty": "24 szt." },
+          { "name": "Złącza HJ-2 (narożne 3D podstawy)", "qty": "4 szt." },
+          { "name": "Koła skrętne Ø100 mm z hamulcem", "qty": "4 szt." },
+          { "name": "Płyty Kartonplast 5 mm (półka, ekran tylny, 2 burty)", "qty": "4 arkusze" },
+          { "name": "Pierścienie odbojowe gniazd Ø28 mm", "qty": "10 szt." },
+          { "name": "Pojemniki KLT na nity i akumulatory", "qty": "2 szt." }
+        ]
+      }
     }
   }
 };
@@ -4198,7 +4810,7 @@
       const targetLang = (projectsLocale[lang]) ? lang : 'ru';
       const source = projectsLocale[targetLang] || projectsLocale['ru'];
       if (!source) return;
-      for (const pid of ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack']) {
+      for (const pid of ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack', 'rivet_cabinet', 'rivet_trolley']) {
         if (source[pid]) {
           if (!projectsDB[pid]) {
             projectsDB[pid] = JSON.parse(JSON.stringify(source[pid]));
@@ -4375,6 +4987,20 @@
           cat: t('catFlowRack', 'Гравитационный склад'),
           tag: 'GRAVITY FIFO',
           icon: '📦',
+          statusText: t('libReady', 'Готово')
+        },
+        {
+          id: 'rivet_cabinet',
+          cat: t('catRivetCabinet', 'Шкаф 9 нитовниц (65°)'),
+          tag: 'TOOL CABINET',
+          icon: '🔒',
+          statusText: t('libReady', 'Готово')
+        },
+        {
+          id: 'rivet_trolley',
+          cat: t('catRivetTrolley', 'Возик 10 нитовниц (35°)'),
+          tag: 'MOBILE TROLLEY',
+          icon: '🔫',
           statusText: t('libReady', 'Готово')
         }
       ];
@@ -6922,6 +7548,10 @@
         buildKLTCart();
       } else if (projId === 'fifo_rack') {
         buildFIFORack();
+      } else if (projId === 'rivet_cabinet') {
+        buildRivetCabinet();
+      } else if (projId === 'rivet_trolley') {
+        buildRivetTrolley();
       }
 
       // Build BOM Drawer Content
@@ -7321,7 +7951,14 @@
         rackWidth: "Ширина стеллажа",
         rearUpright: "Задняя стойка",
         frontUpright: "Передняя стойка",
-        rollerTrack: "Роликовый трек"
+        rollerTrack: "Роликовый трек",
+        cabinetWidth: "Ширина шкафа",
+        cabinetHeight: "Высота шкафа",
+        cabinetDepth: "Глубина шкафа",
+        holderAngle35: "Держатель 35°",
+        trolleyWidth: "Ширина возика",
+        trolleyDepth: "Глубина возика",
+        trolleyHeight: "Высота возика"
       },
       en: {
         crossbar: "Crossbar",
@@ -7344,7 +7981,14 @@
         rackWidth: "Rack Width",
         rearUpright: "Rear Upright",
         frontUpright: "Front Upright",
-        rollerTrack: "Roller Track"
+        rollerTrack: "Roller Track",
+        cabinetWidth: "Cabinet Width",
+        cabinetHeight: "Cabinet Height",
+        cabinetDepth: "Cabinet Depth",
+        holderAngle35: "35° Holder",
+        trolleyWidth: "Trolley Width",
+        trolleyDepth: "Trolley Depth",
+        trolleyHeight: "Trolley Height"
       },
       pl: {
         crossbar: "Poprzeczka",
@@ -7367,7 +8011,14 @@
         rackWidth: "Szerokość regału",
         rearUpright: "Tylny słupek",
         frontUpright: "Przedni słupek",
-        rollerTrack: "Tor rolkowy"
+        rollerTrack: "Tor rolkowy",
+        cabinetWidth: "Szerokość szafy",
+        cabinetHeight: "Wysokość szafy",
+        cabinetDepth: "Głębokość szafy",
+        holderAngle35: "Uchwyt 35°",
+        trolleyWidth: "Szerokość wózka",
+        trolleyDepth: "Głębokość wózka",
+        trolleyHeight: "Wysokość wózka"
       }
     };
 
@@ -7538,6 +8189,46 @@
         sFront.position.set(118, 65, 70);
         dimensionsGroup.add(sFront);
         dimensionsGroup.add(createDimLine(new THREE.Vector3(100, 10, 70), new THREE.Vector3(100, 120, 70), new THREE.Vector3(18, 0, 0)));
+
+      } else if (projId === 'rivet_cabinet') {
+        const sW = createDimensionSprite(`950 ${unit}`, d.cabinetWidth);
+        sW.position.set(0, 195, 68);
+        dimensionsGroup.add(sW);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-95, 180, 60), new THREE.Vector3(95, 180, 60), new THREE.Vector3(0, 12, 8)));
+
+        const sH = createDimensionSprite(`1750 ${unit}`, d.cabinetHeight);
+        sH.position.set(115, 95, -60);
+        dimensionsGroup.add(sH);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(95, 8, -60), new THREE.Vector3(95, 180, -60), new THREE.Vector3(18, 0, 0)));
+
+        const sD = createDimensionSprite(`600 ${unit}`, d.cabinetDepth);
+        sD.position.set(-115, 20, 0);
+        dimensionsGroup.add(sD);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-95, 8, 60), new THREE.Vector3(-95, 8, -60), new THREE.Vector3(-18, 8, 0)));
+
+        const sAngle = createDimensionSprite(`65° / 160 ${unit}`, d.holderAngle35);
+        sAngle.position.set(0, 110, 16);
+        dimensionsGroup.add(sAngle);
+
+      } else if (projId === 'rivet_trolley') {
+        const sW = createDimensionSprite(`1150 ${unit}`, d.trolleyWidth);
+        sW.position.set(0, 30, 82);
+        dimensionsGroup.add(sW);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-115, 18, 65), new THREE.Vector3(115, 18, 65), new THREE.Vector3(0, 8, 16)));
+
+        const sD = createDimensionSprite(`650 ${unit}`, d.trolleyDepth);
+        sD.position.set(-135, 30, 0);
+        dimensionsGroup.add(sD);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-115, 18, 65), new THREE.Vector3(-115, 18, -65), new THREE.Vector3(-18, 8, 0)));
+
+        const sH = createDimensionSprite(`1150 ${unit}`, d.trolleyHeight);
+        sH.position.set(135, 72, -65);
+        dimensionsGroup.add(sH);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(115, 18, -65), new THREE.Vector3(115, 125, -65), new THREE.Vector3(18, 0, 0)));
+
+        const sAngle = createDimensionSprite(`35° (10 шт.)`, d.holderAngle35);
+        sAngle.position.set(0, 134, 15);
+        dimensionsGroup.add(sAngle);
       }
 
       dimensionsGroup.visible = showDimensions;
@@ -7988,6 +8679,506 @@
       registerScenePart("Контейнер FIFO Синий (Выдача)", "part", 5, fifoBox2);
       registerScenePart("Контейнер FIFO Желтый (Очередь)", "part", 5, fifoBox3);
       registerScenePart("Контейнер FIFO Синий (Очередь)", "part", 5, fifoBox4);
+    }
+
+    // -------------------------------------------------------------
+    // RIVET GUN (НИТОВНИЦА) & 35° HOLDER HOLSTER 3D GENERATORS
+    // -------------------------------------------------------------
+    function createRivetGunMesh() {
+      const g = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0284C7, roughness: 0.32, metalness: 0.25 });
+      const gripMat = new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.75, metalness: 0.1 });
+      const noseMat = new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.2, metalness: 0.85 });
+      const cupMat = new THREE.MeshStandardMaterial({ color: 0xF7A600, roughness: 0.3, metalness: 0.15, transparent: true, opacity: 0.88 });
+      const trigMat = new THREE.MeshStandardMaterial({ color: 0xEF4444, roughness: 0.4, metalness: 0.2 });
+
+      // Main motor/hydraulic barrel along Z
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.2, 22, 20), bodyMat);
+      barrel.rotation.x = Math.PI / 2;
+      barrel.position.set(0, 12, 0);
+      barrel.castShadow = true;
+      g.add(barrel);
+
+      // Steel Pulling Nose Cone (points towards -Z into the 35° holster)
+      const noseCone = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 3.2, 11, 18), noseMat);
+      noseCone.rotation.x = Math.PI / 2;
+      noseCone.position.set(0, 12, -16);
+      noseCone.castShadow = true;
+      g.add(noseCone);
+
+      const noseTip = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.3, 5, 16), clampBoltMat);
+      noseTip.rotation.x = Math.PI / 2;
+      noseTip.position.set(0, 12, -23.5);
+      g.add(noseTip);
+
+      // Rear Spent Mandrel Collector Bottle (+Z)
+      const collector = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 2.8, 9, 18), cupMat);
+      collector.rotation.x = Math.PI / 2;
+      collector.position.set(0, 12, 15.5);
+      g.add(collector);
+
+      // Ergonomic Pistol Grip
+      const grip = new THREE.Mesh(new THREE.BoxGeometry(4.4, 15, 6.2), gripMat);
+      grip.position.set(0, 3.5, 2.5);
+      grip.rotation.x = 0.22;
+      grip.castShadow = true;
+      g.add(grip);
+
+      // Red Trigger
+      const trigger = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.6, 2.2), trigMat);
+      trigger.position.set(0, 7.8, -1.8);
+      g.add(trigger);
+
+      // Li-Ion 18V Battery Pack or Base Foot
+      const battery = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.8, 10.5), gripMat);
+      battery.position.set(0, -4.5, 4.0);
+      battery.castShadow = true;
+      g.add(battery);
+
+      const batStripe = new THREE.Mesh(new THREE.BoxGeometry(7.4, 1.2, 8.5), cupMat);
+      batStripe.position.set(0, -4.5, 4.0);
+      g.add(batStripe);
+
+      return g;
+    }
+
+    function createCartonplastMaterial(colorHex = 0x1E3A5F, opacityVal = 0.76) {
+      return new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.35,
+        metalness: 0.12,
+        transparent: opacityVal < 1.0,
+        opacity: opacityVal,
+        side: THREE.DoubleSide
+      });
+    }
+
+    // -------------------------------------------------------------
+    // PROJECT 5: LEAN PIPE CABINET FOR RIVET GUNS (1750x950x600 mm)
+    // -------------------------------------------------------------
+    function buildRivetCabinet() {
+      // Scale convention: 200 scene units = 1000 mm (0.2 units per mm)
+      // Narrower width 950 mm -> X from -95 to +95 (190 units)
+      // Height 1750 mm -> Y from 8 to 183 (175 units + feet)
+      // Depth 600 mm -> Z from -60 to +60 (120 units)
+      const W2 = 95, D2 = 60, Y_btm = 8, Y_top = 183;
+
+      const BFL = new THREE.Vector3(-W2, Y_btm, D2);
+      const BFR = new THREE.Vector3(W2, Y_btm, D2);
+      const BBL = new THREE.Vector3(-W2, Y_btm, -D2);
+      const BBR = new THREE.Vector3(W2, Y_btm, -D2);
+
+      const TFL = new THREE.Vector3(-W2, Y_top, D2);
+      const TFR = new THREE.Vector3(W2, Y_top, D2);
+      const TBL = new THREE.Vector3(-W2, Y_top, -D2);
+      const TBR = new THREE.Vector3(W2, Y_top, -D2);
+
+      // STEP 1: Outer Lean Pipe Frame (1750x950x600 mm) + 8 HJ-2 Corner Clamps + 4 M12 Feet
+      const bFront = createPipeMesh(BFL, BFR, chromePipeMat);
+      const bBack  = createPipeMesh(BBL, BBR, chromePipeMat);
+      const bLeft  = createPipeMesh(BFL, BBL, chromePipeMat);
+      const bRight = createPipeMesh(BFR, BBR, chromePipeMat);
+
+      const tFront = createPipeMesh(TFL, TFR, chromePipeMat);
+      const tBack  = createPipeMesh(TBL, TBR, chromePipeMat);
+      const tLeft  = createPipeMesh(TFL, TBL, chromePipeMat);
+      const tRight = createPipeMesh(TFR, TBR, chromePipeMat);
+
+      const postFL = createPipeMesh(BFL, TFL, chromePipeMat);
+      const postFR = createPipeMesh(BFR, TFR, chromePipeMat);
+      const postBL = createPipeMesh(BBL, TBL, chromePipeMat);
+      const postBR = createPipeMesh(BBR, TBR, chromePipeMat);
+
+      stepGroups[1].add(bFront, bBack, bLeft, bRight, tFront, tBack, tLeft, tRight, postFL, postFR, postBL, postBR);
+      registerScenePart("Нижняя поперечина передняя 950 мм", "pipe", 1, bFront, 950);
+      registerScenePart("Нижняя поперечина задняя 950 мм", "pipe", 1, bBack, 950);
+      registerScenePart("Нижняя боковина левая 600 мм", "pipe", 1, bLeft, 600);
+      registerScenePart("Нижняя боковина правая 600 мм", "pipe", 1, bRight, 600);
+      registerScenePart("Верхняя поперечина передняя 950 мм", "pipe", 1, tFront, 950);
+      registerScenePart("Верхняя поперечина задняя 950 мм", "pipe", 1, tBack, 950);
+      registerScenePart("Верхняя боковина левая 600 мм", "pipe", 1, tLeft, 600);
+      registerScenePart("Верхняя боковина правая 600 мм", "pipe", 1, tRight, 600);
+      registerScenePart("Стойка передняя левая 1750 мм", "pipe", 1, postFL, 1750);
+      registerScenePart("Стойка передняя правая 1750 мм", "pipe", 1, postFR, 1750);
+      registerScenePart("Стойка задняя левая 1750 мм", "pipe", 1, postBL, 1750);
+      registerScenePart("Стойка задняя правая 1750 мм", "pipe", 1, postBR, 1750);
+
+      // 8 HJ-2 3D Corner Clamps
+      const corners = [
+        [BFL, 1, 1, -1, "Зажим HJ-2 нижний передний левый"],
+        [BFR, -1, 1, -1, "Зажим HJ-2 нижний передний правый"],
+        [BBL, 1, 1, 1, "Зажим HJ-2 нижний задний левый"],
+        [BBR, -1, 1, 1, "Зажим HJ-2 нижний задний правый"],
+        [TFL, 1, -1, -1, "Зажим HJ-2 верхний передний левый"],
+        [TFR, -1, -1, -1, "Зажим HJ-2 верхний передний правый"],
+        [TBL, 1, -1, 1, "Зажим HJ-2 верхний задний левый"],
+        [TBR, -1, -1, 1, "Зажим HJ-2 верхний задний правый"]
+      ];
+      corners.forEach(([pt, sx, sy, sz, label]) => {
+        const c = createHJ2GroupMesh(pt, new THREE.Vector3(sx, 0, 0), new THREE.Vector3(0, sy, 0), new THREE.Vector3(0, 0, sz));
+        stepGroups[1].add(c);
+        registerScenePart(label, "clamp", 1, c);
+      });
+
+      // 4 M12 Leveling Feet
+      [[-W2, 0, D2], [W2, 0, D2], [-W2, 0, -D2], [W2, 0, -D2]].forEach((coords, idx) => {
+        const foot = createM12FootMesh(new THREE.Vector3(coords[0], coords[1], coords[2]));
+        stepGroups[1].add(foot);
+        registerScenePart("Регулируемая опора M12 №" + (idx + 1), "hardware", 1, foot);
+      });
+
+      // STEP 2: 3 Transverse Tool-Holder Rows across the cabinet (Y = 48, 88, 128 -> so top guns stay inside cabinet roof)
+      const rowHeights = [48, 88, 128];
+      const rowZ = -18; // Positioned inside cabinet towards rear wall so tools fit comfortably inside doors
+      rowHeights.forEach((ry, rIdx) => {
+        const rowNum = rIdx + 1;
+        // Side support arms from front-to-back posts at height ry
+        const sL1 = new THREE.Vector3(-W2, ry, -D2);
+        const sL2 = new THREE.Vector3(-W2, ry, D2);
+        const sR1 = new THREE.Vector3(W2, ry, -D2);
+        const sR2 = new THREE.Vector3(W2, ry, D2);
+
+        const sidePipeL = createPipeMesh(sL1, sL2, chromePipeMat);
+        const sidePipeR = createPipeMesh(sR1, sR2, chromePipeMat);
+        stepGroups[2].add(sidePipeL, sidePipeR);
+        registerScenePart(`Боковая опора ряда ${rowNum} левая 600 мм`, "pipe", 2, sidePipeL, 600);
+        registerScenePart(`Боковая опора ряда ${rowNum} правая 600 мм`, "pipe", 2, sidePipeR, 600);
+
+        // Transverse pipe across the cabinet (950 mm)
+        const pL = new THREE.Vector3(-W2, ry, rowZ);
+        const pR = new THREE.Vector3(W2, ry, rowZ);
+        const crossPipe = createPipeMesh(pL, pR, centralPipeMat);
+        stepGroups[2].add(crossPipe);
+        registerScenePart(`Поперечная балка держателей (Ряд ${rowNum}) 950 мм`, "pipe", 2, crossPipe, 950);
+
+        // Clamps HJ-1 securing side arms and transverse bar
+        const cL = createHJ1GroupMesh(pL, new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+        const cR = createHJ1GroupMesh(pR, new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0));
+        const cBL = createHJ1GroupMesh(sL1, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+        const cBR = createHJ1GroupMesh(sR1, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+        stepGroups[2].add(cL, cR, cBL, cBR);
+        registerScenePart(`Зажим HJ-1 траверсы ряда ${rowNum} (левый)`, "clamp", 2, cL);
+        registerScenePart(`Зажим HJ-1 траверсы ряда ${rowNum} (правый)`, "clamp", 2, cR);
+        registerScenePart(`Зажим HJ-1 стойки ряда ${rowNum} (левый)`, "clamp", 2, cBL);
+        registerScenePart(`Зажим HJ-1 стойки ряда ${rowNum} (правый)`, "clamp", 2, cBR);
+      });
+
+      // STEP 3: 9 Angled 65° Holders (3 per row) looking away from rear cabinet wall
+      // Angle 65° from vertical / rear wall (25° above horizontal forward) so rivet gun points towards user
+      const angle65Rad = THREE.MathUtils.degToRad(65);
+      const holderLenUnits = 24; // ~160 mm holder sleeve
+      const dY = Math.cos(angle65Rad) * holderLenUnits;
+      const dZ = Math.sin(angle65Rad) * holderLenUnits;
+      const xPositions3 = [-56, 0, 56]; // 3 holders per row (spacing 280 mm)
+      const capGeo = new THREE.CylinderGeometry(R_pipe * 1.25, R_pipe * 1.25, 4.5, 24);
+      const vHolderDir = new THREE.Vector3(0, dY, dZ).normalize();
+      const holderQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), vHolderDir);
+
+      let holderCounter = 1;
+      rowHeights.forEach((ry) => {
+        xPositions3.forEach((hx) => {
+          const basePt = new THREE.Vector3(hx, ry, rowZ);
+          const tipPt = new THREE.Vector3(hx, ry + dY, rowZ + dZ);
+
+          // HJ-1 clamp tilted at 65° from cabinet wall
+          const hjHolder = createHJ1GroupMesh(basePt, new THREE.Vector3(1, 0, 0), vHolderDir);
+          stepGroups[3].add(hjHolder);
+          registerScenePart(`Крепеж-зажим HJ-1 держателя 65° №${holderCounter}`, "clamp", 3, hjHolder);
+
+          // Angled 65° Holster Tube (160 mm)
+          const hPipe = createPipeMesh(basePt, tipPt, yellowPipeMat);
+          stepGroups[3].add(hPipe);
+          registerScenePart(`Держатель нитовницы 65° №${holderCounter} (160 мм)`, "pipe", 3, hPipe, 160);
+
+          // Protective Collar Ring at entrance of holder
+          const collar = new THREE.Mesh(capGeo, rubberCapMat);
+          collar.position.copy(tipPt);
+          collar.quaternion.copy(holderQuat);
+          stepGroups[3].add(collar);
+          registerScenePart(`Демпферное кольцо гнезда №${holderCounter}`, "cap", 3, collar);
+
+          holderCounter++;
+        });
+      });
+
+      // STEP 4: Cartonplast (Сотовый полипропилен 5 мм) Exterior Cladding OVER the Pipes (Back, Left, Right, Top, Bottom)
+      const cpBackMat = createCartonplastMaterial(0x1E293B, 0.94);
+      const cpSideMat = createCartonplastMaterial(0x1E3A5F, 0.68);
+      const cpEdgeMat = new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.75 });
+
+      function addCartonplastPanel(w, h, d, pos, mat, name) {
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(pos);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), cpEdgeMat);
+        mesh.add(edges);
+        stepGroups[4].add(mesh);
+        registerScenePart(name, "board", 4, mesh);
+        return mesh;
+      }
+
+      const H_cab = Y_top - Y_btm;
+      const Y_mid = (Y_top + Y_btm) / 2;
+      // Offset outside pipe + clamp outer radius (R_pipe + clamp thickness + half sheet = ~7.8 units)
+      const extOffset = R_pipe + 3.4;
+      const fullW = (W2 + extOffset) * 2;
+      const fullD = (D2 + extOffset) * 2;
+      const fullH = H_cab + R_pipe * 2 + 2;
+
+      addCartonplastPanel(fullW, fullH, 1.8, new THREE.Vector3(0, Y_mid, -D2 - extOffset), cpBackMat, "Задняя стенка Картонпласт поверх труб 950×1750×5 мм");
+      addCartonplastPanel(1.8, fullH, fullD, new THREE.Vector3(-W2 - extOffset, Y_mid, 0), cpSideMat, "Левая стенка Картонпласт поверх труб 600×1750×5 мм");
+      addCartonplastPanel(1.8, fullH, fullD, new THREE.Vector3(W2 + extOffset, Y_mid, 0), cpSideMat, "Правая стенка Картонпласт поверх труб 600×1750×5 мм");
+      addCartonplastPanel(fullW + 1.8, 1.8, fullD + 1.8, new THREE.Vector3(0, Y_top + extOffset, 0), cpSideMat, "Крыша шкафа Картонпласт поверх труб 950×600×5 мм");
+      addCartonplastPanel(W2 * 2 - R_pipe * 2, 2.2, D2 * 2 - R_pipe * 2, new THREE.Vector3(0, Y_btm + R_pipe + 1.1, 0), cpBackMat, "Настил дна Картонпласт поверх нижних труб 950×600×5 мм");
+
+      // STEP 5: Lockable Double Doors (Cartonplast OVER front pipes + Hinges HJ-7 + Padlock Hasp) & 9 Rivet Guns in 65° Holders
+      const doorMat = createCartonplastMaterial(0x0F172A, 0.42);
+      const doorW = W2 + extOffset - 0.6;
+      const doorH = fullH - 2;
+      const doorZ = D2 + extOffset;
+
+      const leftDoorGroup = new THREE.Group();
+      leftDoorGroup.position.set(-W2 - extOffset + 0.4, Y_mid, doorZ);
+      const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 1.6), doorMat);
+      leftPanel.position.set(doorW / 2, 0, 0);
+      leftPanel.add(new THREE.LineSegments(new THREE.EdgesGeometry(leftPanel.geometry), new THREE.LineBasicMaterial({ color: 0xF7A600 })));
+      leftDoorGroup.add(leftPanel);
+      stepGroups[5].add(leftDoorGroup);
+      registerScenePart("Створка двери левая Картонпласт поверх труб 475×1750 мм", "board", 5, leftDoorGroup);
+
+      const rightDoorGroup = new THREE.Group();
+      rightDoorGroup.position.set(W2 + extOffset - 0.4, Y_mid, doorZ);
+      const rightPanel = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 1.6), doorMat);
+      rightPanel.position.set(-doorW / 2, 0, 0);
+      rightPanel.add(new THREE.LineSegments(new THREE.EdgesGeometry(rightPanel.geometry), new THREE.LineBasicMaterial({ color: 0xF7A600 })));
+      rightDoorGroup.add(rightPanel);
+      stepGroups[5].add(rightDoorGroup);
+      registerScenePart("Створка двери правая Картонпласт поверх труб 475×1750 мм", "board", 5, rightDoorGroup);
+
+      // 4 Door Hinges HJ-7
+      [[ -W2, 45 ], [ -W2, 150 ], [ W2, 45 ], [ W2, 150 ]].forEach(([hx, hy], idx) => {
+        const hinge = createHJ7GroupMesh(new THREE.Vector3(hx, hy, D2), new THREE.Vector3(0, 1, 0));
+        stepGroups[5].add(hinge);
+        registerScenePart("Петля двери шарнирная HJ-7 №" + (idx + 1), "clamp", 5, hinge);
+      });
+
+      // Central Lock Hasp + Brass Padlock mounted on the outer door surface
+      const lockGroup = new THREE.Group();
+      lockGroup.position.set(0, Y_mid, doorZ + 1.4);
+      const haspPlateL = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 1.2), clampMetalMat);
+      haspPlateL.position.set(-5.5, 0, 0);
+      const haspPlateR = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 1.2), clampMetalMat);
+      haspPlateR.position.set(5.5, 0, 0);
+      const padlockBody = new THREE.Mesh(new THREE.BoxGeometry(7, 9, 3.5), yellowPipeMat);
+      padlockBody.position.set(0, -4, 2.2);
+      const shackle = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.7, 10, 20, Math.PI), clampBoltMat);
+      shackle.position.set(0, 0.8, 2.2);
+      lockGroup.add(haspPlateL, haspPlateR, padlockBody, shackle);
+      stepGroups[5].add(lockGroup);
+      registerScenePart("Запорные проушины и навесной замок шкафа", "hardware", 5, lockGroup);
+
+      // 9 Rivet Guns seated inside the 65° holders
+      let gunIdx = 1;
+      rowHeights.forEach((ry) => {
+        xPositions3.forEach((hx) => {
+          const gun = createRivetGunMesh();
+          const tipPt = new THREE.Vector3(hx, ry + dY, rowZ + dZ);
+          gun.position.copy(tipPt).addScaledVector(vHolderDir, 4);
+          gun.rotation.x = -(Math.PI / 2 - angle65Rad);
+          stepGroups[5].add(gun);
+          registerScenePart(`Нитовница (заклёпочник) №${gunIdx}`, "part", 5, gun);
+          gunIdx++;
+        });
+      });
+    }
+
+    // -------------------------------------------------------------
+    // PROJECT 6: MOBILE HEAVY-DUTY TROLLEY FOR 10 RIVET GUNS
+    // -------------------------------------------------------------
+    function buildRivetTrolley() {
+      // Non-compact industrial mobile trolley: 1150 x 650 x 1150 mm (holds 10 rivet guns in 2 rows x 5 angled 35° holders)
+      // Width 1150 mm -> X from -115 to +115 (230 units)
+      // Depth 650 mm -> Z from -65 to +65 (130 units)
+      // Base height Y = 18 (on Ø100 mm casters), Top Y = 128
+      const W2 = 115, D2 = 65, Y_base = 18, Y_top = 128;
+
+      const BFL = new THREE.Vector3(-W2, Y_base, D2);
+      const BFR = new THREE.Vector3(W2, Y_base, D2);
+      const BBL = new THREE.Vector3(-W2, Y_base, -D2);
+      const BBR = new THREE.Vector3(W2, Y_base, -D2);
+
+      // STEP 1: Reinforced Mobile Base Frame (1150x650 mm) + 4 HJ-2 Clamps + 4 Swivel Brake Casters
+      const bFront = createPipeMesh(BFL, BFR, chromePipeMat);
+      const bBack  = createPipeMesh(BBL, BBR, chromePipeMat);
+      const bLeft  = createPipeMesh(BFL, BBL, chromePipeMat);
+      const bRight = createPipeMesh(BFR, BBR, chromePipeMat);
+      const bMid   = createPipeMesh(new THREE.Vector3(0, Y_base, D2), new THREE.Vector3(0, Y_base, -D2), chromePipeMat);
+
+      stepGroups[1].add(bFront, bBack, bLeft, bRight, bMid);
+      registerScenePart("Продольная балка рамы передняя 1150 мм", "pipe", 1, bFront, 1150);
+      registerScenePart("Продольная балка рамы задняя 1150 мм", "pipe", 1, bBack, 1150);
+      registerScenePart("Поперечная балка рамы левая 650 мм", "pipe", 1, bLeft, 650);
+      registerScenePart("Поперечная балка рамы правая 650 мм", "pipe", 1, bRight, 650);
+      registerScenePart("Центральная траверса жесткости 650 мм", "pipe", 1, bMid, 650);
+
+      // 4 Corner HJ-2 + 2 Center HJ-1
+      const hj2_FL = createHJ2GroupMesh(BFL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_FR = createHJ2GroupMesh(BFR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_BL = createHJ2GroupMesh(BBL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj2_BR = createHJ2GroupMesh(BBR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj1_mF = createHJ1GroupMesh(new THREE.Vector3(0, Y_base, D2), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1));
+      const hj1_mB = createHJ1GroupMesh(new THREE.Vector3(0, Y_base, -D2), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[1].add(hj2_FL, hj2_FR, hj2_BL, hj2_BR, hj1_mF, hj1_mB);
+      registerScenePart("Зажим HJ-2 базовый передний левый", "clamp", 1, hj2_FL);
+      registerScenePart("Зажим HJ-2 базовый передний правый", "clamp", 1, hj2_FR);
+      registerScenePart("Зажим HJ-2 базовый задний левый", "clamp", 1, hj2_BL);
+      registerScenePart("Зажим HJ-2 базовый задний правый", "clamp", 1, hj2_BR);
+      registerScenePart("Зажим HJ-1 центральной стяжки передний", "clamp", 1, hj1_mF);
+      registerScenePart("Зажим HJ-1 центральной стяжки задний", "clamp", 1, hj1_mB);
+
+      // 4 Heavy-Duty Casters Ø100 mm
+      [[-W2 + 6, 5, D2 - 6], [W2 - 6, 5, D2 - 6], [-W2 + 6, 5, -D2 + 6], [W2 - 6, 5, -D2 + 6]].forEach((pos, idx) => {
+        const wheel = createCasterWheelMesh(new THREE.Vector3(pos[0], pos[1], pos[2]));
+        stepGroups[1].add(wheel);
+        registerScenePart("Колесо поворотное с тормозом Ø100 №" + (idx + 1), "hardware", 1, wheel);
+      });
+
+      // STEP 2: Vertical A-Frame / Portal Uprights (1050 mm) & Side Braces
+      const TFL = new THREE.Vector3(-W2, 82, D2);
+      const TFR = new THREE.Vector3(W2, 82, D2);
+      const TBL = new THREE.Vector3(-W2, Y_top, -D2);
+      const TBR = new THREE.Vector3(W2, Y_top, -D2);
+
+      const upFL = createPipeMesh(BFL, TFL, chromePipeMat);
+      const upFR = createPipeMesh(BFR, TFR, chromePipeMat);
+      const upBL = createPipeMesh(BBL, TBL, chromePipeMat);
+      const upBR = createPipeMesh(BBR, TBR, chromePipeMat);
+
+      const sideMidL = createPipeMesh(TFL, new THREE.Vector3(-W2, 82, -D2), chromePipeMat);
+      const sideMidR = createPipeMesh(TFR, new THREE.Vector3(W2, 82, -D2), chromePipeMat);
+      const topRearBeam = createPipeMesh(TBL, TBR, chromePipeMat);
+
+      stepGroups[2].add(upFL, upFR, upBL, upBR, sideMidL, sideMidR, topRearBeam);
+      registerScenePart("Стойка передняя левая 650 мм", "pipe", 2, upFL, 650);
+      registerScenePart("Стойка передняя правая 650 мм", "pipe", 2, upFR, 650);
+      registerScenePart("Стойка задняя высокая левая 1050 мм", "pipe", 2, upBL, 1050);
+      registerScenePart("Стойка задняя высокая правая 1050 мм", "pipe", 2, upBR, 1050);
+      registerScenePart("Боковая связь жесткости левая 650 мм", "pipe", 2, sideMidL, 650);
+      registerScenePart("Боковая связь жесткости правая 650 мм", "pipe", 2, sideMidR, 650);
+      registerScenePart("Верхняя стяжка портала 1150 мм", "pipe", 2, topRearBeam, 1150);
+
+      [TFL, TFR, TBL, TBR, new THREE.Vector3(-W2, 82, -D2), new THREE.Vector3(W2, 82, -D2)].forEach((pt, idx) => {
+        const cl = createHJ1GroupMesh(pt, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+        stepGroups[2].add(cl);
+        registerScenePart("Зажим HJ-1 каркаса стойки №" + (idx + 1), "clamp", 2, cl);
+      });
+
+      // STEP 3: 2 Transverse Holder Bars (1150 mm) + 10 Angled 35° Rivet Gun Holders (5 per tier)
+      const tierSpecs = [
+        { y: 74, z: -10, name: "Ярус 1 (нижний)" },
+        { y: 114, z: -38, name: "Ярус 2 (верхний)" }
+      ];
+      const angle35 = THREE.MathUtils.degToRad(35);
+      const hLen = 26;
+      const dy35 = Math.cos(angle35) * hLen;
+      const dz35 = Math.sin(angle35) * hLen;
+      const vDir35 = new THREE.Vector3(0, dy35, dz35).normalize();
+      const q35 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), vDir35);
+      const xSlots5 = [-88, -44, 0, 44, 88];
+      const ringGeo = new THREE.CylinderGeometry(R_pipe * 1.25, R_pipe * 1.25, 4.5, 24);
+
+      let tHolderIdx = 1;
+      tierSpecs.forEach((tier, tIdx) => {
+        const pL = new THREE.Vector3(-W2, tier.y, tier.z);
+        const pR = new THREE.Vector3(W2, tier.y, tier.z);
+        const bar = createPipeMesh(pL, pR, centralPipeMat);
+        stepGroups[3].add(bar);
+        registerScenePart(`Поперечная балка держателей (${tier.name}) 1150 мм`, "pipe", 3, bar, 1150);
+
+        const cL = createHJ1GroupMesh(pL, new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+        const cR = createHJ1GroupMesh(pR, new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0));
+        stepGroups[3].add(cL, cR);
+        registerScenePart(`Зажим HJ-1 балки яруса ${tIdx + 1} (левый)`, "clamp", 3, cL);
+        registerScenePart(`Зажим HJ-1 балки яруса ${tIdx + 1} (правый)`, "clamp", 3, cR);
+
+        xSlots5.forEach((sx) => {
+          const bPt = new THREE.Vector3(sx, tier.y, tier.z);
+          const tPt = new THREE.Vector3(sx, tier.y + dy35, tier.z + dz35);
+
+          const cl = createHJ1GroupMesh(bPt, new THREE.Vector3(1, 0, 0), vDir35);
+          const tube = createPipeMesh(bPt, tPt, yellowPipeMat);
+          const ring = new THREE.Mesh(ringGeo, rubberCapMat);
+          ring.position.copy(tPt);
+          ring.quaternion.copy(q35);
+
+          stepGroups[3].add(cl, tube, ring);
+          registerScenePart(`Зажим HJ-1 гнезда 35° №${tHolderIdx}`, "clamp", 3, cl);
+          registerScenePart(`Держатель нитовницы 35° №${tHolderIdx} (180 мм)`, "pipe", 3, tube, 180);
+          registerScenePart(`Демпферное кольцо держателя №${tHolderIdx}`, "cap", 3, ring);
+          tHolderIdx++;
+        });
+      });
+
+      // STEP 4: Cartonplast Decking Shelf, Rear Tool Shield & Side Panels OVER the Pipes
+      const cpShelfMat = createCartonplastMaterial(0x1E293B, 0.94);
+      const cpShieldMat = createCartonplastMaterial(0x1E3A5F, 0.72);
+      const tExtOffset = R_pipe + 3.4;
+
+      const bottomDeck = new THREE.Mesh(new THREE.BoxGeometry(W2 * 2 + R_pipe * 2, 2.5, D2 * 2 + R_pipe * 2), cpShelfMat);
+      bottomDeck.position.set(0, Y_base + R_pipe + 1.35, 0);
+      bottomDeck.castShadow = true;
+      bottomDeck.receiveShadow = true;
+      stepGroups[4].add(bottomDeck);
+      registerScenePart("Нижняя полка Картонпласт поверх труб 1150×650×5 мм", "board", 4, bottomDeck);
+
+      const rearShield = new THREE.Mesh(new THREE.BoxGeometry((W2 + tExtOffset) * 2, Y_top - Y_base + R_pipe * 2, 1.8), cpShieldMat);
+      rearShield.position.set(0, (Y_top + Y_base) / 2, -D2 - tExtOffset);
+      stepGroups[4].add(rearShield);
+      registerScenePart("Задний экран Картонпласт поверх труб 1150×1050×5 мм", "board", 4, rearShield);
+
+      const sidePanelL = new THREE.Mesh(new THREE.BoxGeometry(1.8, 66, (D2 + tExtOffset) * 2), cpShieldMat);
+      sidePanelL.position.set(-W2 - tExtOffset, Y_base + 33, 0);
+      const sidePanelR = new THREE.Mesh(new THREE.BoxGeometry(1.8, 66, (D2 + tExtOffset) * 2), cpShieldMat);
+      sidePanelR.position.set(W2 + tExtOffset, Y_base + 33, 0);
+      stepGroups[4].add(sidePanelL, sidePanelR);
+      registerScenePart("Боковой борт Картонпласт поверх труб левый 650×600 мм", "board", 4, sidePanelL);
+      registerScenePart("Боковой борт Картонпласт поверх труб правый 650×600 мм", "board", 4, sidePanelR);
+
+      // STEP 5: Push Handle, 2 KLT Consumable Bins & 10 Rivet Guns in 35° Holders
+      const hArmL = createPipeMesh(new THREE.Vector3(W2, 98, -D2), new THREE.Vector3(W2 + 24, 108, -D2), chromePipeMat);
+      const hArmR = createPipeMesh(new THREE.Vector3(W2, 98, D2), new THREE.Vector3(W2 + 24, 108, D2), chromePipeMat);
+      const hBar  = createPipeMesh(new THREE.Vector3(W2 + 24, 108, -D2), new THREE.Vector3(W2 + 24, 108, D2), chromePipeMat);
+      const hClL  = createHJ1GroupMesh(new THREE.Vector3(W2, 98, -D2), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      const hClR  = createHJ1GroupMesh(new THREE.Vector3(W2, 98, D2), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+      stepGroups[5].add(hArmL, hArmR, hBar, hClL, hClR);
+      registerScenePart("Кронштейн ручки возика левый 220 мм", "pipe", 5, hArmL, 220);
+      registerScenePart("Кронштейн ручки возика правый 220 мм", "pipe", 5, hArmR, 220);
+      registerScenePart("Рукоятка транспортировочная 650 мм", "pipe", 5, hBar, 650);
+      registerScenePart("Зажим HJ-1 ручки левый", "clamp", 5, hClL);
+      registerScenePart("Зажим HJ-1 ручки правый", "clamp", 5, hClR);
+
+      // 2 KLT Bins on Lower Deck for rivets & battery chargers
+      const klt1 = createKLTBinMesh(new THREE.Vector3(-52, Y_base + 4, 12));
+      const klt2 = createKLTBinMesh(new THREE.Vector3(52, Y_base + 4, 12));
+      stepGroups[5].add(klt1, klt2);
+      registerScenePart("Контейнер KLT с вытяжными заклепками", "part", 5, klt1);
+      registerScenePart("Контейнер KLT с АКБ и сменными насадками", "part", 5, klt2);
+
+      // 10 Rivet Guns seated in the 2x5 angled 35° holders
+      let gNum = 1;
+      tierSpecs.forEach((tier) => {
+        xSlots5.forEach((sx) => {
+          const gun = createRivetGunMesh();
+          const tPt = new THREE.Vector3(sx, tier.y + dy35, tier.z + dz35);
+          gun.position.copy(tPt).addScaledVector(vDir35, 6);
+          gun.rotation.x = -(Math.PI / 2 - angle35);
+          stepGroups[5].add(gun);
+          registerScenePart(`Нитовница (заклёпочник) №${gNum}`, "part", 5, gun);
+          gNum++;
+        });
+      });
     }
 
     function createPipeMesh(p1, p2, mat) {
@@ -8466,6 +9657,16 @@
         if (stepGroups[5]) { stepGroups[5].position.y = f * 30; stepGroups[5].position.z = f * 40; }
         if (stepGroups[4]) { stepGroups[4].position.y = f * 25; }
         if (stepGroups[3]) { stepGroups[3].position.y = f * 20; }
+        if (stepGroups[2]) { stepGroups[2].position.y = f * 10; }
+      } else if (activeProjectId === 'rivet_cabinet') {
+        if (stepGroups[5]) { stepGroups[5].position.z = f * 65; stepGroups[5].position.y = f * 15; }
+        if (stepGroups[4]) { stepGroups[4].position.z = -f * 45; stepGroups[4].position.y = f * 25; }
+        if (stepGroups[3]) { stepGroups[3].position.z = f * 30; stepGroups[3].position.y = f * 15; }
+        if (stepGroups[2]) { stepGroups[2].position.y = f * 12; }
+      } else if (activeProjectId === 'rivet_trolley') {
+        if (stepGroups[5]) { stepGroups[5].position.y = f * 55; stepGroups[5].position.x = f * 25; }
+        if (stepGroups[4]) { stepGroups[4].position.y = f * 30; stepGroups[4].position.z = -f * 30; }
+        if (stepGroups[3]) { stepGroups[3].position.y = f * 20; stepGroups[3].position.z = f * 25; }
         if (stepGroups[2]) { stepGroups[2].position.y = f * 10; }
       } else {
         if (stepGroups[5]) stepGroups[5].position.y = f * 50;

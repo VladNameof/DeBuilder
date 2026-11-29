@@ -115,7 +115,7 @@ it('100% key parity across all 3 languages (zero missing translations)', () => {
 // ----------------------------------------------------
 // TEST GROUP 3: PROJECTS DATABASE INTEGRITY
 // ----------------------------------------------------
-console.log('\n📦 Test Group 3: Built-in Projects (4 Lean Models)');
+console.log('\n📦 Test Group 3: Built-in Projects (6 Lean Models)');
 
 const pLocStart = html.indexOf('const projectsLocale = {');
 const pLocEnd = html.indexOf('function t(key, fallback', pLocStart);
@@ -125,9 +125,9 @@ const pLocCode = html.slice(pLocStart, pLocEnd);
 const getProjectsLocale = new Function(pLocCode + '; return projectsLocale;');
 const projectsLocale = getProjectsLocale();
 
-const expectedProjects = ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack'];
+const expectedProjects = ['fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack', 'rivet_cabinet', 'rivet_trolley'];
 
-it('All 4 projects exist across RU, EN, and PL', () => {
+it('All 6 projects exist across RU, EN, and PL', () => {
   ['ru', 'en', 'pl'].forEach(lang => {
     expectedProjects.forEach(pid => {
       const proj = projectsLocale[lang][pid];
@@ -153,11 +153,14 @@ it('BOM specifications for each project have valid items and quantities', () => 
 // ----------------------------------------------------
 console.log('\n📐 Test Group 4: Procedural 3D Geometry Builders');
 
-it('Procedural builder functions are defined for all 4 projects', () => {
+it('Procedural builder functions are defined for all 6 projects', () => {
   assert(html.includes('function buildComputeShelfFixture()'), 'Missing buildComputeShelfFixture');
   assert(html.includes('function buildLeanWorkstation()'), 'Missing buildLeanWorkstation');
   assert(html.includes('function buildKLTCart()'), 'Missing buildKLTCart');
   assert(html.includes('function buildFIFORack()'), 'Missing buildFIFORack');
+  assert(html.includes('function buildRivetCabinet()'), 'Missing buildRivetCabinet');
+  assert(html.includes('function buildRivetTrolley()'), 'Missing buildRivetTrolley');
+  assert(html.includes('function createRivetGunMesh()'), 'Missing createRivetGunMesh');
 });
 
 it('HJ-1, HJ-2, Foot M12, Caster, and Roller Track constructors exist', () => {
