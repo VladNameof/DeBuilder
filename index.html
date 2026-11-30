@@ -8887,6 +8887,20 @@
       return g;
     }
 
+    /**
+     * Exact 3D Seating Helper: aligns the Rivet Gun's pulling barrel axis (local Y = 12)
+     * strictly coaxially with the holder tube (basePt -> tipPt) and inserts the front
+     * pulling nosepiece (local Z = -9.5..-28.7) directly inside the holder collar at tipPt!
+     */
+    function seatRivetGunNoseInHolder(gun, tipPt, holderAngleFromVerticalRad) {
+      const rotX = -(Math.PI / 2 - holderAngleFromVerticalRad);
+      gun.rotation.set(rotX, 0, 0);
+      // Local point (0, 12, -9.5) is the front locking collar right behind the chrome nosepiece.
+      // Placing (0, 12, -9.5) right at tipPt means the entire nosepiece (-9.5 to -28.7) sits inside the holder tube!
+      const localAnchor = new THREE.Vector3(0, 12, -9.5).applyAxisAngle(new THREE.Vector3(1, 0, 0), rotX);
+      gun.position.copy(tipPt).sub(localAnchor);
+    }
+
     function createCartonplastMaterial(colorHex = 0x1E3A5F, opacityVal = 0.76) {
       return new THREE.MeshStandardMaterial({
         color: colorHex,
@@ -9145,15 +9159,14 @@
       stepGroups[5].add(lockGroup);
       registerScenePart("Запорные проушины и навесной замок шкафа", "hardware", 5, lockGroup);
 
-      // 15 Rivet Guns (3 rows x 5 guns) seated inside the 65° holders
+      // 15 Rivet Guns (3 rows x 5 guns) with their pulling noses inserted directly into the 65° holders on the transverse pipes
       let gunIdx = 1;
       rowSpecs.forEach((rSpec) => {
         const ry = rSpec.y;
         xPositions5.forEach((hx) => {
           const gun = createRivetGunMesh();
           const tipPt = new THREE.Vector3(hx, ry + dY, rowZ + dZ);
-          gun.position.copy(tipPt).addScaledVector(vHolderDir, 4);
-          gun.rotation.x = -(Math.PI / 2 - angle65Rad);
+          seatRivetGunNoseInHolder(gun, tipPt, angle65Rad);
           stepGroups[5].add(gun);
           registerScenePart(`Нитовница Rivit RIV-503 (пневмогидравлическая) №${gunIdx}`, "part", 5, gun);
           gunIdx++;
@@ -9339,14 +9352,13 @@
       registerScenePart("Зажим HJ-1 угла прямой ручки левый", "clamp", 5, hClL2);
       registerScenePart("Зажим HJ-1 угла прямой ручки правый", "clamp", 5, hClR2);
 
-      // Rivet Guns seated in the 4x3 angled 35° holders
+      // Rivet Guns seated with their pulling noses inserted directly into the 4x3 angled 35° holders
       let gNum = 1;
       tierSpecs.forEach((tier) => {
         xSlots3.forEach((sx) => {
           const gun = createRivetGunMesh();
           const tPt = new THREE.Vector3(sx, tier.y + dy35, tier.z + dz35);
-          gun.position.copy(tPt).addScaledVector(vDir35, 5);
-          gun.rotation.x = -(Math.PI / 2 - angle35);
+          seatRivetGunNoseInHolder(gun, tPt, angle35);
           stepGroups[5].add(gun);
           registerScenePart(`Нитовница Rivit RIV-503 (пневмогидравлическая) №${gNum}`, "part", 5, gun);
           gNum++;
