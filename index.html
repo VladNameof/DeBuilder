@@ -161,12 +161,12 @@
   <header class="h-12 bg-bybit-surface/95 border-b border-bybit-border/60 px-2.5 sm:px-4 flex items-center justify-between z-30 flex-shrink-0">
     <!-- Left: Brand & Assembly Project Selector (No degrees, clean title) -->
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-bybit-black text-xs shadow-sm">
+      <button onclick="openProjectHub()" title="Все проекты (стартовый экран)" class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 hover:opacity-90 active-scale transition group">
+        <div class="w-6 h-6 rounded-md bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-bybit-black text-xs shadow-sm group-hover:shadow-bybit-gold/40">
           DB
         </div>
-        <span class="font-extrabold text-sm tracking-tight text-white hidden xs:inline">DeBuilder</span>
-      </div>
+        <span class="font-extrabold text-sm tracking-tight text-white group-hover:text-bybit-gold transition hidden xs:inline">DeBuilder</span>
+      </button>
 
       <div class="h-4 w-[1px] bg-bybit-border"></div>
 
@@ -1098,6 +1098,268 @@
   </div>
 
   <!-- ========================================================== -->
+  <!-- START SCREEN: PROJECT LAUNCHER HUB (СТАРТОВЫЙ ЭКРАН)        -->
+  <!-- ========================================================== -->
+  <div id="projectHubOverlay" class="fixed inset-0 bg-bybit-black z-[60] flex flex-col overflow-hidden">
+    <!-- Subtle background radial glow -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[320px] bg-bybit-gold/10 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-0 right-0 w-[420px] h-[280px] bg-blue-500/5 blur-[100px] rounded-full"></div>
+    </div>
+
+    <!-- Top Hub Navigation Bar -->
+    <div class="relative z-10 h-14 bg-bybit-surface/90 backdrop-blur-md border-b border-bybit-border/70 px-4 sm:px-8 flex items-center justify-between gap-3 flex-shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-bybit-gold to-amber-600 flex items-center justify-center font-black text-bybit-black text-sm shadow-md shadow-bybit-gold/20">
+          DB
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base tracking-tight text-white">DeBuilder</span>
+            <span class="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-bybit-gold/15 text-bybit-gold border border-bybit-gold/30">3D LEAN CAD & SOP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher Pills -->
+        <div class="hidden md:flex items-center bg-bybit-black/80 rounded-lg p-0.5 border border-bybit-border text-[11px]">
+          <button id="hubLangRu" onclick="setLanguage('ru')" class="px-2 py-1 rounded font-bold bg-bybit-gold text-bybit-black transition">🇷🇺 RU</button>
+          <button id="hubLangEn" onclick="setLanguage('en')" class="px-2 py-1 rounded font-semibold text-bybit-lightGray hover:text-white transition">🇬🇧 EN</button>
+          <button id="hubLangPl" onclick="setLanguage('pl')" class="px-2 py-1 rounded font-semibold text-bybit-lightGray hover:text-white transition">🇵🇱 PL</button>
+        </div>
+
+        <!-- Import .json Quick Button -->
+        <button onclick="document.getElementById('inputImportJSON').click()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-bybit-card hover:bg-slate-800 text-slate-200 border border-bybit-border text-xs font-semibold flex items-center gap-1.5 active-scale transition">
+          <span>📥</span> <span data-i18n="hubImportBtn" class="hidden sm:inline">Импорт .json</span>
+        </button>
+
+        <!-- Primary Add Project Button -->
+        <button onclick="openCreateProjectModal()" class="px-3 sm:px-4 py-1.5 rounded-lg bg-bybit-gold hover:brightness-110 text-bybit-black font-bold text-xs flex items-center gap-1.5 active-scale shadow-lg shadow-bybit-gold/20 transition">
+          <span class="text-sm leading-none">＋</span> <span data-i18n="hubAddProjectBtn">Добавить проект</span>
+        </button>
+
+        <!-- Return to Active 3D Workspace (visible after opening a project) -->
+        <button id="btnHubReturnToScene" onclick="closeProjectHub()" class="hidden px-3 py-1.5 rounded-lg bg-bybit-surface hover:bg-slate-800 text-bybit-gold border border-bybit-gold/40 text-xs font-bold items-center gap-1.5 active-scale transition">
+          <span>↩</span> <span data-i18n="hubReturnBtn">Вернуться в 3D</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Hub Content -->
+    <div class="relative z-10 flex-1 overflow-y-auto custom-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
+
+        <!-- Hero Header + Search + Filter Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1">
+              <h1 data-i18n="hubTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Доступные проекты</h1>
+              <span id="hubCountBadge" class="px-2.5 py-0.5 rounded-full bg-bybit-gold/15 text-bybit-gold border border-bybit-gold/30 text-xs font-mono font-bold">6</span>
+            </div>
+            <p data-i18n="hubSubtitle" class="text-xs sm:text-sm text-bybit-lightGray">Выберите готовую 3D-сборку для просмотра инструкции или добавьте новый проект</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <!-- Filter Pills -->
+            <div class="flex items-center bg-bybit-surface rounded-lg p-1 border border-bybit-border text-xs">
+              <button id="hubFilterAll" onclick="setHubFilter('all')" data-i18n="hubFilterAll" class="px-3 py-1 rounded-md font-bold bg-bybit-gold text-bybit-black transition">Все</button>
+              <button id="hubFilterBuiltin" onclick="setHubFilter('builtin')" data-i18n="hubFilterBuiltin" class="px-3 py-1 rounded-md font-medium text-bybit-lightGray hover:text-white transition">Встроенные</button>
+              <button id="hubFilterCustom" onclick="setHubFilter('custom')" data-i18n="hubFilterCustom" class="px-3 py-1 rounded-md font-medium text-bybit-lightGray hover:text-white transition">Мои проекты</button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative min-w-[220px]">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-bybit-gray text-xs pointer-events-none">🔍</span>
+              <input type="text" id="hubSearchInput" oninput="renderProjectHub()" data-i18n-placeholder="libSearchPlaceholder" placeholder="Поиск проекта по названию..." class="w-full bg-bybit-surface pl-8 pr-3 py-1.5 rounded-lg border border-bybit-border text-xs text-slate-200 placeholder-bybit-gray focus:outline-none focus:border-bybit-gold transition">
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="hubProjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dynamically populated by renderProjectHub() -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Hub Status Footer -->
+    <div class="relative z-10 px-4 sm:px-8 py-2.5 bg-bybit-surface/90 border-t border-bybit-border/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-bybit-gray flex-shrink-0">
+      <span id="hubFooterStats" class="font-mono text-slate-300">Всего проектов: 6</span>
+      <span data-i18n="hubFooterNote" class="text-center sm:text-right">Добавленные проекты сохраняются в памяти браузера (LocalStorage) и доступны при открытии GitHub Pages</span>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- MODAL: CREATE / ADD NEW PROJECT (ДОБАВИТЬ ПРОЕКТ)           -->
+  <!-- ========================================================== -->
+  <div id="modalCreateProject" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[70] hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeCreateProjectModal();">
+    <div class="bg-bybit-surface border border-bybit-border rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="p-4 border-b border-bybit-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-bybit-gold/15 border border-bybit-gold/40 flex items-center justify-center text-bybit-gold font-bold text-base">＋</div>
+          <div>
+            <h3 data-i18n="createModalTitle" class="font-bold text-white text-sm">Добавить новый проект</h3>
+            <p data-i18n="createModalSub" class="text-[11px] text-bybit-gray">Создайте новую 3D-сборку или загрузите проект из файла</p>
+          </div>
+        </div>
+        <button onclick="closeCreateProjectModal()" class="text-bybit-gray hover:text-white text-lg px-1">✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-4 pt-3 bg-bybit-card/50 border-b border-bybit-border flex gap-2 text-xs">
+        <button id="tabCreateNew" onclick="switchCreateProjectTab('new')" class="px-3.5 py-2 rounded-t-lg font-bold bg-bybit-surface text-bybit-gold border-t border-x border-bybit-border -mb-[1px] transition flex items-center gap-1.5">
+          <span>✨</span> <span data-i18n="createTabNew">Создать проект</span>
+        </button>
+        <button id="tabCreateImport" onclick="switchCreateProjectTab('import')" class="px-3.5 py-2 rounded-t-lg font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5">
+          <span>📥</span> <span data-i18n="createTabImport">Импорт из файла</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Create New Project Form -->
+      <div id="createProjectTabNew" class="p-4 overflow-y-auto custom-scroll space-y-3.5 text-xs">
+        <!-- Title -->
+        <div>
+          <label data-i18n="createFieldTitle" class="block text-[11px] font-bold text-slate-300 mb-1">Название проекта *</label>
+          <input type="text" id="newProjTitle" placeholder="Например: Стеллаж под ящики KLT 800×500" class="w-full bg-bybit-black px-3 py-2 rounded-lg border border-bybit-border text-white focus:outline-none focus:border-bybit-gold">
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label data-i18n="createFieldDesc" class="block text-[11px] font-bold text-slate-300 mb-1">Описание / назначение</label>
+          <input type="text" id="newProjDesc" placeholder="Краткое описание конструкции или техпроцесса..." class="w-full bg-bybit-black px-3 py-2 rounded-lg border border-bybit-border text-slate-200 focus:outline-none focus:border-bybit-gold">
+        </div>
+
+        <!-- Tag & Icon row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="createFieldCategory" class="block text-[11px] font-bold text-slate-300 mb-1">Категория / тег</label>
+            <select id="newProjTag" class="w-full bg-bybit-black px-3 py-2 rounded-lg border border-bybit-border text-slate-200 focus:outline-none focus:border-bybit-gold">
+              <option value="MOBILE TROLLEY">Возик / Тележка (TROLLEY)</option>
+              <option value="TOOL RACK">Стеллаж / Шкаф (TOOL RACK)</option>
+              <option value="WORKSTATION">Верстак / Стол (WORKSTATION)</option>
+              <option value="LEAN FIXTURE">Фикстура / Оснастка (FIXTURE)</option>
+              <option value="CUSTOM" selected>Свой проект (CUSTOM)</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="createFieldIcon" class="block text-[11px] font-bold text-slate-300 mb-1">Иконка</label>
+            <div id="newProjIconPicker" class="flex items-center gap-1 flex-wrap">
+              <button type="button" onclick="selectNewProjectIcon('🛒', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-gold/20 border border-bybit-gold text-base flex items-center justify-center transition">🛒</button>
+              <button type="button" onclick="selectNewProjectIcon('🔫', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition">🔫</button>
+              <button type="button" onclick="selectNewProjectIcon('📐', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition">📐</button>
+              <button type="button" onclick="selectNewProjectIcon('🛠️', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition">🛠️</button>
+              <button type="button" onclick="selectNewProjectIcon('📦', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition">📦</button>
+              <button type="button" onclick="selectNewProjectIcon('🔒', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition">🔒</button>
+              <button type="button" onclick="selectNewProjectIcon('⚙️', this)" class="proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition">⚙️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Selector -->
+        <div>
+          <label data-i18n="createFieldTemplate" class="block text-[11px] font-bold text-slate-300 mb-1.5">Основа проекта</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" id="tplBtnFrame" onclick="selectCreateTemplate('frame')" class="p-2.5 rounded-xl bg-bybit-gold/15 border border-bybit-gold text-left transition">
+              <div class="font-bold text-bybit-gold text-xs mb-0.5">🏗️ <span data-i18n="createTplFrame">Параметрический каркас</span></div>
+              <div data-i18n="createTplFrameSub" class="text-[10px] text-bybit-lightGray leading-snug">Авто-генерация рамы W×D×H + BOM</div>
+            </button>
+            <button type="button" id="tplBtnEmpty" onclick="selectCreateTemplate('empty')" class="p-2.5 rounded-xl bg-bybit-black border border-bybit-border hover:border-bybit-gold/50 text-left transition">
+              <div class="font-bold text-white text-xs mb-0.5">⬜ <span data-i18n="createTplEmpty">Пустая сцена</span></div>
+              <div data-i18n="createTplEmptySub" class="text-[10px] text-bybit-gray leading-snug">Собрать конструкцию с нуля</div>
+            </button>
+            <button type="button" id="tplBtnClone" onclick="selectCreateTemplate('clone')" class="p-2.5 rounded-xl bg-bybit-black border border-bybit-border hover:border-bybit-gold/50 text-left transition">
+              <div class="font-bold text-white text-xs mb-0.5">📋 <span data-i18n="createTplClone">Копия шаблона</span></div>
+              <div data-i18n="createTplCloneSub" class="text-[10px] text-bybit-gray leading-snug">Взять готовый проект за основу</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Parametric Frame Options (shown when template === 'frame') -->
+        <div id="tplOptionsFrame" class="p-3 rounded-xl bg-bybit-card border border-bybit-border/80 space-y-2.5">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[10px] text-bybit-lightGray mb-1">Ширина W (мм)</label>
+              <input type="number" id="newProjWidth" value="800" min="250" max="2500" step="50" class="w-full bg-bybit-black px-2.5 py-1.5 rounded-lg border border-bybit-border text-white font-mono text-xs focus:outline-none focus:border-bybit-gold">
+            </div>
+            <div>
+              <label class="block text-[10px] text-bybit-lightGray mb-1">Глубина D (мм)</label>
+              <input type="number" id="newProjDepth" value="500" min="250" max="1500" step="50" class="w-full bg-bybit-black px-2.5 py-1.5 rounded-lg border border-bybit-border text-white font-mono text-xs focus:outline-none focus:border-bybit-gold">
+            </div>
+            <div>
+              <label class="block text-[10px] text-bybit-lightGray mb-1">Высота H (мм)</label>
+              <input type="number" id="newProjHeight" value="1000" min="300" max="2200" step="50" class="w-full bg-bybit-black px-2.5 py-1.5 rounded-lg border border-bybit-border text-white font-mono text-xs focus:outline-none focus:border-bybit-gold">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] text-slate-300">Полок внутри:</label>
+              <select id="newProjShelves" class="bg-bybit-black px-2 py-1 rounded border border-bybit-border text-white font-mono text-xs">
+                <option value="0">0 (только рама)</option>
+                <option value="1">1 полка</option>
+                <option value="2" selected>2 полки</option>
+                <option value="3">3 полки</option>
+                <option value="4">4 полки</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer text-[11px] text-slate-200">
+              <input type="checkbox" id="newProjWheels" checked class="accent-bybit-gold w-3.5 h-3.5">
+              <span>На поворотных колёсах Ø100 мм</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Clone Template Options (shown when template === 'clone') -->
+        <div id="tplOptionsClone" class="hidden p-3 rounded-xl bg-bybit-card border border-bybit-border/80">
+          <label class="block text-[11px] text-slate-300 mb-1.5">Выберите исходный проект для копирования:</label>
+          <select id="newProjCloneSource" class="w-full bg-bybit-black px-3 py-2 rounded-lg border border-bybit-border text-white text-xs focus:outline-none focus:border-bybit-gold">
+            <option value="rivet_trolley">🔫 Мобильный возик для нитовниц Rivit RIV-503 (45×40×140 см)</option>
+            <option value="rivet_cabinet">🔒 Шкаф для 9 нитовниц (65°)</option>
+            <option value="fixture_shelf">📐 Фикстура Compute Shelf</option>
+            <option value="lean_workstation">🛠️ Верстак сборщика (Lean Workstation)</option>
+            <option value="klt_cart">🛒 Тележка KLT</option>
+            <option value="fifo_rack">📦 Гравитационный стеллаж FIFO</option>
+          </select>
+        </div>
+
+        <!-- Open directly in edit mode option -->
+        <label class="flex items-center gap-2 cursor-pointer text-[11px] text-slate-300 pt-1">
+          <input type="checkbox" id="newProjOpenInEdit" checked class="accent-bybit-gold w-3.5 h-3.5">
+          <span>Сразу открыть в режиме Редактора (✏️) для доработки 3D-деталей</span>
+        </label>
+      </div>
+
+      <!-- TAB 2: Import JSON Project -->
+      <div id="createProjectTabImport" class="hidden p-5 text-xs">
+        <div id="importDropZone"
+          onclick="document.getElementById('inputImportJSON').click()"
+          ondragover="event.preventDefault(); this.classList.add('border-bybit-gold', 'bg-bybit-gold/10');"
+          ondragleave="this.classList.remove('border-bybit-gold', 'bg-bybit-gold/10');"
+          ondrop="handleDropProjectJSON(event)"
+          class="border-2 border-dashed border-bybit-border hover:border-bybit-gold/70 rounded-2xl p-8 text-center cursor-pointer transition bg-bybit-black/50">
+          <div class="text-4xl mb-2">📥</div>
+          <div class="font-bold text-white text-sm mb-1">Перетащите файл .json / .debuilder сюда</div>
+          <div class="text-[11px] text-bybit-gray mb-4">или нажмите, чтобы выбрать файл на компьютере</div>
+          <span class="inline-block px-4 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold text-xs">Выбрать файл</span>
+        </div>
+        <p class="text-[11px] text-bybit-gray mt-3 text-center">Импортированный проект автоматически добавится в список «Мои проекты» на стартовом экране.</p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div id="createModalFooterNew" class="p-3.5 border-t border-bybit-border bg-bybit-card flex justify-end items-center gap-2 text-xs">
+        <button onclick="closeCreateProjectModal()" data-i18n="createCancelBtn" class="px-4 py-1.5 rounded-lg bg-bybit-surface text-slate-200 border border-bybit-border hover:bg-slate-800 transition">
+          Отмена
+        </button>
+        <button onclick="submitCreateProject()" data-i18n="createSubmitBtn" class="px-4 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold hover:brightness-110 active-scale shadow transition">
+          Создать и открыть →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
   <!-- MODAL: ASSEMBLY & INSTRUCTION LIBRARY (БИБЛИОТЕКА СБОРОК)  -->
   <!-- ========================================================== -->
   <div id="modalLibrary" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
@@ -1796,16 +2058,46 @@
     "libOpenBtn": "Открыть →",
     "libTotalCount": "Всего сборок в базе: 6 проектов",
     "libCloseBtn": "Закрыть",
+    "hubTitle": "Доступные проекты",
+    "hubSubtitle": "Выберите готовую 3D-сборку для просмотра инструкции или добавьте новый проект",
+    "hubAddProjectBtn": "Добавить проект",
+    "hubImportBtn": "Импорт .json",
+    "hubReturnBtn": "Вернуться в 3D",
+    "hubFilterAll": "Все",
+    "hubFilterBuiltin": "Встроенные",
+    "hubFilterCustom": "Мои проекты",
+    "hubAddCardTitle": "Добавить новый проект",
+    "hubAddCardSub": "Создать с нуля, по размерам каркаса, скопировать шаблон или импортировать .json",
+    "hubFooterNote": "Добавленные проекты сохраняются в памяти браузера (LocalStorage) и доступны при открытии GitHub Pages",
+    "hubMyProjectTag": "МОЙ ПРОЕКТ",
+    "hubCopyLink": "Ссылка скопирована",
+    "createModalTitle": "Добавить новый проект",
+    "createModalSub": "Создайте новую 3D-сборку или загрузите проект из файла",
+    "createTabNew": "Создать проект",
+    "createTabImport": "Импорт из файла",
+    "createFieldTitle": "Название проекта *",
+    "createFieldDesc": "Описание / назначение",
+    "createFieldCategory": "Категория / тег",
+    "createFieldIcon": "Иконка",
+    "createFieldTemplate": "Основа проекта",
+    "createTplFrame": "Параметрический каркас",
+    "createTplFrameSub": "Авто-генерация рамы W×D×H + BOM",
+    "createTplEmpty": "Пустая сцена",
+    "createTplEmptySub": "Собрать конструкцию с нуля",
+    "createTplClone": "Копия шаблона",
+    "createTplCloneSub": "Взять готовый проект за основу",
+    "createSubmitBtn": "Создать и открыть →",
+    "createCancelBtn": "Отмена",
     "catWorkstation": "Верстак сборщика",
     "catCart": "Межоперационная тара",
     "catFlowRack": "Гравитационный склад",
-    "catRivetCabinet": "Шкаф 15 нитовниц (85×170, Колёса)",
+    "catRivetCabinet": "Шкаф 9 нитовниц (65°)",
     "catRivetTrolley": "Возик нитовниц (4×3 • 45×40×140)",
     "statsFixture": "5 шагов • 11 труб • 12 зажимов",
     "statsWorkstation": "5 шагов • 14 узлов • 9.8 Н·м",
     "statsCart": "4 шага • 16 труб • 4 ролика",
     "statsFlowRack": "4 шага • 20 труб • Ролики",
-    "statsRivetCabinet": "3×5 (64.5/99.5/134.5 см) • Колёса • Замок",
+    "statsRivetCabinet": "5 шагов • 3×3 гнезда 65° • Замок",
     "statsRivetTrolley": "4 полки × 3 (40/70/100/130 см) • 45×40×140 см",
     "bomDrawerTitle": "Ведомость заготовки и резки (BOM)",
     "bomPipesHeader": "1. Трубы Lean Pipe Ø28:",
@@ -2033,16 +2325,46 @@
     "libOpenBtn": "Open →",
     "libTotalCount": "Total assemblies in database: 6 projects",
     "libCloseBtn": "Close",
+    "hubTitle": "Available Projects",
+    "hubSubtitle": "Select an existing 3D assembly to view instructions or add a new project",
+    "hubAddProjectBtn": "Add Project",
+    "hubImportBtn": "Import .json",
+    "hubReturnBtn": "Back to 3D",
+    "hubFilterAll": "All",
+    "hubFilterBuiltin": "Built-in",
+    "hubFilterCustom": "My Projects",
+    "hubAddCardTitle": "Add New Project",
+    "hubAddCardSub": "Create from scratch, generate a W×D×H frame, clone a template, or import .json",
+    "hubFooterNote": "Custom projects are saved in your browser (LocalStorage) and persist across GitHub Pages visits",
+    "hubMyProjectTag": "MY PROJECT",
+    "hubCopyLink": "Link copied",
+    "createModalTitle": "Add New Project",
+    "createModalSub": "Create a new 3D assembly or import an existing file",
+    "createTabNew": "Create Project",
+    "createTabImport": "Import File",
+    "createFieldTitle": "Project Name *",
+    "createFieldDesc": "Description / purpose",
+    "createFieldCategory": "Category / Tag",
+    "createFieldIcon": "Icon",
+    "createFieldTemplate": "Starting Template",
+    "createTplFrame": "Parametric Frame",
+    "createTplFrameSub": "Auto-generate W×D×H pipe frame + BOM",
+    "createTplEmpty": "Empty Scene",
+    "createTplEmptySub": "Build from scratch in Editor",
+    "createTplClone": "Clone Existing",
+    "createTplCloneSub": "Start from a built-in model",
+    "createSubmitBtn": "Create & Open →",
+    "createCancelBtn": "Cancel",
     "catWorkstation": "Assembly Desk",
     "catCart": "Inter-op Containers",
     "catFlowRack": "Gravity Flow",
-    "catRivetCabinet": "15 Rivet Guns Cabinet (85×170, Wheels)",
+    "catRivetCabinet": "9 Rivet Guns Cabinet (65°)",
     "catRivetTrolley": "Rivet Trolley (4×3 • 45×40×140)",
     "statsFixture": "5 steps • 11 pipes • 12 clamps",
     "statsWorkstation": "5 steps • 14 joints • 9.8 N·m",
     "statsCart": "4 steps • 16 pipes • 4 casters",
     "statsFlowRack": "4 steps • 20 pipes • Rollers",
-    "statsRivetCabinet": "3×5 (64.5/99.5/134.5 cm) • Casters • Lock",
+    "statsRivetCabinet": "5 steps • 3×3 65° holders • Lock",
     "statsRivetTrolley": "4 shelves × 3 (40/70/100/130 cm) • 45×40×140 cm",
     "bomDrawerTitle": "Bill of Materials & Cutting Spec (BOM)",
     "bomPipesHeader": "1. Lean Pipes Ø28 mm:",
@@ -2270,16 +2592,46 @@
     "libOpenBtn": "Otwórz →",
     "libTotalCount": "Razem projektów w bazie: 6",
     "libCloseBtn": "Zamknij",
+    "hubTitle": "Dostępne projekty",
+    "hubSubtitle": "Wybierz gotowe złożenie 3D do podglądu instrukcji lub dodaj nowy projekt",
+    "hubAddProjectBtn": "Dodaj projekt",
+    "hubImportBtn": "Importuj .json",
+    "hubReturnBtn": "Wróć do 3D",
+    "hubFilterAll": "Wszystkie",
+    "hubFilterBuiltin": "Wbudowane",
+    "hubFilterCustom": "Moje projekty",
+    "hubAddCardTitle": "Dodaj nowy projekt",
+    "hubAddCardSub": "Stwórz od zera, wygeneruj ramę W×D×H, sklonuj szablon lub zaimportuj .json",
+    "hubFooterNote": "Dodane projekty zapisują się w pamięci przeglądarki (LocalStorage) na GitHub Pages",
+    "hubMyProjectTag": "MÓJ PROJEKT",
+    "hubCopyLink": "Skopiowano link",
+    "createModalTitle": "Dodaj nowy projekt",
+    "createModalSub": "Utwórz nowe złożenie 3D lub zaimportuj plik",
+    "createTabNew": "Nowy projekt",
+    "createTabImport": "Importuj plik",
+    "createFieldTitle": "Nazwa projektu *",
+    "createFieldDesc": "Opis / przeznaczenie",
+    "createFieldCategory": "Kategoria / Tag",
+    "createFieldIcon": "Ikona",
+    "createFieldTemplate": "Szablon startowy",
+    "createTplFrame": "Rama parametryczna",
+    "createTplFrameSub": "Auto-generowanie ramy W×D×H + BOM",
+    "createTplEmpty": "Pusta scena",
+    "createTplEmptySub": "Zbuduj od podstaw w edytorze",
+    "createTplClone": "Kopia szablonu",
+    "createTplCloneSub": "Użyj istniejącego projektu jako bazy",
+    "createSubmitBtn": "Utwórz i otwórz →",
+    "createCancelBtn": "Anuluj",
     "catWorkstation": "Stół montażowy",
     "catCart": "Pojemniki KLT",
     "catFlowRack": "Regał grawitacyjny",
-    "catRivetCabinet": "Szafa na 15 nitownic (85×170, Koła)",
+    "catRivetCabinet": "Szafa na 9 nitownic (65°)",
     "catRivetTrolley": "Wózek na nitownice (4×3 • 45×40×140)",
     "statsFixture": "5 kroków • 11 rur • 12 złączy",
     "statsWorkstation": "5 kroków • 14 złączy • 9.8 N·m",
     "statsCart": "4 kroki • 16 rur • 4 koła",
     "statsFlowRack": "4 kroki • 20 rur • Rolki",
-    "statsRivetCabinet": "3×5 (64.5/99.5/134.5 cm) • Koła • Zamek",
+    "statsRivetCabinet": "5 kroków • 3×3 gniazda 65° • Zamek",
     "statsRivetTrolley": "4 półki × 3 (40/70/100/130 cm) • 45×40×140 cm",
     "bomDrawerTitle": "Zestawienie materiałowe i cięcie (BOM)",
     "bomPipesHeader": "1. Rury Lean Pipe Ø28 mm:",
@@ -2959,100 +3311,101 @@
       }
     },
     "rivet_cabinet": {
-      "title": "Шкаф на колёсах для 15 нитовниц 1700×850×600 (3×5 гнезд 65°: 64.5/99.5/134.5 см + Замок)",
-      "sopSubtitle": "Технологический регламент • Мобильный шкаф 85×170 см на колёсах (3 ряда по 5 нитовниц с 64.5 см каждые 35 см + свободный пол)",
-      "libDesc": "Запираемый шкаф на колёсах: ширина 85 см (850 мм), высота 170 см (1700 мм), глубина 60 см (600 мм), обшит картонпластом поверх трубок. Внутри 3 ряда по 5 держателей 65° (64.5, 99.5, 134.5 см от земли) на 15 нитовниц и свободное место на полу шкафа.",
+      "title": "Шкаф для нитовниц 1750×950×600 (3×3 гнезда 65° + Замок)",
+      "sopSubtitle": "Технологический регламент • Шкаф из труб Lean Pipe с обшивкой Картонпластом и 9 держателями 65°",
+      "libDesc": "Запираемый шкаф 1750×950×600 мм из труб Lean Pipe Ø28 мм, обшитый картонпластом 5 мм. Внутри 3 поперечных ряда по 3 держателя под углом 65° для 9 нитовниц.",
       "steps": {
         "0": {
           "badge": "Шкаф в сборе",
-          "title": "Шкаф 85×170 см на колёсах для 15 нитовниц (3×5) готов к эксплуатации",
-          "desc": "Мобильный шкаф из труб Lean Pipe шириной 85 см (850 мм), высотой 170 см (1700 мм от земли на поворотных колёсах с тормозом) и глубиной 60 см (600 мм), обшитый картонпластом поверх трубок с двустворчатыми дверями на замке. 1-я поперечная трубка расположена на высоте 64.5 см от земли, далее каждые 35 см (64.5 / 99.5 / 134.5 см), в каждом ряду по 5 держателей 65° (всего 15 нитовниц). Внизу под первой полкой оставлено свободное место на полу шкафа.",
-          "torque": "9.8 Н·м (рама) / 12.0 Н·м (колёса)",
-          "cam": { "x": 205, "y": 185, "z": 300, "tx": 0, "ty": 95, "tz": 0 },
+          "title": "Шкаф для 9 нитовниц готов к эксплуатации",
+          "desc": "Силовой каркас из труб Lean Pipe 1750×950×600 мм, обшитый картонпластом с двустворчатыми распашными дверями на петлях HJ-7 и навесным замком. Внутри расположены 3 поперечные балки с 9 гнездами-держателями (3 в ряд) под углом 65° от задней стенки.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": { "x": 210, "y": 190, "z": 310, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "Рама 1700×850×600 мм на 4 поворотных колёсах Ø100 мм с тормозом",
-            "3 поперечные трубки 850 мм на высотах 64.5 см, 99.5 см и 134.5 см от земли",
-            "15 держателей нитовниц (3 ряда × 5 шт.) под углом 65° + свободный пол внизу",
-            "Обшивка Картонпласт 5 мм поверх трубок + двери с навесным замком"
+            "Рама 1750×950×600 мм (12 труб + 8 зажимов HJ-2)",
+            "3 поперечные траверсы 950 мм + 6 боковых связей 600 мм",
+            "9 держателей нитовниц (3×3) под углом 65° (160 мм + демпферы)",
+            "Обшивка Картонпласт 5 мм + двери с навесным замком"
           ]
         },
         "1": {
           "badge": "Шаг 1 из 5",
-          "title": "Сборка каркаса шкафа 1700×850×600 мм и установка 4 колёс",
-          "desc": "Соберите нижний и верхний прямоугольные контуры шириной 85 см (трубы 850 мм и 600 мм + центральная траверса пола 600 мм), соедините их 4 вертикальными стойками 1600 мм через 8 угловых зажимов HJ-2 и установите 4 поворотных колеса Ø100 мм с тормозом (общая высота шкафа от земли 170 см).",
-          "torque": "12.0 Н·м (колёса) / 9.8 Н·м (HEX 5mm)",
-          "cam": { "x": 195, "y": 165, "z": 285, "tx": 0, "ty": 90, "tz": 0 },
+          "title": "Сборка внешнего каркаса шкафа 1750×950×600 мм",
+          "desc": "Соберите нижний и верхний прямоугольные контуры из труб 950 мм и 600 мм, соедините их 4 вертикальными стойками 1750 мм при помощи 8 угловых 3D-зажимов HJ-2. Вкрутите 4 регулируемые опоры M12.",
+          "torque": "9.8 Н·м (HEX 5mm)",
+          "cam": { "x": 200, "y": 170, "z": 295, "tx": 0, "ty": 90, "tz": 0 },
           "parts": [
-            "4 шт. × 1600 мм (стойки — общая высота с колёсами 170 см / 1700 мм)",
-            "4 шт. × 850 мм (поперечины верх/низ — ширина 85 см)",
-            "5 шт. × 600 мм (боковины верх/низ + центральная траверса пола)",
-            "8 шт. угловых зажимов HJ-2 + 2 шт. HJ-1 + 4 колеса Ø100 мм с тормозом"
+            "4 шт. × 1750 мм (вертикальные стойки)",
+            "4 шт. × 950 мм (поперечины верх/низ)",
+            "4 шт. × 600 мм (боковины верх/низ)",
+            "8 шт. угловых зажимов HJ-2 + 4 опоры M12"
           ]
         },
         "2": {
           "badge": "Шаг 2 из 5",
-          "title": "Монтаж 3 поперечных трубок к задним стойкам (64.5, 99.5 и 134.5 см)",
-          "desc": "Первую поперечную трубку 850 мм закрепите напрямую к задним вертикальным стойкам у задней стенки на высоте 64.5 см от земли (оставляя внизу свободное место на полу шкафа), вторую — на 99.5 см (+35 см), третью — на 134.5 см (+35 см) через зажимы HJ-1.",
+          "title": "Монтаж 3 поперечных рядов-траверс внутри шкафа",
+          "desc": "Закрепите боковые опорные трубы 600 мм и установите 3 поперечные балки 950 мм, идущие поперёк шкафа, с помощью Т-образных зажимов HJ-1.",
           "torque": "9.8 Н·м (HEX 5mm)",
-          "cam": { "x": -175, "y": 160, "z": 265, "tx": 0, "ty": 95, "tz": 0 },
+          "cam": { "x": -180, "y": 165, "z": 275, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "3 шт. × 850 мм (поперечные трубки у задней стенки: 64.5 / 99.5 / 134.5 см)",
-            "6 шт. зажимов HJ-1 (крепление к задним стойкам)"
+            "3 шт. × 950 мм (поперечные траверсы рядов 1–3)",
+            "6 шт. × 600 мм (боковые опоры ярусов)",
+            "12 шт. зажимов HJ-1"
           ]
         },
         "3": {
           "badge": "Шаг 3 из 5",
-          "title": "Установка 15 держателей нитовниц (по 5 в ряду, всего 3 ряда) под 65°",
-          "desc": "На каждой из 3 поперечных трубок (64.5 / 99.5 / 134.5 см) закрепите по 5 зажимов HJ-1 с равномерным шагом 155 мм. Выставьте патрубки-держатели (160 мм) под углом 65° и наденьте защитные демпферные кольца (итого 15 посадочных мест).",
-          "torque": "9.8 Н·м (контроль угла 65°)",
-          "cam": { "x": 100, "y": 140, "z": 220, "tx": 0, "ty": 95, "tz": -10 },
+          "title": "Установка 9 держателей нитовниц (по 3 в ряд) под углом 65°",
+          "desc": "На каждой из 3 поперечных балок закрепите по 3 зажима HJ-1 с шагом 280 мм. Выставьте наклон патрубков-держателей (160 мм) под углом 65° от задней стенки шкафа и наденьте защитные демпферные кольца.",
+          "torque": "9.8 Н·м (контроль угла 65° угломером)",
+          "cam": { "x": 105, "y": 140, "z": 225, "tx": 0, "ty": 95, "tz": -10 },
           "parts": [
-            "15 шт. × 160 мм (патрубки-держатели нитовниц 65° — 3 ряда по 5 шт.)",
-            "15 шт. зажимов HJ-1 (поворот на 65°)",
-            "15 шт. защитных демпферных колец Ø28 мм"
+            "9 шт. × 160 мм (патрубки-держатели нитовниц 65°)",
+            "9 шт. зажимов HJ-1 (поворот на 65°)",
+            "9 шт. защитных демпферных колец Ø28 мм"
           ]
         },
         "4": {
           "badge": "Шаг 4 из 5",
-          "title": "Обшивка шкафа Картонпластом поверх трубок и свободный пол внизу",
-          "desc": "Закрепите снаружи поверх трубного каркаса заднюю стенку (850×1600 мм), две боковые стенки (600×1600 мм), крышу и настил свободного пола шкафа (850×600 мм) из картонпласта 5 мм. Внизу до высоты 64.5 см образуется просторная свободная ниша на полу шкафа.",
+          "title": "Обшивка корпуса шкафа листами Картонпласта",
+          "desc": "Закрепите на каркасе шкафа заднюю стенку (950×1750 мм), две боковые стенки (600×1750 мм), крышу и нижний настил (950×600 мм) из сотового полипропилена (картонпласт 5 мм).",
           "torque": "5.0 Н·м (клипсы и винты М5 с прессшайбой)",
-          "cam": { "x": -195, "y": 175, "z": -265, "tx": 0, "ty": 95, "tz": 0 },
+          "cam": { "x": -205, "y": 180, "z": -275, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "1 лист Картонпласт 850×1600×5 мм (задняя стенка поверх труб)",
-            "2 листа Картонпласт 600×1600×5 мм (боковины поверх труб)",
-            "2 листа Картонпласт 850×600×5 мм (крыша и свободный пол шкафа)"
+            "1 лист Картонпласт 950×1750×5 мм (задняя стенка)",
+            "2 листа Картонпласт 600×1750×5 мм (боковины)",
+            "2 листа Картонпласт 950×600×5 мм (крыша и дно)"
           ]
         },
         "5": {
           "badge": "Шаг 5 из 5",
-          "title": "Навеска дверей на замок и размещение 15 нитовниц (3×5)",
-          "desc": "Установите двустворчатые двери из картонпласта поверх передних труб на 4 шарнирные петли HJ-7, смонтируйте проушины с навесным замком и разместите 15 нитовниц Rivit RIV-503 (3 ряда по 5 шт.) в держателях 65°.",
+          "title": "Навеска дверей на замок и размещение 9 нитовниц",
+          "desc": "Установите двустворчатые двери из картонпласта на 4 шарнирные петли HJ-7, смонтируйте центральные проушины под навесной замок и вставьте 9 нитовниц (3×3) в держатели под 65°.",
           "torque": "8.0 Н·м (петли HJ-7 и проушины замка)",
-          "cam": { "x": 180, "y": 170, "z": 285, "tx": 0, "ty": 95, "tz": 10 },
+          "cam": { "x": 185, "y": 170, "z": 295, "tx": 0, "ty": 95, "tz": 10 },
           "parts": [
-            "2 створки дверей Картонпласт 425×1600×5 мм (поверх труб)",
+            "2 створки дверей Картонпласт 470×1720×5 мм",
             "4 шарнирные петли HJ-7 + проушины и навесной замок",
-            "15 шт. нитовниц Rivit RIV-503 (3 ряда × 5 шт.)"
+            "9 шт. нитовниц (аккумуляторных заклёпочников)"
           ]
         }
       },
       "bom": {
         "pipes": [
-          { "name": "Вертикальные стойки шкафа (высота с колёсами 170 см)", "len": "1600 мм", "qty": "4 шт." },
-          { "name": "Поперечины рамы и 3 трубки у задней стенки (ширина 85 см)", "len": "850 мм", "qty": "7 шт." },
-          { "name": "Боковые балки каркаса и траверса пола", "len": "600 мм", "qty": "5 шт." },
-          { "name": "Патрубки-держатели нитовниц 65° (3 ряда × 5 шт.)", "len": "160 мм", "qty": "15 шт." }
+          { "name": "Вертикальные стойки каркаса шкафа", "len": "1750 мм", "qty": "4 шт." },
+          { "name": "Поперечины рамы и 3 траверсы держателей", "len": "950 мм", "qty": "7 шт." },
+          { "name": "Боковые балки каркаса и опор ярусов", "len": "600 мм", "qty": "10 шт." },
+          { "name": "Патрубки-держатели нитовниц (угол 65°)", "len": "160 мм", "qty": "9 шт." }
         ],
-        "totalLen": "17.75 м (6 хлыстов по 3.0 м)",
+        "totalLen": "21.09 м (8 хлыстов по 3.0 м)",
         "hardware": [
-          { "name": "Зажимы HJ-1 (Т-образные, включая 15 держателей 65°)", "qty": "23 шт." },
+          { "name": "Зажимы HJ-1 (Т-образные, включая 9 держателей 65°)", "qty": "21 шт." },
           { "name": "Зажимы HJ-2 (3D угловые)", "qty": "8 шт." },
-          { "name": "Колёса поворотные Ø100 мм со стопором-тормозом", "qty": "4 шт." },
           { "name": "Шарнирные петли дверей HJ-7", "qty": "4 шт." },
-          { "name": "Панели Картонпласт 5 мм поверх труб (корпус, пол + 2 двери)", "qty": "7 листов" },
+          { "name": "Панели Картонпласт 5 мм (корпус + 2 створки дверей)", "qty": "7 листов" },
           { "name": "Запорные проушины + навесной замок с ключами", "qty": "1 компл." },
-          { "name": "Защитные демпферные кольца гнезд Ø28 мм", "qty": "15 шт." }
+          { "name": "Защитные демпферные кольца гнезд Ø28 мм", "qty": "9 шт." },
+          { "name": "Регулируемые опоры M12", "qty": "4 шт." }
         ]
       }
     },
@@ -3778,100 +4131,101 @@
       }
     },
     "rivet_cabinet": {
-      "title": "Mobile Rivet Gun Cabinet 1700×850×600 (3×5 Holders 65°: 64.5/99.5/134.5 cm • Casters + Lock)",
-      "sopSubtitle": "Standard Operating Procedure • Mobile 85×170 cm Cabinet on Casters (3 Rows × 5 Rivet Guns every 35 cm starting at 64.5 cm + Open Floor)",
-      "libDesc": "Lockable mobile cabinet on casters: 85 cm width (850 mm), 170 cm height (1700 mm), 60 cm depth (600 mm), clad in Cartonplast over the pipes. Features 3 transverse rows of 5 angled 65° holders (at 64.5, 99.5, and 134.5 cm from the floor) for 15 rivet guns plus free floor storage space at the bottom.",
+      "title": "Rivet Gun Cabinet 1750×950×600 (3×3 Holders 65° + Lock)",
+      "sopSubtitle": "Standard Operating Procedure • Lean Pipe Cabinet with Cartonplast Cladding & 9 Angled 65° Holders",
+      "libDesc": "Lockable 1750×950×600 mm Lean Pipe Ø28 mm cabinet enclosed in 5 mm Cartonplast panels. Features 3 transverse rows of 3 holders angled at 65° for 9 rivet guns.",
       "steps": {
         "0": {
           "badge": "Cabinet Assembled",
-          "title": "Mobile 85×170 cm 15-Rivet Gun Cabinet (3×5) on Casters Ready",
-          "desc": "Mobile 1700×850×600 mm (85×170 cm) Lean Pipe cabinet on 4 swivel brake casters, clad in Cartonplast over the pipes with lockable double doors. The 1st transverse tube starts at 64.5 cm from the ground, followed by two more every +35 cm (64.5 / 99.5 / 134.5 cm) with 5 holders per row (15 rivet guns total). Free open storage space is preserved on the bottom floor of the cabinet.",
-          "torque": "9.8 N·m (frame) / 12.0 N·m (casters)",
-          "cam": { "x": 205, "y": 185, "z": 300, "tx": 0, "ty": 95, "tz": 0 },
+          "title": "9-Rivet Gun Lockable Cabinet Ready",
+          "desc": "Full 1750×950×600 mm Lean Pipe frame clad in Cartonplast with double doors on HJ-7 hinges and padlock hasp. Inside are 3 transverse beams holding 9 rivet gun holsters (3 per row) tilted at 65° from the rear wall.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 210, "y": 190, "z": 310, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "Frame 1700×850×600 mm on 4 swivel brake casters Ø100 mm",
-            "3 transverse tubes 850 mm at 64.5 cm, 99.5 cm, and 134.5 cm from ground",
-            "15 angled 65° rivet gun holders (3 rows × 5 pcs) + open bottom floor",
-            "5 mm Cartonplast panels over pipes + lockable double doors"
+            "Frame 1750×950×600 mm (12 pipes + 8 HJ-2 clamps)",
+            "3 transverse bars 950 mm + 6 side braces 600 mm",
+            "9 angled 65° rivet gun holders (3×3, 160 mm + rubber rings)",
+            "5 mm Cartonplast panels + lockable double doors"
           ]
         },
         "1": {
           "badge": "Step 1 of 5",
-          "title": "Outer Cabinet Frame 1700×850×600 mm & 4 Casters Installation",
-          "desc": "Assemble bottom and top 850×600 mm rectangular frames with a central floor support beam, join them with four 1600 mm vertical uprights via eight 3D corner clamps HJ-2, and mount four Ø100 mm swivel brake casters (total height 170 cm from floor).",
-          "torque": "12.0 N·m (casters) / 9.8 N·m (HEX 5mm)",
-          "cam": { "x": 195, "y": 165, "z": 285, "tx": 0, "ty": 90, "tz": 0 },
+          "title": "Outer Cabinet Frame Assembly 1750×950×600 mm",
+          "desc": "Assemble bottom and top rectangular frames from 950 mm and 600 mm pipes, join them with four 1750 mm vertical uprights using eight 3D corner clamps HJ-2, and fit four M12 leveling feet.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 200, "y": 170, "z": 295, "tx": 0, "ty": 90, "tz": 0 },
           "parts": [
-            "4 pcs × 1600 mm (uprights — 170 cm total height with casters)",
-            "4 pcs × 850 mm (top/bottom crossbars — 85 cm width)",
-            "5 pcs × 600 mm (top/bottom depth rails + center floor support)",
-            "8 pcs HJ-2 corner clamps + 2 pcs HJ-1 + 4 swivel brake casters Ø100 mm"
+            "4 pcs × 1750 mm (vertical uprights)",
+            "4 pcs × 950 mm (top/bottom crossbars)",
+            "4 pcs × 600 mm (top/bottom depth rails)",
+            "8 pcs HJ-2 corner clamps + 4 M12 leveling feet"
           ]
         },
         "2": {
           "badge": "Step 2 of 5",
-          "title": "Installing 3 Transverse Tubes on Rear Uprights (64.5, 99.5, 134.5 cm)",
-          "desc": "Mount the 1st transverse tube (850 mm) directly onto the rear vertical uprights at the back wall at 64.5 cm from the ground (leaving free floor space below), the 2nd at 99.5 cm (+35 cm), and the 3rd at 134.5 cm (+35 cm) using HJ-1 T-clamps.",
+          "title": "Installing 3 Transverse Tool-Holder Beams",
+          "desc": "Attach 600 mm side support rails and mount three 950 mm transverse bars across the cabinet width using HJ-1 T-clamps.",
           "torque": "9.8 N·m (HEX 5mm)",
-          "cam": { "x": -175, "y": 160, "z": 265, "tx": 0, "ty": 95, "tz": 0 },
+          "cam": { "x": -180, "y": 165, "z": 275, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "3 pcs × 850 mm (rear-wall transverse bars: 64.5 / 99.5 / 134.5 cm)",
-            "6 pcs HJ-1 clamps (fastened to rear uprights)"
+            "3 pcs × 950 mm (transverse holder beams)",
+            "6 pcs × 600 mm (tier side supports)",
+            "12 pcs HJ-1 clamps"
           ]
         },
         "3": {
           "badge": "Step 3 of 5",
-          "title": "Mounting 15 Rivet Gun Holders (5 per row × 3 rows) at 65° Angle",
-          "desc": "On each of the 3 transverse tubes (64.5 / 99.5 / 134.5 cm), fasten 5 HJ-1 clamps spaced at 155 mm. Set the 160 mm holder sleeves at a 65° angle and fit protective rubber bumper rings (15 holders total).",
+          "title": "Mounting 9 Rivet Gun Holders (3 per row) at 65° Angle",
+          "desc": "On each of the 3 transverse beams, fasten 3 HJ-1 clamps spaced at 280 mm. Set the 160 mm holder tubes at a 65° angle pointing away from the rear wall and fit protective rubber rings.",
           "torque": "9.8 N·m (verify 65° angle)",
-          "cam": { "x": 100, "y": 140, "z": 220, "tx": 0, "ty": 95, "tz": -10 },
+          "cam": { "x": 105, "y": 140, "z": 225, "tx": 0, "ty": 95, "tz": -10 },
           "parts": [
-            "15 pcs × 160 mm (65° angled holder sleeves — 3 rows × 5 pcs)",
-            "15 pcs HJ-1 clamps (set to 65°)",
-            "15 pcs protective rubber bumper rings Ø28 mm"
+            "9 pcs × 160 mm (65° angled holder sleeves)",
+            "9 pcs HJ-1 clamps (set to 65°)",
+            "9 pcs protective rubber bumper rings Ø28 mm"
           ]
         },
         "4": {
           "badge": "Step 4 of 5",
-          "title": "Cartonplast Cladding Over Pipes & Open Bottom Floor Deck",
-          "desc": "Mount the rear panel (850×1600 mm), two side panels (600×1600 mm), roof, and open bottom floor deck (850×600 mm) made of 5 mm Cartonplast over the exterior of the pipes, leaving open floor storage below 64.5 cm.",
+          "title": "Cartonplast Panel Enclosure Cladding",
+          "desc": "Mount the rear panel (950×1750 mm), two side panels (600×1750 mm), roof, and bottom deck (950×600 mm) made of 5 mm corrugated polypropylene (Cartonplast).",
           "torque": "5.0 N·m (panel clips & M5 screws)",
-          "cam": { "x": -195, "y": 175, "z": -265, "tx": 0, "ty": 95, "tz": 0 },
+          "cam": { "x": -205, "y": 180, "z": -275, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "1 Cartonplast sheet 850×1600×5 mm (rear wall over pipes)",
-            "2 Cartonplast sheets 600×1600×5 mm (side walls over pipes)",
-            "2 Cartonplast sheets 850×600×5 mm (roof & open bottom floor)"
+            "1 Cartonplast sheet 950×1750×5 mm (rear wall)",
+            "2 Cartonplast sheets 600×1750×5 mm (side walls)",
+            "2 Cartonplast sheets 950×600×5 mm (top & bottom)"
           ]
         },
         "5": {
           "badge": "Step 5 of 5",
-          "title": "Lockable Double Doors & Loading 15 Rivet Guns (3×5)",
-          "desc": "Hang the double Cartonplast doors over the front pipes on 4 HJ-7 swivel hinges, install the central steel padlock hasp with padlock, and place 15 Rivit RIV-503 rivet guns (3×5) into the 65° holders.",
+          "title": "Lockable Double Doors & Loading 9 Rivet Guns",
+          "desc": "Hang the double Cartonplast doors on 4 HJ-7 swivel hinges, install the central steel padlock hasp with padlock, and place 9 rivet guns (3×3) into the 65° angled holders.",
           "torque": "8.0 N·m (HJ-7 hinges & lock hasp)",
-          "cam": { "x": 180, "y": 170, "z": 285, "tx": 0, "ty": 95, "tz": 10 },
+          "cam": { "x": 185, "y": 170, "z": 295, "tx": 0, "ty": 95, "tz": 10 },
           "parts": [
-            "2 Cartonplast door leaves 425×1600×5 mm (over pipes)",
+            "2 Cartonplast door leaves 470×1720×5 mm",
             "4 HJ-7 hinges + central hasp & padlock",
-            "15 pcs Rivit RIV-503 Rivet Guns (3 rows × 5 pcs)"
+            "9 pcs Cordless Rivet Guns"
           ]
         }
       },
       "bom": {
         "pipes": [
-          { "name": "Cabinet vertical uprights (170 cm total height with casters)", "len": "1600 mm", "qty": "4 pcs" },
-          { "name": "Frame crossbars & 3 rear-wall transverse bars (85 cm width)", "len": "850 mm", "qty": "7 pcs" },
-          { "name": "Frame depth rails & floor brace", "len": "600 mm", "qty": "5 pcs" },
-          { "name": "Angled 65° rivet gun holder sleeves (3 rows × 5 pcs)", "len": "160 mm", "qty": "15 pcs" }
+          { "name": "Cabinet vertical corner uprights", "len": "1750 mm", "qty": "4 pcs" },
+          { "name": "Frame crossbars & 3 transverse holder bars", "len": "950 mm", "qty": "7 pcs" },
+          { "name": "Frame depth rails & tier side supports", "len": "600 mm", "qty": "10 pcs" },
+          { "name": "Angled 65° rivet gun holder sleeves", "len": "160 mm", "qty": "9 pcs" }
         ],
-        "totalLen": "17.75 m (6 sticks × 3.0 m)",
+        "totalLen": "21.09 m (8 sticks × 3.0 m)",
         "hardware": [
-          { "name": "HJ-1 clamps (T-type, incl. fifteen 65° holders)", "qty": "23 pcs" },
+          { "name": "HJ-1 clamps (T-type, incl. nine 65° holders)", "qty": "21 pcs" },
           { "name": "HJ-2 clamps (3D corner)", "qty": "8 pcs" },
-          { "name": "Swivel casters Ø100 mm with total brake", "qty": "4 pcs" },
           { "name": "HJ-7 swivel door hinges", "qty": "4 pcs" },
-          { "name": "5 mm Cartonplast panels over pipes (enclosure, floor + 2 doors)", "qty": "7 sheets" },
+          { "name": "5 mm Cartonplast panels (enclosure + 2 doors)", "qty": "7 sheets" },
           { "name": "Steel padlock hasp + brass padlock", "qty": "1 set" },
-          { "name": "Rubber holder bumper rings Ø28 mm", "qty": "15 pcs" }
+          { "name": "Rubber holder bumper rings Ø28 mm", "qty": "9 pcs" },
+          { "name": "M12 Leveling feet", "qty": "4 pcs" }
         ]
       }
     },
@@ -4597,100 +4951,101 @@
       }
     },
     "rivet_cabinet": {
-      "title": "Mobilna szafa na kołach na 15 nitownic 1700×850×600 (3×5 gniazd 65°: 64.5/99.5/134.5 cm + Zamek)",
-      "sopSubtitle": "Procedura technologiczna • Szafa 85×170 cm na kołach (3 rzędy po 5 nitownic co 35 cm od 64.5 cm + wolne dno)",
-      "libDesc": "Zamykana szafa na kołach: szerokość 85 cm (850 mm), wysokość 170 cm (1700 mm), głębokość 60 cm (600 mm), obudowana kartonplastem na zewnątrz rur. Wewnątrz 3 poprzeczne rzędy po 5 uchwytów pod kątem 65° (64.5, 99.5 i 134.5 cm od ziemi) na 15 nitownic oraz wolna przestrzeń na dnie szafy.",
+      "title": "Szafa na nitownice 1750×950×600 (3×3 gniazda 65° + Zamek)",
+      "sopSubtitle": "Procedura technologiczna • Szafa z rur Lean Pipe z obudową z Kartonplastu i 9 uchwytami 65°",
+      "libDesc": "Zamykana na kłódkę szafa 1750×950×600 mm z rur Lean Pipe Ø28 mm, obudowana płytami Kartonplast 5 mm. Wewnątrz 3 poprzeczne rzędy po 3 uchwyty pod kątem 65° na 9 nitownic.",
       "steps": {
         "0": {
           "badge": "Szafa zmontowana",
-          "title": "Mobilna szafa 85×170 cm na kołach na 15 nitownic (3×5) gotowa do pracy",
-          "desc": "Mobilna szafa z rur Lean Pipe o szerokości 85 cm (850 mm), wysokości 170 cm (1700 mm od ziemi na 4 kołach skrętnych z hamulcem) i głębokości 60 cm (600 mm), obudowana płytami z kartonplastu na zewnątrz rur z drzwiami na kłódkę. Pierwsza rura poprzeczna znajduje się na wysokości 64.5 cm od ziemi, kolejne co 35 cm (64.5 / 99.5 / 134.5 cm), po 5 uchwytów 65° w każdym rzędzie (łącznie 15 nitownic). Na dole pod pierwszą półką pozostaje wolne miejsce na podłodze szafy.",
-          "torque": "9.8 N·m (rama) / 12.0 N·m (koła)",
-          "cam": { "x": 205, "y": 185, "z": 300, "tx": 0, "ty": 95, "tz": 0 },
+          "title": "Szafa na 9 nitownic gotowa do pracy",
+          "desc": "Konstrukcja z rur Lean Pipe 1750×950×600 mm obudowana płytami z kartonplastu z dwuskrzydłowymi drzwiami na zawiasach HJ-7 i zamknięciem na kłódkę. Wewnątrz 3 belki poprzeczne z 9 gniazdami na nitownice (3 w rzędzie) pod kątem 65° od tylnej ścianki.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 210, "y": 190, "z": 310, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "Rama 1700×850×600 mm na 4 kołach skrętnych Ø100 mm z hamulcem",
-            "3 rury poprzeczne 850 mm na wysokościach 64.5 cm, 99.5 cm i 134.5 cm od ziemi",
-            "15 uchwytów na nitownice (3 rzędy × 5 szt.) pod kątem 65° + wolna podłoga szafy",
-            "Poszycie Kartonplast 5 mm na zewnątrz rur + drzwi zamykane na zamek"
+            "Rama 1750×950×600 mm (12 rur + 8 złączy HJ-2)",
+            "3 trawersy poprzeczne 950 mm + 6 podpór bocznych 600 mm",
+            "9 uchwytów na nitownice (3×3) pod kątem 65° (160 mm + odbojniki)",
+            "Poszycie Kartonplast 5 mm + drzwi zamykane na zamek"
           ]
         },
         "1": {
           "badge": "Krok 1 z 5",
-          "title": "Montaż ramy szafy 1700×850×600 mm i instalacja 4 kół",
-          "desc": "Złóż dolną i górną ramę prostokątną o szerokości 85 cm (rury 850 mm i 600 mm + środkowa poprzeczka podłogi 600 mm), połącz je 4 pionowymi słupkami 1600 mm za pomocą 8 narożnych złączy 3D HJ-2 i zamontuj 4 koła skrętne Ø100 mm z hamulcem (wysokość całkowita 170 cm).",
-          "torque": "12.0 N·m (koła) / 9.8 N·m (HEX 5mm)",
-          "cam": { "x": 195, "y": 165, "z": 285, "tx": 0, "ty": 90, "tz": 0 },
+          "title": "Montaż ramy zewnętrznej szafy 1750×950×600 mm",
+          "desc": "Złóż dolną i górną ramę prostokątną z rur 950 mm i 600 mm, połącz je 4 pionowymi słupkami 1750 mm za pomocą 8 narożnych złączy 3D HJ-2 i wkręć 4 stopki regulacyjne M12.",
+          "torque": "9.8 N·m (HEX 5mm)",
+          "cam": { "x": 200, "y": 170, "z": 295, "tx": 0, "ty": 90, "tz": 0 },
           "parts": [
-            "4 szt. × 1600 mm (słupki — wysokość całkowita z kołami 170 cm / 1700 mm)",
-            "4 szt. × 850 mm (poprzeczki góra/dół — szerokość 85 cm)",
-            "5 szt. × 600 mm (boki góra/dół + środkowa poprzeczka dna)",
-            "8 szt. złączy narożnych HJ-2 + 2 szt. HJ-1 + 4 koła Ø100 mm z hamulcem"
+            "4 szt. × 1750 mm (słupki pionowe)",
+            "4 szt. × 950 mm (poprzeczki góra/dół)",
+            "4 szt. × 600 mm (boki góra/dół)",
+            "8 szt. złączy narożnych HJ-2 + 4 stopki M12"
           ]
         },
         "2": {
           "badge": "Krok 2 z 5",
-          "title": "Montaż 3 poprzecznych rur do tylnych słupków (64.5, 99.5 i 134.5 cm)",
-          "desc": "Pierwszą rurę poprzeczną 850 mm zamontuj bezpośrednio do tylnych słupków pionowych przy tylnej ściance na wysokości 64.5 cm od ziemi (pozostawiając wolne miejsce na dnie szafy), drugą na 99.5 cm (+35 cm), a trzecią na 134.5 cm (+35 cm) przy użyciu złączy HJ-1.",
+          "title": "Montaż 3 poprzecznych belek pod uchwyty wewnątrz szafy",
+          "desc": "Zamocuj boczne rury podporowe 600 mm i zainstaluj 3 belki poprzeczne 950 mm biegnące w poprzek szafy przy użyciu złączy HJ-1.",
           "torque": "9.8 N·m (HEX 5mm)",
-          "cam": { "x": -175, "y": 160, "z": 265, "tx": 0, "ty": 95, "tz": 0 },
+          "cam": { "x": -180, "y": 165, "z": 275, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "3 szt. × 850 mm (rury poprzeczne przy tylnej ściance: 64.5 / 99.5 / 134.5 cm)",
-            "6 szt. złączy HJ-1 (mocowanie do tylnych słupków)"
+            "3 szt. × 950 mm (belki poprzeczne rzędów 1–3)",
+            "6 szt. × 600 mm (podpory boczne poziomów)",
+            "12 szt. złączy HJ-1"
           ]
         },
         "3": {
           "badge": "Krok 3 z 5",
-          "title": "Instalacja 15 uchwytów na nitownice (po 5 w rzędzie × 3 rzędy) pod kątem 65°",
-          "desc": "Na każdej z 3 rur poprzecznych (64.5 / 99.5 / 134.5 cm) zamontuj po 5 złączy HJ-1 w rozstawie co 155 mm. Ustaw tuleje uchwytów (160 mm) pod kątem 65° i załóż gumowe pierścienie ochronne (łącznie 15 miejsc).",
+          "title": "Instalacja 9 uchwytów na nitownice (3 w rzędzie) pod kątem 65°",
+          "desc": "Na każdej z 3 belek poprzecznych zamontuj po 3 złącza HJ-1 w rozstawie co 280 mm. Ustaw tuleje uchwytów (160 mm) pod kątem 65° od tylnej ścianki szafy i załóż pierścienie ochronne.",
           "torque": "9.8 N·m (kontrola kąta 65°)",
-          "cam": { "x": 100, "y": 140, "z": 220, "tx": 0, "ty": 95, "tz": -10 },
+          "cam": { "x": 105, "y": 140, "z": 225, "tx": 0, "ty": 95, "tz": -10 },
           "parts": [
-            "15 szt. × 160 mm (tuleje uchwytów na nitownice 65° — 3 rzędy po 5 szt.)",
-            "15 szt. złączy HJ-1 (ustawione pod 65°)",
-            "15 szt. gumowych pierścieni ochronnych Ø28 mm"
+            "9 szt. × 160 mm (tuleje uchwytów na nitownice 65°)",
+            "9 szt. złączy HJ-1 (ustawione pod 65°)",
+            "9 szt. gumowych pierścieni ochronnych Ø28 mm"
           ]
         },
         "4": {
           "badge": "Krok 4 z 5",
-          "title": "Obudowa szafy płytami z Kartonplastu na zewnątrz rur i wolna podłoga",
-          "desc": "Zamocuj na zewnątrz stelaża tylną ściankę (850×1600 mm), dwie ścianki boczne (600×1600 mm), dach oraz wolną podłogę szafy (850×600 mm) z Kartonplastu 5 mm. Poniżej 64.5 cm pozostaje wolna przestrzeń na dnie szafy.",
+          "title": "Obudowa korpusu szafy płytami z Kartonplastu",
+          "desc": "Zamocuj do stelaża tylną ściankę (950×1750 mm), dwie ścianki boczne (600×1750 mm), dach oraz dno (950×600 mm) z polipropylenu kanalikowego (Kartonplast 5 mm).",
           "torque": "5.0 N·m (klipsy i śruby M5 z podkładką)",
-          "cam": { "x": -195, "y": 175, "z": -265, "tx": 0, "ty": 95, "tz": 0 },
+          "cam": { "x": -205, "y": 180, "z": -275, "tx": 0, "ty": 95, "tz": 0 },
           "parts": [
-            "1 płyta Kartonplast 850×1600×5 mm (ściana tylna na zewnątrz rur)",
-            "2 płyty Kartonplast 600×1600×5 mm (ściany boczne na zewnątrz rur)",
-            "2 płyty Kartonplast 850×600×5 mm (dach i wolna podłoga szafy)"
+            "1 płyta Kartonplast 950×1750×5 mm (ściana tylna)",
+            "2 płyty Kartonplast 600×1750×5 mm (ściany boczne)",
+            "2 płyty Kartonplast 950×600×5 mm (dach i dno)"
           ]
         },
         "5": {
           "badge": "Krok 5 z 5",
-          "title": "Montaż drzwi na zamek i rozmieszczenie 15 nitownic (3×5)",
-          "desc": "Zawieś dwuskrzydłowe drzwi z kartonplastu na 4 zawiasach HJ-7, zamontuj centralny skobel z kłódką i umieść 15 nitownic Rivit RIV-503 (3 rzędy po 5 szt.) w gniazdach pod kątem 65°.",
+          "title": "Montaż drzwi na zamek i rozmieszczenie 9 nitownic",
+          "desc": "Zawieś dwuskrzydłowe drzwi z kartonplastu na 4 zawiasach HJ-7, zamontuj centralny skobel z kłódką i umieść 9 nitownic (3×3) w gniazdach pod kątem 65°.",
           "torque": "8.0 N·m (zawiasy HJ-7 i zamknięcie)",
-          "cam": { "x": 180, "y": 170, "z": 285, "tx": 0, "ty": 95, "tz": 10 },
+          "cam": { "x": 185, "y": 170, "z": 295, "tx": 0, "ty": 95, "tz": 10 },
           "parts": [
-            "2 skrzydła drzwi Kartonplast 425×1600×5 mm (na zewnątrz rur)",
+            "2 skrzydła drzwi Kartonplast 470×1720×5 mm",
             "4 zawiasy HJ-7 + skobel z kłódką",
-            "15 szt. nitownic Rivit RIV-503 (3 rzędy × 5 szt.)"
+            "9 szt. nitownic akumulatorowych"
           ]
         }
       },
       "bom": {
         "pipes": [
-          { "name": "Słupki pionowe szafy (wysokość całkowita z kołami 170 cm)", "len": "1600 mm", "qty": "4 szt." },
-          { "name": "Poprzeczki ramy i 3 rury przy tylnej ściance (szerokość 85 cm)", "len": "850 mm", "qty": "7 szt." },
-          { "name": "Rury boczne ramy i poprzeczka dna", "len": "600 mm", "qty": "5 szt." },
-          { "name": "Tuleje uchwytów na nitownice 65° (3 rzędy × 5 szt.)", "len": "160 mm", "qty": "15 szt." }
+          { "name": "Słupki pionowe stelaża szafy", "len": "1750 mm", "qty": "4 szt." },
+          { "name": "Poprzeczki ramy i 3 trawersy uchwytów", "len": "950 mm", "qty": "7 szt." },
+          { "name": "Rury boczne ramy i podpór poziomów", "len": "600 mm", "qty": "10 szt." },
+          { "name": "Tuleje uchwytów na nitownice (kąt 65°)", "len": "160 mm", "qty": "9 szt." }
         ],
-        "totalLen": "17.75 m (6 lasek po 3.0 m)",
+        "totalLen": "21.09 m (8 lasek po 3.0 m)",
         "hardware": [
-          { "name": "Złącza HJ-1 (teowe, w tym 15 uchwytów 65°)", "qty": "23 szt." },
+          { "name": "Złącza HJ-1 (teowe, w tym 9 uchwytów 65°)", "qty": "21 szt." },
           { "name": "Złącza HJ-2 (narożne 3D)", "qty": "8 szt." },
-          { "name": "Koła skrętne Ø100 mm z hamulcem", "qty": "4 szt." },
           { "name": "Zawiasy drzwiowe obrotowe HJ-7", "qty": "4 szt." },
-          { "name": "Płyty Kartonplast 5 mm na zewnątrz rur (korpus, dno + 2 drzwi)", "qty": "7 arkuszy" },
+          { "name": "Płyty Kartonplast 5 mm (korpus + 2 skrzydła drzwi)", "qty": "7 arkuszy" },
           { "name": "Skobel stalowy + kłódka z kluczami", "qty": "1 kpl." },
-          { "name": "Pierścienie odbojowe gniazd Ø28 mm", "qty": "15 szt." }
+          { "name": "Pierścienie odbojowe gniazd Ø28 mm", "qty": "9 szt." },
+          { "name": "Stopki regulacyjne M12", "qty": "4 szt." }
         ]
       }
     },
@@ -4796,6 +5151,48 @@
   }
 };
 
+    // =============================================================
+    // CUSTOM PROJECTS PERSISTENCE (LocalStorage for GitHub Pages)
+    // =============================================================
+    const CUSTOM_PROJECTS_STORAGE_KEY = 'debuilder_custom_projects_v1';
+    const BUILTIN_PROJECT_IDS = ['rivet_trolley', 'rivet_cabinet', 'fixture_shelf', 'lean_workstation', 'klt_cart', 'fifo_rack'];
+    let customProjectsStore = {};
+    let hubCurrentFilter = 'all';
+    let hasOpenedProject = false;
+    let selectedNewProjectIcon = '🛒';
+    let selectedCreateTemplate = 'frame';
+
+    function escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function loadCustomProjectsFromStorage() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_PROJECTS_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          customProjectsStore = parsed;
+          for (const pid in customProjectsStore) {
+            const entry = customProjectsStore[pid];
+            if (entry && entry.project) {
+              projectsDB[pid] = JSON.parse(JSON.stringify(entry.project));
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('[DeBuilder] Could not read custom projects from LocalStorage:', err);
+      }
+    }
+
+    function saveCustomProjectsToStorage() {
+      try {
+        localStorage.setItem(CUSTOM_PROJECTS_STORAGE_KEY, JSON.stringify(customProjectsStore));
+      } catch (err) {
+        console.warn('[DeBuilder] Could not save custom projects to LocalStorage:', err);
+      }
+    }
+
     function initProjectsDatabase(lang) {
       if (!projectsLocale) return;
       const targetLang = (projectsLocale[lang]) ? lang : 'ru';
@@ -4823,6 +5220,8 @@
           }
         }
       }
+      // Restore persisted user-created / imported projects
+      loadCustomProjectsFromStorage();
     }
     // Synchronously pre-populate projectsDB at script parse time
     if (typeof currentLang !== 'undefined') {
@@ -4908,7 +5307,20 @@
         if (typeof buildGraphNodes === 'function') buildGraphNodes(activeProj);
       }
 
+      // Update Hub Language Switcher Pills
+      ['ru', 'en', 'pl'].forEach(l => {
+        const hb = document.getElementById('hubLang' + l.charAt(0).toUpperCase() + l.slice(1));
+        if (hb) {
+          if (l === lang) {
+            hb.className = "px-2 py-1 rounded font-bold bg-bybit-gold text-bybit-black transition";
+          } else {
+            hb.className = "px-2 py-1 rounded font-semibold text-bybit-lightGray hover:text-white transition";
+          }
+        }
+      });
+
       if (typeof renderLibraryGrid === 'function') renderLibraryGrid();
+      if (typeof renderProjectHub === 'function') renderProjectHub();
       if (typeof rebuildDimensionsForProject === 'function') rebuildDimensionsForProject(activeProjectId);
     }
 
@@ -4947,67 +5359,200 @@
       }
     }
 
-    function renderLibraryGrid() {
-      const container = document.getElementById('libraryGrid');
-      if (!container) return;
-
+    function getProjectConfigsList() {
       const projectConfigs = [
+        {
+          id: 'rivet_trolley',
+          cat: t('statsRivetTrolley', '4 полки × 3 (40/70/100/130 см) • 45×40×140 см'),
+          tag: 'MOBILE TROLLEY',
+          icon: '🔫',
+          statusText: t('libReady', 'Готово'),
+          isCustom: false
+        },
+        {
+          id: 'rivet_cabinet',
+          cat: t('statsRivetCabinet', '5 шагов • 3×3 гнезда 65° • Замок'),
+          tag: 'TOOL CABINET',
+          icon: '🔒',
+          statusText: t('libReady', 'Готово'),
+          isCustom: false
+        },
         {
           id: 'fixture_shelf',
           cat: t('statsFixture', '5 шагов • 11 труб • 12 зажимов'),
           tag: 'LEAN FIXTURE',
           icon: '📐',
-          statusText: t('libReady', 'Готово')
+          statusText: t('libReady', 'Готово'),
+          isCustom: false
         },
         {
           id: 'lean_workstation',
-          cat: t('catWorkstation', 'Верстак сборщика'),
+          cat: t('statsWorkstation', '5 шагов • 14 узлов • 9.8 Н·м'),
           tag: 'WORKSTATION',
           icon: '🛠️',
-          statusText: t('libReady', 'Готово')
+          statusText: t('libReady', 'Готово'),
+          isCustom: false
         },
         {
           id: 'klt_cart',
-          cat: t('catCart', 'Межоперационная тара'),
+          cat: t('statsCart', '4 шага • 16 труб • 4 ролика'),
           tag: 'LOGISTICS',
           icon: '🛒',
-          statusText: t('libReady', 'Готово')
+          statusText: t('libReady', 'Готово'),
+          isCustom: false
         },
         {
           id: 'fifo_rack',
-          cat: t('catFlowRack', 'Гравитационный склад'),
+          cat: t('statsFlowRack', '4 шага • 20 труб • Ролики'),
           tag: 'GRAVITY FIFO',
           icon: '📦',
-          statusText: t('libReady', 'Готово')
-        },
-        {
-          id: 'rivet_cabinet',
-          cat: t('catRivetCabinet', 'Шкаф 9 нитовниц (65°)'),
-          tag: 'TOOL CABINET',
-          icon: '🔒',
-          statusText: t('libReady', 'Готово')
-        },
-        {
-          id: 'rivet_trolley',
-          cat: t('catRivetTrolley', 'Возик нитовниц (3×4 • 35°)'),
-          tag: 'MOBILE TROLLEY',
-          icon: '🔫',
-          statusText: t('libReady', 'Готово')
+          statusText: t('libReady', 'Готово'),
+          isCustom: false
         }
       ];
 
       for (const pid in projectsDB) {
         if (!projectConfigs.find(p => p.id === pid)) {
+          const entry = customProjectsStore[pid];
+          const meta = (entry && entry.meta) || {};
           projectConfigs.push({
             id: pid,
-            cat: t('libDraft', 'Черновик'),
-            tag: 'CUSTOM',
-            icon: '✨',
-            statusText: t('libDev', 'В разработке')
+            cat: meta.cat || t('libDraft', 'Пользовательский проект'),
+            tag: meta.tag || t('hubMyProjectTag', 'МОЙ ПРОЕКТ'),
+            icon: meta.icon || '✨',
+            statusText: meta.statusText || t('libReady', 'Готово'),
+            isCustom: true,
+            createdAt: meta.createdAt || null
           });
         }
       }
+      return projectConfigs;
+    }
 
+    function renderProjectHub() {
+      const container = document.getElementById('hubProjectsGrid');
+      if (!container) return;
+
+      const allConfigs = getProjectConfigsList();
+      const builtinCount = allConfigs.filter(c => !c.isCustom).length;
+      const customCount = allConfigs.filter(c => c.isCustom).length;
+
+      const countBadge = document.getElementById('hubCountBadge');
+      if (countBadge) countBadge.innerText = allConfigs.length;
+
+      const footerStats = document.getElementById('hubFooterStats');
+      if (footerStats) {
+        if (currentLang === 'en') {
+          footerStats.innerText = `Total projects: ${allConfigs.length} (built-in: ${builtinCount}, custom: ${customCount})`;
+        } else if (currentLang === 'pl') {
+          footerStats.innerText = `Razem projektów: ${allConfigs.length} (wbudowane: ${builtinCount}, własne: ${customCount})`;
+        } else {
+          footerStats.innerText = `Всего проектов: ${allConfigs.length} (встроенных: ${builtinCount}, добавленных: ${customCount})`;
+        }
+      }
+
+      const libTotalEl = document.getElementById('libTotalCountText');
+      if (libTotalEl) {
+        libTotalEl.innerText = footerStats ? footerStats.innerText : `Всего сборок: ${allConfigs.length}`;
+      }
+
+      const searchEl = document.getElementById('hubSearchInput');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+
+      const filtered = allConfigs.filter(cfg => {
+        if (hubCurrentFilter === 'builtin' && cfg.isCustom) return false;
+        if (hubCurrentFilter === 'custom' && !cfg.isCustom) return false;
+        if (!query) return true;
+        const p = projectsDB[cfg.id] || {};
+        const hay = `${p.title || ''} ${p.sopSubtitle || ''} ${cfg.cat || ''} ${cfg.tag || ''} ${cfg.id}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      let html = '';
+      filtered.forEach(cfg => {
+        const p = projectsDB[cfg.id] || {};
+        const isActive = (hasOpenedProject && cfg.id === activeProjectId);
+        const stepCount = p.steps ? Object.keys(p.steps).filter(k => Number(k) > 0).length : 1;
+        const borderClass = isActive
+          ? 'border-bybit-gold shadow-lg shadow-bybit-gold/15 ring-1 ring-bybit-gold/30'
+          : 'border-bybit-border/80 hover:border-bybit-gold/70 hover:shadow-xl hover:shadow-black/40';
+
+        const badgeRight = cfg.isCustom
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold">${t('hubMyProjectTag', 'МОЙ ПРОЕКТ')}</span>`
+          : (isActive ? `<span class="px-2 py-0.5 rounded bg-bybit-gold/20 text-bybit-gold border border-bybit-gold/40 text-[9px] font-bold">${t('libActiveBadge', '★ Активный')}</span>` : '');
+
+        const customActions = cfg.isCustom
+          ? `<button onclick="exportSpecificProjectJSON('${cfg.id}', event)" title="Экспорт .json" class="p-1.5 rounded-lg bg-bybit-card hover:bg-slate-700 text-slate-300 border border-bybit-border/70 transition text-[11px]">📤</button>
+             <button onclick="deleteCustomProject('${cfg.id}', event)" title="Удалить проект" class="p-1.5 rounded-lg bg-bybit-card hover:bg-red-900/60 hover:text-red-300 text-slate-400 border border-bybit-border/70 transition text-[11px]">🗑️</button>`
+          : `<button onclick="copyProjectLink('${cfg.id}', event)" title="Копировать прямую ссылку на проект" class="p-1.5 rounded-lg bg-bybit-card hover:bg-slate-700 text-slate-300 border border-bybit-border/70 transition text-[11px]">🔗</button>`;
+
+        html += `
+        <div onclick="selectProjectFromHub('${cfg.id}', false)" class="cursor-pointer p-4 rounded-2xl bg-bybit-surface/95 border ${borderClass} transition-all duration-200 flex flex-col justify-between group hover:-translate-y-0.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[9px] font-mono uppercase tracking-wider text-bybit-gold bg-bybit-gold/10 px-2 py-0.5 rounded border border-bybit-gold/25">${escapeHtmlAttr(cfg.tag)}</span>
+              <div class="flex items-center gap-1.5">
+                ${badgeRight}
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-12 h-12 rounded-xl bg-bybit-card border border-bybit-border/70 flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-105 group-hover:border-bybit-gold/40 transition">${cfg.icon}</div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-sm leading-snug group-hover:text-bybit-gold transition line-clamp-2">${escapeHtmlAttr(p.title || cfg.id)}</h4>
+                <p class="text-[11px] text-bybit-lightGray leading-relaxed line-clamp-2 mt-1">${escapeHtmlAttr(p.sopSubtitle || '')}</p>
+              </div>
+            </div>
+
+            <div class="text-[10px] font-mono text-slate-400 bg-bybit-black/50 rounded-lg px-2.5 py-1.5 border border-bybit-border/40 mb-3 truncate">
+              ${escapeHtmlAttr(cfg.cat)}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-bybit-border/60 flex items-center justify-between gap-2">
+            <span class="text-[10px] text-bybit-green flex items-center gap-1.5 truncate">
+              <span>●</span> <span>${escapeHtmlAttr(cfg.statusText)} • ${stepCount} ${currentLang === 'en' ? 'steps' : (currentLang === 'pl' ? 'kroków' : 'шаг.')}</span>
+            </span>
+            <div class="flex items-center gap-1.5 flex-shrink-0" onclick="event.stopPropagation();">
+              ${customActions}
+              <button onclick="selectProjectFromHub('${cfg.id}', false)" class="px-3 py-1.5 rounded-lg bg-bybit-gold text-bybit-black font-bold text-[11px] hover:brightness-110 active-scale shadow-sm transition">
+                ${t('libOpenBtn', 'Открыть →')}
+              </button>
+            </div>
+          </div>
+        </div>`;
+      });
+
+      // Always append the "+ Add New Project" Card
+      html += `
+      <button type="button" onclick="openCreateProjectModal('new')" class="p-5 rounded-2xl border-2 border-dashed border-bybit-border hover:border-bybit-gold bg-bybit-surface/40 hover:bg-bybit-gold/5 transition-all duration-200 flex flex-col items-center justify-center text-center min-h-[210px] group active-scale">
+        <div class="w-14 h-14 rounded-2xl bg-bybit-gold/15 border border-bybit-gold/40 flex items-center justify-center text-bybit-gold text-3xl font-light mb-3 group-hover:scale-110 group-hover:bg-bybit-gold group-hover:text-bybit-black transition">
+          ＋
+        </div>
+        <h4 class="font-bold text-white text-sm group-hover:text-bybit-gold transition mb-1">${t('hubAddCardTitle', 'Добавить новый проект')}</h4>
+        <p class="text-[11px] text-bybit-gray max-w-[240px] leading-relaxed">${t('hubAddCardSub', 'Создать с нуля, по размерам каркаса, скопировать шаблон или импортировать .json')}</p>
+      </button>`;
+
+      container.innerHTML = html;
+
+      // Update Return to 3D button visibility
+      const returnBtn = document.getElementById('btnHubReturnToScene');
+      if (returnBtn) {
+        if (hasOpenedProject) {
+          returnBtn.classList.remove('hidden');
+          returnBtn.classList.add('flex');
+        } else {
+          returnBtn.classList.add('hidden');
+          returnBtn.classList.remove('flex');
+        }
+      }
+    }
+
+    function renderLibraryGrid() {
+      const container = document.getElementById('libraryGrid');
+      if (!container) return;
+
+      const projectConfigs = getProjectConfigsList();
       let html = '';
       projectConfigs.forEach(cfg => {
         const p = projectsDB[cfg.id] || {};
@@ -5019,23 +5564,23 @@
         <div class="p-3.5 rounded-xl bg-bybit-surface border ${borderClass} transition flex flex-col justify-between group">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-mono uppercase tracking-wider text-bybit-gold bg-bybit-gold/10 px-1.5 py-0.5 rounded border border-bybit-gold/20">${cfg.tag}</span>
+              <span class="text-[9px] font-mono uppercase tracking-wider text-bybit-gold bg-bybit-gold/10 px-1.5 py-0.5 rounded border border-bybit-gold/20">${escapeHtmlAttr(cfg.tag)}</span>
               <div class="flex items-center gap-1.5">
                 ${activeBadge}
-                <span class="text-[10px] text-slate-400 font-mono">${cfg.cat}</span>
+                <span class="text-[10px] text-slate-400 font-mono">${escapeHtmlAttr(cfg.cat)}</span>
               </div>
             </div>
             <div class="flex items-start gap-2.5 mb-2">
               <div class="text-2xl p-2 rounded-lg bg-bybit-card border border-bybit-border/60 flex-shrink-0 group-hover:scale-105 transition">${cfg.icon}</div>
               <div>
-                <h4 class="font-bold text-white text-xs leading-snug group-hover:text-bybit-gold transition">${p.title || cfg.id}</h4>
-                <p class="text-[11px] text-bybit-lightGray leading-relaxed line-clamp-2 mt-0.5">${p.sopSubtitle || ''}</p>
+                <h4 class="font-bold text-white text-xs leading-snug group-hover:text-bybit-gold transition">${escapeHtmlAttr(p.title || cfg.id)}</h4>
+                <p class="text-[11px] text-bybit-lightGray leading-relaxed line-clamp-2 mt-0.5">${escapeHtmlAttr(p.sopSubtitle || '')}</p>
               </div>
             </div>
           </div>
           <div class="pt-2 border-t border-bybit-border/50 flex items-center justify-between mt-2">
             <span class="text-[10px] text-bybit-green flex items-center gap-1">
-              <span>●</span> <span>${cfg.statusText} • ${t('libBOMReady', 'BOM готов')}</span>
+              <span>●</span> <span>${escapeHtmlAttr(cfg.statusText)} • ${t('libBOMReady', 'BOM готов')}</span>
             </span>
             <button onclick="selectProjectFromLib('${cfg.id}')" class="px-3 py-1 rounded bg-bybit-gold text-bybit-black font-bold text-[11px] hover:brightness-110 active-scale shadow-sm">
               ${t('libOpenBtn', 'Открыть →')}
@@ -7543,6 +8088,21 @@
         buildRivetCabinet();
       } else if (projId === 'rivet_trolley') {
         buildRivetTrolley();
+      } else if (customProjectsStore && customProjectsStore[projId]) {
+        const entry = customProjectsStore[projId];
+        if (entry.partsData && Array.isArray(entry.partsData) && entry.partsData.length > 0) {
+          restoreCustomPartsToScene(entry.partsData);
+        } else if (entry.meta && entry.meta.templateType === 'frame' && entry.meta.templateConfig) {
+          buildCustomFrameProject(entry.meta.templateConfig);
+        } else if (entry.meta && entry.meta.templateType === 'clone' && entry.meta.cloneOf) {
+          const src = entry.meta.cloneOf;
+          if (src === 'fixture_shelf') buildComputeShelfFixture();
+          else if (src === 'lean_workstation') buildLeanWorkstation();
+          else if (src === 'klt_cart') buildKLTCart();
+          else if (src === 'fifo_rack') buildFIFORack();
+          else if (src === 'rivet_cabinet') buildRivetCabinet();
+          else if (src === 'rivet_trolley') buildRivetTrolley();
+        }
       }
 
       // Build BOM Drawer Content
@@ -7557,8 +8117,186 @@
       // Rebuild 3D Dimension Billboard Badges for active project
       rebuildDimensionsForProject(projId);
 
-      // Default to Step 1
-      setStep(1);
+      // Default to Step 1 (or 0 if only 0 exists)
+      const firstStep = (proj.steps && proj.steps[1]) ? 1 : 0;
+      setStep(firstStep);
+    }
+
+    function buildCustomFrameProject(cfg) {
+      const W = Math.max(250, Math.min(2500, Number(cfg.width) || 800));
+      const D = Math.max(250, Math.min(1500, Number(cfg.depth) || 500));
+      const H = Math.max(300, Math.min(2200, Number(cfg.height) || 1000));
+      const shelves = Math.max(0, Math.min(5, Number(cfg.shelves) || 0));
+      const hasWheels = !!cfg.hasWheels;
+
+      const scale = 0.2; // 1 mm = 0.2 scene units
+      const W2 = (W * scale) / 2;
+      const D2 = (D * scale) / 2;
+      const Y_base = hasWheels ? 22 : 10;
+      const Y_top = Math.max(Y_base + 30, H * scale);
+
+      const BFL = new THREE.Vector3(-W2, Y_base, D2);
+      const BFR = new THREE.Vector3(W2, Y_base, D2);
+      const BBL = new THREE.Vector3(-W2, Y_base, -D2);
+      const BBR = new THREE.Vector3(W2, Y_base, -D2);
+
+      // STEP 1: Base perimeter + 4 HJ-2 corner clamps + casters/feet
+      const bFront = createPipeMesh(BFL, BFR, chromePipeMat);
+      const bBack  = createPipeMesh(BBL, BBR, chromePipeMat);
+      const bLeft  = createPipeMesh(BFL, BBL, chromePipeMat);
+      const bRight = createPipeMesh(BFR, BBR, chromePipeMat);
+      stepGroups[1].add(bFront, bBack, bLeft, bRight);
+      registerScenePart(`Балка базы передняя ${W} мм`, "pipe", 1, bFront, W);
+      registerScenePart(`Балка базы задняя ${W} мм`, "pipe", 1, bBack, W);
+      registerScenePart(`Балка базы левая ${D} мм`, "pipe", 1, bLeft, D);
+      registerScenePart(`Балка базы правая ${D} мм`, "pipe", 1, bRight, D);
+
+      const hj2_FL = createHJ2GroupMesh(BFL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_FR = createHJ2GroupMesh(BFR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, -1));
+      const hj2_BL = createHJ2GroupMesh(BBL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      const hj2_BR = createHJ2GroupMesh(BBR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[1].add(hj2_FL, hj2_FR, hj2_BL, hj2_BR);
+      registerScenePart("Зажим HJ-2 базовый FL", "clamp", 1, hj2_FL);
+      registerScenePart("Зажим HJ-2 базовый FR", "clamp", 1, hj2_FR);
+      registerScenePart("Зажим HJ-2 базовый BL", "clamp", 1, hj2_BL);
+      registerScenePart("Зажим HJ-2 базовый BR", "clamp", 1, hj2_BR);
+
+      if (hasWheels) {
+        [[-W2 + 5, 14, D2 - 5], [W2 - 5, 14, D2 - 5], [-W2 + 5, 14, -D2 + 5], [W2 - 5, 14, -D2 + 5]].forEach((pos, idx) => {
+          const wheel = createCasterWheelMesh(new THREE.Vector3(pos[0], pos[1], pos[2]));
+          stepGroups[1].add(wheel);
+          registerScenePart(`Колесо поворотное Ø100 мм №${idx + 1}`, "hardware", 1, wheel);
+        });
+      } else {
+        const footGeo = new THREE.CylinderGeometry(5.5, 6.2, 10, 20);
+        [[BFL.x, 5, BFL.z], [BFR.x, 5, BFR.z], [BBL.x, 5, BBL.z], [BBR.x, 5, BBR.z]].forEach((pos, idx) => {
+          const foot = new THREE.Mesh(footGeo, rubberCapMat);
+          foot.position.set(pos[0], pos[1], pos[2]);
+          stepGroups[1].add(foot);
+          registerScenePart(`Регулируемая опора M12 №${idx + 1}`, "hardware", 1, foot);
+        });
+      }
+
+      // STEP 2: 4 vertical uprights + top perimeter + 4 top HJ-2 clamps
+      const TFL = new THREE.Vector3(-W2, Y_top, D2);
+      const TFR = new THREE.Vector3(W2, Y_top, D2);
+      const TBL = new THREE.Vector3(-W2, Y_top, -D2);
+      const TBR = new THREE.Vector3(W2, Y_top, -D2);
+      const postLenMm = Math.round((Y_top - Y_base) / scale);
+
+      const uFL = createPipeMesh(BFL, TFL, chromePipeMat);
+      const uFR = createPipeMesh(BFR, TFR, chromePipeMat);
+      const uBL = createPipeMesh(BBL, TBL, chromePipeMat);
+      const uBR = createPipeMesh(BBR, TBR, chromePipeMat);
+      const tFront = createPipeMesh(TFL, TFR, centralPipeMat);
+      const tBack  = createPipeMesh(TBL, TBR, centralPipeMat);
+      const tLeft  = createPipeMesh(TFL, TBL, centralPipeMat);
+      const tRight = createPipeMesh(TFR, TBR, centralPipeMat);
+      stepGroups[2].add(uFL, uFR, uBL, uBR, tFront, tBack, tLeft, tRight);
+      registerScenePart(`Стойка передняя левая ${postLenMm} мм`, "pipe", 2, uFL, postLenMm);
+      registerScenePart(`Стойка передняя правая ${postLenMm} мм`, "pipe", 2, uFR, postLenMm);
+      registerScenePart(`Стойка задняя левая ${postLenMm} мм`, "pipe", 2, uBL, postLenMm);
+      registerScenePart(`Стойка задняя правая ${postLenMm} мм`, "pipe", 2, uBR, postLenMm);
+      registerScenePart(`Верхняя балка передняя ${W} мм`, "pipe", 2, tFront, W);
+      registerScenePart(`Верхняя балка задняя ${W} мм`, "pipe", 2, tBack, W);
+      registerScenePart(`Верхняя балка левая ${D} мм`, "pipe", 2, tLeft, D);
+      registerScenePart(`Верхняя балка правая ${D} мм`, "pipe", 2, tRight, D);
+
+      const thj_FL = createHJ2GroupMesh(TFL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, -1));
+      const thj_FR = createHJ2GroupMesh(TFR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, -1));
+      const thj_BL = createHJ2GroupMesh(TBL, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1));
+      const thj_BR = createHJ2GroupMesh(TBR, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1));
+      stepGroups[2].add(thj_FL, thj_FR, thj_BL, thj_BR);
+      registerScenePart("Зажим HJ-2 верхний FL", "clamp", 2, thj_FL);
+      registerScenePart("Зажим HJ-2 верхний FR", "clamp", 2, thj_FR);
+      registerScenePart("Зажим HJ-2 верхний BL", "clamp", 2, thj_BL);
+      registerScenePart("Зажим HJ-2 верхний BR", "clamp", 2, thj_BR);
+
+      // STEP 3: Intermediate shelves
+      if (shelves > 0) {
+        const spanY = Y_top - Y_base;
+        for (let i = 1; i <= shelves; i++) {
+          const sy = Y_base + (spanY * i) / (shelves + 1);
+          const sFL = new THREE.Vector3(-W2, sy, D2);
+          const sFR = new THREE.Vector3(W2, sy, D2);
+          const sBL = new THREE.Vector3(-W2, sy, -D2);
+          const sBR = new THREE.Vector3(W2, sy, -D2);
+
+          const sf = createPipeMesh(sFL, sFR, yellowPipeMat);
+          const sb = createPipeMesh(sBL, sBR, yellowPipeMat);
+          const sl = createPipeMesh(sFL, sBL, yellowPipeMat);
+          const sr = createPipeMesh(sFR, sBR, yellowPipeMat);
+          stepGroups[3].add(sf, sb, sl, sr);
+          registerScenePart(`Полка ${i}: передняя балка ${W} мм`, "pipe", 3, sf, W);
+          registerScenePart(`Полка ${i}: задняя балка ${W} мм`, "pipe", 3, sb, W);
+          registerScenePart(`Полка ${i}: боковая левая ${D} мм`, "pipe", 3, sl, D);
+          registerScenePart(`Полка ${i}: боковая правая ${D} мм`, "pipe", 3, sr, D);
+
+          const c1 = createHJ1GroupMesh(sFL, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+          const c2 = createHJ1GroupMesh(sFR, new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+          const c3 = createHJ1GroupMesh(sBL, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
+          const c4 = createHJ1GroupMesh(sBR, new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
+          stepGroups[3].add(c1, c2, c3, c4);
+          registerScenePart(`Зажим HJ-1 полки ${i} FL`, "clamp", 3, c1);
+          registerScenePart(`Зажим HJ-1 полки ${i} FR`, "clamp", 3, c2);
+          registerScenePart(`Зажим HJ-1 полки ${i} BL`, "clamp", 3, c3);
+          registerScenePart(`Зажим HJ-1 полки ${i} BR`, "clamp", 3, c4);
+        }
+      }
+    }
+
+    function restoreCustomPartsToScene(partsData) {
+      if (!Array.isArray(partsData)) return;
+      partsData.forEach(p => {
+        let mesh;
+        if (p.type === 'pipe') {
+          const lenUnits = p.geomHeight ? Number(p.geomHeight) : ((p.length || 750) / 3.2);
+          mesh = new THREE.Mesh(new THREE.CylinderGeometry(R_pipe, R_pipe, lenUnits, 24), chromePipeMat);
+        } else if (p.type === 'clamp') {
+          mesh = createHJ1GroupMesh(new THREE.Vector3(0, 0, 0));
+        } else if (p.type === 'board') {
+          mesh = new THREE.Mesh(new THREE.BoxGeometry(220, 5, 170), woodMat);
+        } else if (p.name && /Колесо|Caster|Koło/i.test(p.name)) {
+          mesh = createCasterWheelMesh(new THREE.Vector3(0, 0, 0));
+        } else if (p.name && /Нитовница|RIV-503|Rivet/i.test(p.name)) {
+          mesh = createRivetGunMesh();
+        } else {
+          mesh = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), clampMetalMat);
+        }
+        const pos = p.pos || p.position;
+        if (pos) {
+          if (p.coordSpace === 'scene' || p.pos) {
+            mesh.position.set(Number(pos.x) || 0, Number(pos.y) || 0, Number(pos.z) || 0);
+          } else {
+            mesh.position.set((Number(pos.x) || 0) / 3.2, (Number(pos.y) || 0) / 3.2, (Number(pos.z) || 0) / 3.2);
+          }
+        }
+        if (p.quat && typeof p.quat.w === 'number') {
+          mesh.quaternion.set(Number(p.quat.x) || 0, Number(p.quat.y) || 0, Number(p.quat.z) || 0, Number(p.quat.w) || 1);
+        } else {
+          const rot = p.rot || p.rotation;
+          if (rot) {
+            mesh.rotation.set(Number(rot.x) || 0, Number(rot.y) || 0, Number(rot.z) || 0);
+          }
+        }
+        if (p.scale) {
+          mesh.scale.set(Number(p.scale.x) || 1, Number(p.scale.y) || 1, Number(p.scale.z) || 1);
+        }
+        const s = Math.max(1, Math.min(8, Number(p.step) || 1));
+        if (!stepGroups[s]) {
+          stepGroups[s] = new THREE.Group();
+          scene.add(stepGroups[s]);
+        }
+        stepGroups[s].add(mesh);
+        allSceneParts.push({
+          id: p.id || ('part_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4)),
+          name: p.name || 'Деталь',
+          type: p.type || 'hardware',
+          step: s,
+          length: p.length || 0,
+          mesh: mesh
+        });
+      });
     }
 
     function registerScenePart(name, type, step, mesh, lenMm = 0) {
@@ -8182,33 +8920,23 @@
         dimensionsGroup.add(createDimLine(new THREE.Vector3(100, 10, 70), new THREE.Vector3(100, 120, 70), new THREE.Vector3(18, 0, 0)));
 
       } else if (projId === 'rivet_cabinet') {
-        const sW = createDimensionSprite(`850 ${unit}`, d.cabinetWidth);
+        const sW = createDimensionSprite(`950 ${unit}`, d.cabinetWidth);
         sW.position.set(0, 195, 68);
         dimensionsGroup.add(sW);
-        dimensionsGroup.add(createDimLine(new THREE.Vector3(-85, 180, 60), new THREE.Vector3(85, 180, 60), new THREE.Vector3(0, 12, 8)));
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-95, 180, 60), new THREE.Vector3(95, 180, 60), new THREE.Vector3(0, 12, 8)));
 
-        const sH = createDimensionSprite(`1700 ${unit}`, d.cabinetHeight);
-        sH.position.set(108, 90, -60);
+        const sH = createDimensionSprite(`1750 ${unit}`, d.cabinetHeight);
+        sH.position.set(115, 95, -60);
         dimensionsGroup.add(sH);
-        dimensionsGroup.add(createDimLine(new THREE.Vector3(85, 0, -60), new THREE.Vector3(85, 180, -60), new THREE.Vector3(18, 0, 0)));
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(95, 8, -60), new THREE.Vector3(95, 180, -60), new THREE.Vector3(18, 0, 0)));
 
         const sD = createDimensionSprite(`600 ${unit}`, d.cabinetDepth);
-        sD.position.set(-108, 25, 0);
+        sD.position.set(-115, 20, 0);
         dimensionsGroup.add(sD);
-        dimensionsGroup.add(createDimLine(new THREE.Vector3(-85, 18, 60), new THREE.Vector3(-85, 18, -60), new THREE.Vector3(-18, 6, 0)));
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-95, 8, 60), new THREE.Vector3(-95, 8, -60), new THREE.Vector3(-18, 8, 0)));
 
-        const sRow1 = createDimensionSprite(`645 ${unit}`, lang === 'pl' ? '1. rząd (64.5 cm)' : (lang === 'en' ? '1st row (64.5 cm)' : '1-я полка (64.5 см)'));
-        sRow1.position.set(108, 36, 60);
-        dimensionsGroup.add(sRow1);
-        dimensionsGroup.add(createDimLine(new THREE.Vector3(85, 0, 60), new THREE.Vector3(85, 68.4, 60), new THREE.Vector3(18, 0, 0)));
-
-        const sStep35 = createDimensionSprite(`+350 ${unit}`, lang === 'pl' ? '3 rzędy co 35 cm' : (lang === 'en' ? '3 rows every 35 cm' : 'Шаг рядов 35 см'));
-        sStep35.position.set(-108, 87, -60);
-        dimensionsGroup.add(sStep35);
-        dimensionsGroup.add(createDimLine(new THREE.Vector3(-85, 68.4, -60), new THREE.Vector3(-85, 105.5, -60), new THREE.Vector3(-18, 0, 0)));
-
-        const sAngle = createDimensionSprite(`65° (3×5 = 15)`, d.holderAngle35);
-        sAngle.position.set(0, 152, 16);
+        const sAngle = createDimensionSprite(`65° / 160 ${unit}`, d.holderAngle35);
+        sAngle.position.set(0, 110, 16);
         dimensionsGroup.add(sAngle);
 
       } else if (projId === 'rivet_trolley') {
@@ -8240,6 +8968,31 @@
         const sAngle = createDimensionSprite(`35° (4×3)`, d.holderAngle35);
         sAngle.position.set(0, 292, -26);
         dimensionsGroup.add(sAngle);
+      } else if (customProjectsStore && customProjectsStore[projId] && customProjectsStore[projId].meta && customProjectsStore[projId].meta.templateType === 'frame') {
+        const cfg = customProjectsStore[projId].meta.templateConfig || {};
+        const W = Number(cfg.width) || 800;
+        const D = Number(cfg.depth) || 500;
+        const H = Number(cfg.height) || 1000;
+        const scale = 0.2;
+        const W2 = (W * scale) / 2;
+        const D2 = (D * scale) / 2;
+        const Y_base = cfg.hasWheels ? 22 : 10;
+        const Y_top = Math.max(Y_base + 30, H * scale);
+
+        const sW = createDimensionSprite(`${W} ${unit}`, lang === 'en' ? 'Width' : (lang === 'pl' ? 'Szerokość' : 'Ширина'));
+        sW.position.set(0, Y_base + 8, D2 + 24);
+        dimensionsGroup.add(sW);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-W2, Y_base, D2), new THREE.Vector3(W2, Y_base, D2), new THREE.Vector3(0, 4, 16)));
+
+        const sD = createDimensionSprite(`${D} ${unit}`, lang === 'en' ? 'Depth' : (lang === 'pl' ? 'Głębokość' : 'Глубина'));
+        sD.position.set(-W2 - 24, Y_base + 8, 0);
+        dimensionsGroup.add(sD);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(-W2, Y_base, D2), new THREE.Vector3(-W2, Y_base, -D2), new THREE.Vector3(-18, 4, 0)));
+
+        const sH = createDimensionSprite(`${H} ${unit}`, lang === 'en' ? 'Height' : (lang === 'pl' ? 'Wysokość' : 'Высота'));
+        sH.position.set(W2 + 26, Y_top / 2, -D2);
+        dimensionsGroup.add(sH);
+        dimensionsGroup.add(createDimLine(new THREE.Vector3(W2, 0, -D2), new THREE.Vector3(W2, Y_top, -D2), new THREE.Vector3(18, 0, 0)));
       }
 
       dimensionsGroup.visible = showDimensions;
@@ -8884,20 +9637,6 @@
       return g;
     }
 
-    /**
-     * Exact 3D Seating Helper: aligns the Rivet Gun's pulling barrel axis (local Y = 12)
-     * strictly coaxially with the holder tube (basePt -> tipPt) and inserts the front
-     * pulling nosepiece (local Z = -9.5..-28.7) directly inside the holder collar at tipPt!
-     */
-    function seatRivetGunNoseInHolder(gun, tipPt, holderAngleFromVerticalRad) {
-      const rotX = -(Math.PI / 2 - holderAngleFromVerticalRad);
-      gun.rotation.set(rotX, 0, 0);
-      // Local point (0, 12, -9.5) is the front locking collar right behind the chrome nosepiece.
-      // Placing (0, 12, -9.5) right at tipPt means the entire nosepiece (-9.5 to -28.7) sits inside the holder tube!
-      const localAnchor = new THREE.Vector3(0, 12, -9.5).applyAxisAngle(new THREE.Vector3(1, 0, 0), rotX);
-      gun.position.copy(tipPt).sub(localAnchor);
-    }
-
     function createCartonplastMaterial(colorHex = 0x1E3A5F, opacityVal = 0.76) {
       return new THREE.MeshStandardMaterial({
         color: colorHex,
@@ -8910,19 +9649,14 @@
     }
 
     // -------------------------------------------------------------
-    // PROJECT 5: MOBILE LEAN PIPE CABINET FOR 15 RIVET GUNS (1700x850x600 mm ON WHEELS)
-    // - Width: 85 cm (850 mm)
-    // - Height: 170 cm (1700 mm) from ground on 4 swivel brake casters
-    // - Depth: 60 cm (600 mm)
-    // - 3 transverse holder bars starting at 64.5 cm from ground, every +35 cm (64.5 / 99.5 / 134.5 cm)
-    // - 5 rivet gun holders per row (3 x 5 = 15 holders at 65° angle)
-    // - Free open storage space on the bottom floor of the cabinet (below 64.5 cm)
+    // PROJECT 5: LEAN PIPE CABINET FOR RIVET GUNS (1750x950x600 mm)
     // -------------------------------------------------------------
     function buildRivetCabinet() {
-      // Width 850 mm -> X from -85 to +85 (170 units)
-      // Height 1700 mm from ground (Y = 0) -> Y_btm = 20 (on Ø100 mm wheels touching Y = 0), Y_top = 180
+      // Scale convention: 200 scene units = 1000 mm (0.2 units per mm)
+      // Narrower width 950 mm -> X from -95 to +95 (190 units)
+      // Height 1750 mm -> Y from 8 to 183 (175 units + feet)
       // Depth 600 mm -> Z from -60 to +60 (120 units)
-      const W2 = 85, D2 = 60, Y_btm = 20, Y_top = 180;
+      const W2 = 95, D2 = 60, Y_btm = 8, Y_top = 183;
 
       const BFL = new THREE.Vector3(-W2, Y_btm, D2);
       const BFR = new THREE.Vector3(W2, Y_btm, D2);
@@ -8934,12 +9668,11 @@
       const TBL = new THREE.Vector3(-W2, Y_top, -D2);
       const TBR = new THREE.Vector3(W2, Y_top, -D2);
 
-      // STEP 1: Outer Lean Pipe Frame (1700x850x600 mm) + 8 HJ-2 Corner Clamps + 4 Swivel Brake Casters
+      // STEP 1: Outer Lean Pipe Frame (1750x950x600 mm) + 8 HJ-2 Corner Clamps + 4 M12 Feet
       const bFront = createPipeMesh(BFL, BFR, chromePipeMat);
       const bBack  = createPipeMesh(BBL, BBR, chromePipeMat);
       const bLeft  = createPipeMesh(BFL, BBL, chromePipeMat);
       const bRight = createPipeMesh(BFR, BBR, chromePipeMat);
-      const bMid   = createPipeMesh(new THREE.Vector3(0, Y_btm, D2), new THREE.Vector3(0, Y_btm, -D2), chromePipeMat);
 
       const tFront = createPipeMesh(TFL, TFR, chromePipeMat);
       const tBack  = createPipeMesh(TBL, TBR, chromePipeMat);
@@ -8951,22 +9684,21 @@
       const postBL = createPipeMesh(BBL, TBL, chromePipeMat);
       const postBR = createPipeMesh(BBR, TBR, chromePipeMat);
 
-      stepGroups[1].add(bFront, bBack, bLeft, bRight, bMid, tFront, tBack, tLeft, tRight, postFL, postFR, postBL, postBR);
-      registerScenePart("Нижняя поперечина передняя 850 мм (85 см)", "pipe", 1, bFront, 850);
-      registerScenePart("Нижняя поперечина задняя 850 мм (85 см)", "pipe", 1, bBack, 850);
+      stepGroups[1].add(bFront, bBack, bLeft, bRight, tFront, tBack, tLeft, tRight, postFL, postFR, postBL, postBR);
+      registerScenePart("Нижняя поперечина передняя 950 мм", "pipe", 1, bFront, 950);
+      registerScenePart("Нижняя поперечина задняя 950 мм", "pipe", 1, bBack, 950);
       registerScenePart("Нижняя боковина левая 600 мм", "pipe", 1, bLeft, 600);
       registerScenePart("Нижняя боковина правая 600 мм", "pipe", 1, bRight, 600);
-      registerScenePart("Центральная траверса пола шкафа 600 мм", "pipe", 1, bMid, 600);
-      registerScenePart("Верхняя поперечина передняя 850 мм (85 см)", "pipe", 1, tFront, 850);
-      registerScenePart("Верхняя поперечина задняя 850 мм (85 см)", "pipe", 1, tBack, 850);
+      registerScenePart("Верхняя поперечина передняя 950 мм", "pipe", 1, tFront, 950);
+      registerScenePart("Верхняя поперечина задняя 950 мм", "pipe", 1, tBack, 950);
       registerScenePart("Верхняя боковина левая 600 мм", "pipe", 1, tLeft, 600);
       registerScenePart("Верхняя боковина правая 600 мм", "pipe", 1, tRight, 600);
-      registerScenePart("Стойка передняя левая (высота шкафа 170 см)", "pipe", 1, postFL, 1600);
-      registerScenePart("Стойка передняя правая (высота шкафа 170 см)", "pipe", 1, postFR, 1600);
-      registerScenePart("Стойка задняя левая (высота шкафа 170 см)", "pipe", 1, postBL, 1600);
-      registerScenePart("Стойка задняя правая (высота шкафа 170 см)", "pipe", 1, postBR, 1600);
+      registerScenePart("Стойка передняя левая 1750 мм", "pipe", 1, postFL, 1750);
+      registerScenePart("Стойка передняя правая 1750 мм", "pipe", 1, postFR, 1750);
+      registerScenePart("Стойка задняя левая 1750 мм", "pipe", 1, postBL, 1750);
+      registerScenePart("Стойка задняя правая 1750 мм", "pipe", 1, postBR, 1750);
 
-      // 8 HJ-2 3D Corner Clamps + 2 HJ-1 for bottom floor support bar
+      // 8 HJ-2 3D Corner Clamps
       const corners = [
         [BFL, 1, 1, -1, "Зажим HJ-2 нижний передний левый"],
         [BFR, -1, 1, -1, "Зажим HJ-2 нижний передний правый"],
@@ -8983,63 +9715,63 @@
         registerScenePart(label, "clamp", 1, c);
       });
 
-      const hj1_bF = createHJ1GroupMesh(new THREE.Vector3(0, Y_btm, D2), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1));
-      const hj1_bB = createHJ1GroupMesh(new THREE.Vector3(0, Y_btm, -D2), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1));
-      stepGroups[1].add(hj1_bF, hj1_bB);
-      registerScenePart("Зажим HJ-1 траверсы пола передний", "clamp", 1, hj1_bF);
-      registerScenePart("Зажим HJ-1 траверсы пола задний", "clamp", 1, hj1_bB);
-
-      // 4 Swivel Brake Casters Ø100 mm (at Y = 14 so wheel bottom touches ground Y = 0)
-      [[-W2 + 5, 14, D2 - 5], [W2 - 5, 14, D2 - 5], [-W2 + 5, 14, -D2 + 5], [W2 - 5, 14, -D2 + 5]].forEach((coords, idx) => {
-        const wheel = createCasterWheelMesh(new THREE.Vector3(coords[0], coords[1], coords[2]));
-        stepGroups[1].add(wheel);
-        registerScenePart("Колесо поворотное с тормозом Ø100 №" + (idx + 1), "hardware", 1, wheel);
+      // 4 M12 Leveling Feet
+      [[-W2, 0, D2], [W2, 0, D2], [-W2, 0, -D2], [W2, 0, -D2]].forEach((coords, idx) => {
+        const foot = createM12FootMesh(new THREE.Vector3(coords[0], coords[1], coords[2]));
+        stepGroups[1].add(foot);
+        registerScenePart("Регулируемая опора M12 №" + (idx + 1), "hardware", 1, foot);
       });
 
-      // STEP 2: 3 Transverse Tool-Holder Rows mounted directly on the REAR wall uprights (Z = -D2):
-      // 1st bar at 64.5 cm from ground -> Y = 68.4
-      // 2nd bar at 99.5 cm (+35 cm)    -> Y = 105.5
-      // 3rd bar at 134.5 cm (+35 cm)   -> Y = 142.6
-      // Below 64.5 cm (from floor plate Y = 22 to Y = 68.4) is completely free open floor space inside the cabinet!
-      const rowSpecs = [
-        { y: 68.4,  cm: "64.5 см" },
-        { y: 105.5, cm: "99.5 см (+35 см)" },
-        { y: 142.6, cm: "134.5 см (+35 см)" }
-      ];
-      const rowZ = -D2; // Attached directly to the rear vertical uprights at the back wall!
-      rowSpecs.forEach((rSpec, rIdx) => {
-        const ry = rSpec.y;
+      // STEP 2: 3 Transverse Tool-Holder Rows across the cabinet (Y = 48, 88, 128 -> so top guns stay inside cabinet roof)
+      const rowHeights = [48, 88, 128];
+      const rowZ = -18; // Positioned inside cabinet towards rear wall so tools fit comfortably inside doors
+      rowHeights.forEach((ry, rIdx) => {
         const rowNum = rIdx + 1;
+        // Side support arms from front-to-back posts at height ry
+        const sL1 = new THREE.Vector3(-W2, ry, -D2);
+        const sL2 = new THREE.Vector3(-W2, ry, D2);
+        const sR1 = new THREE.Vector3(W2, ry, -D2);
+        const sR2 = new THREE.Vector3(W2, ry, D2);
 
-        // Transverse pipe across the rear wall of the cabinet (850 mm)
+        const sidePipeL = createPipeMesh(sL1, sL2, chromePipeMat);
+        const sidePipeR = createPipeMesh(sR1, sR2, chromePipeMat);
+        stepGroups[2].add(sidePipeL, sidePipeR);
+        registerScenePart(`Боковая опора ряда ${rowNum} левая 600 мм`, "pipe", 2, sidePipeL, 600);
+        registerScenePart(`Боковая опора ряда ${rowNum} правая 600 мм`, "pipe", 2, sidePipeR, 600);
+
+        // Transverse pipe across the cabinet (950 mm)
         const pL = new THREE.Vector3(-W2, ry, rowZ);
         const pR = new THREE.Vector3(W2, ry, rowZ);
         const crossPipe = createPipeMesh(pL, pR, centralPipeMat);
         stepGroups[2].add(crossPipe);
-        registerScenePart(`Поперечная трубка у задней стенки (Ряд ${rowNum} — ${rSpec.cm}) 850 мм`, "pipe", 2, crossPipe, 850);
+        registerScenePart(`Поперечная балка держателей (Ряд ${rowNum}) 950 мм`, "pipe", 2, crossPipe, 950);
 
-        // Clamps HJ-1 securing the transverse bar directly to the rear vertical uprights
-        const cBL = createHJ1GroupMesh(pL, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0));
-        const cBR = createHJ1GroupMesh(pR, new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
-        stepGroups[2].add(cBL, cBR);
-        registerScenePart(`Зажим HJ-1 задней стойки ряда ${rowNum} (левый)`, "clamp", 2, cBL);
-        registerScenePart(`Зажим HJ-1 задней стойки ряда ${rowNum} (правый)`, "clamp", 2, cBR);
+        // Clamps HJ-1 securing side arms and transverse bar
+        const cL = createHJ1GroupMesh(pL, new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+        const cR = createHJ1GroupMesh(pR, new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0));
+        const cBL = createHJ1GroupMesh(sL1, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+        const cBR = createHJ1GroupMesh(sR1, new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1));
+        stepGroups[2].add(cL, cR, cBL, cBR);
+        registerScenePart(`Зажим HJ-1 траверсы ряда ${rowNum} (левый)`, "clamp", 2, cL);
+        registerScenePart(`Зажим HJ-1 траверсы ряда ${rowNum} (правый)`, "clamp", 2, cR);
+        registerScenePart(`Зажим HJ-1 стойки ряда ${rowNum} (левый)`, "clamp", 2, cBL);
+        registerScenePart(`Зажим HJ-1 стойки ряда ${rowNum} (правый)`, "clamp", 2, cBR);
       });
 
-      // STEP 3: 15 Angled 65° Holders (5 per row across 3 rows) looking away from rear cabinet wall
+      // STEP 3: 9 Angled 65° Holders (3 per row) looking away from rear cabinet wall
+      // Angle 65° from vertical / rear wall (25° above horizontal forward) so rivet gun points towards user
       const angle65Rad = THREE.MathUtils.degToRad(65);
       const holderLenUnits = 24; // ~160 mm holder sleeve
       const dY = Math.cos(angle65Rad) * holderLenUnits;
       const dZ = Math.sin(angle65Rad) * holderLenUnits;
-      const xPositions5 = [-62, -31, 0, 31, 62]; // 5 holders per 850 mm row (even 155 mm pitch)
+      const xPositions3 = [-56, 0, 56]; // 3 holders per row (spacing 280 mm)
       const capGeo = new THREE.CylinderGeometry(R_pipe * 1.25, R_pipe * 1.25, 4.5, 24);
       const vHolderDir = new THREE.Vector3(0, dY, dZ).normalize();
       const holderQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), vHolderDir);
 
       let holderCounter = 1;
-      rowSpecs.forEach((rSpec) => {
-        const ry = rSpec.y;
-        xPositions5.forEach((hx) => {
+      rowHeights.forEach((ry) => {
+        xPositions3.forEach((hx) => {
           const basePt = new THREE.Vector3(hx, ry, rowZ);
           const tipPt = new THREE.Vector3(hx, ry + dY, rowZ + dZ);
 
@@ -9064,7 +9796,7 @@
         });
       });
 
-      // STEP 4: Cartonplast (Сотовый полипропилен 5 мм) Exterior Cladding OVER the Pipes (Back, Left, Right, Top, Open Floor Deck)
+      // STEP 4: Cartonplast (Сотовый полипропилен 5 мм) Exterior Cladding OVER the Pipes (Back, Left, Right, Top, Bottom)
       const cpBackMat = createCartonplastMaterial(0x1E293B, 0.94);
       const cpSideMat = createCartonplastMaterial(0x1E3A5F, 0.68);
       const cpEdgeMat = new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.75 });
@@ -9084,18 +9816,19 @@
 
       const H_cab = Y_top - Y_btm;
       const Y_mid = (Y_top + Y_btm) / 2;
+      // Offset outside pipe + clamp outer radius (R_pipe + clamp thickness + half sheet = ~7.8 units)
       const extOffset = R_pipe + 3.4;
       const fullW = (W2 + extOffset) * 2;
       const fullD = (D2 + extOffset) * 2;
       const fullH = H_cab + R_pipe * 2 + 2;
 
-      addCartonplastPanel(fullW, fullH, 1.8, new THREE.Vector3(0, Y_mid, -D2 - extOffset), cpBackMat, "Задняя стенка Картонпласт поверх труб 850×1600×5 мм");
-      addCartonplastPanel(1.8, fullH, fullD, new THREE.Vector3(-W2 - extOffset, Y_mid, 0), cpSideMat, "Левая стенка Картонпласт поверх труб 600×1600×5 мм");
-      addCartonplastPanel(1.8, fullH, fullD, new THREE.Vector3(W2 + extOffset, Y_mid, 0), cpSideMat, "Правая стенка Картонпласт поверх труб 600×1600×5 мм");
-      addCartonplastPanel(fullW + 1.8, 1.8, fullD + 1.8, new THREE.Vector3(0, Y_top + extOffset, 0), cpSideMat, "Крыша шкафа Картонпласт поверх труб 850×600×5 мм");
-      addCartonplastPanel(W2 * 2 + R_pipe * 2, 2.4, D2 * 2 + R_pipe * 2, new THREE.Vector3(0, Y_btm + R_pipe + 1.2, 0), cpBackMat, "Свободный пол шкафа Картонпласт поверх нижних труб 850×600×5 мм");
+      addCartonplastPanel(fullW, fullH, 1.8, new THREE.Vector3(0, Y_mid, -D2 - extOffset), cpBackMat, "Задняя стенка Картонпласт поверх труб 950×1750×5 мм");
+      addCartonplastPanel(1.8, fullH, fullD, new THREE.Vector3(-W2 - extOffset, Y_mid, 0), cpSideMat, "Левая стенка Картонпласт поверх труб 600×1750×5 мм");
+      addCartonplastPanel(1.8, fullH, fullD, new THREE.Vector3(W2 + extOffset, Y_mid, 0), cpSideMat, "Правая стенка Картонпласт поверх труб 600×1750×5 мм");
+      addCartonplastPanel(fullW + 1.8, 1.8, fullD + 1.8, new THREE.Vector3(0, Y_top + extOffset, 0), cpSideMat, "Крыша шкафа Картонпласт поверх труб 950×600×5 мм");
+      addCartonplastPanel(W2 * 2 - R_pipe * 2, 2.2, D2 * 2 - R_pipe * 2, new THREE.Vector3(0, Y_btm + R_pipe + 1.1, 0), cpBackMat, "Настил дна Картонпласт поверх нижних труб 950×600×5 мм");
 
-      // STEP 5: Lockable Double Doors (Cartonplast OVER front pipes + Hinges HJ-7 + Padlock Hasp) & 15 Rivet Guns (3x5) in 65° Holders
+      // STEP 5: Lockable Double Doors (Cartonplast OVER front pipes + Hinges HJ-7 + Padlock Hasp) & 9 Rivet Guns in 65° Holders
       const doorMat = createCartonplastMaterial(0x0F172A, 0.42);
       const doorW = W2 + extOffset - 0.6;
       const doorH = fullH - 2;
@@ -9108,7 +9841,7 @@
       leftPanel.add(new THREE.LineSegments(new THREE.EdgesGeometry(leftPanel.geometry), new THREE.LineBasicMaterial({ color: 0xF7A600 })));
       leftDoorGroup.add(leftPanel);
       stepGroups[5].add(leftDoorGroup);
-      registerScenePart("Створка двери левая Картонпласт поверх труб 425×1600 мм", "board", 5, leftDoorGroup);
+      registerScenePart("Створка двери левая Картонпласт поверх труб 475×1750 мм", "board", 5, leftDoorGroup);
 
       const rightDoorGroup = new THREE.Group();
       rightDoorGroup.position.set(W2 + extOffset - 0.4, Y_mid, doorZ);
@@ -9117,10 +9850,10 @@
       rightPanel.add(new THREE.LineSegments(new THREE.EdgesGeometry(rightPanel.geometry), new THREE.LineBasicMaterial({ color: 0xF7A600 })));
       rightDoorGroup.add(rightPanel);
       stepGroups[5].add(rightDoorGroup);
-      registerScenePart("Створка двери правая Картонпласт поверх труб 425×1600 мм", "board", 5, rightDoorGroup);
+      registerScenePart("Створка двери правая Картонпласт поверх труб 475×1750 мм", "board", 5, rightDoorGroup);
 
       // 4 Door Hinges HJ-7
-      [[ -W2, 50 ], [ -W2, 150 ], [ W2, 50 ], [ W2, 150 ]].forEach(([hx, hy], idx) => {
+      [[ -W2, 45 ], [ -W2, 150 ], [ W2, 45 ], [ W2, 150 ]].forEach(([hx, hy], idx) => {
         const hinge = createHJ7GroupMesh(new THREE.Vector3(hx, hy, D2), new THREE.Vector3(0, 1, 0));
         stepGroups[5].add(hinge);
         registerScenePart("Петля двери шарнирная HJ-7 №" + (idx + 1), "clamp", 5, hinge);
@@ -9141,14 +9874,14 @@
       stepGroups[5].add(lockGroup);
       registerScenePart("Запорные проушины и навесной замок шкафа", "hardware", 5, lockGroup);
 
-      // 15 Rivet Guns (3 rows x 5 guns) with their pulling noses inserted directly into the 65° holders on the transverse pipes
+      // 9 Rivet Guns seated inside the 65° holders
       let gunIdx = 1;
-      rowSpecs.forEach((rSpec) => {
-        const ry = rSpec.y;
-        xPositions5.forEach((hx) => {
+      rowHeights.forEach((ry) => {
+        xPositions3.forEach((hx) => {
           const gun = createRivetGunMesh();
           const tipPt = new THREE.Vector3(hx, ry + dY, rowZ + dZ);
-          seatRivetGunNoseInHolder(gun, tipPt, angle65Rad);
+          gun.position.copy(tipPt).addScaledVector(vHolderDir, 4);
+          gun.rotation.x = -(Math.PI / 2 - angle65Rad);
           stepGroups[5].add(gun);
           registerScenePart(`Нитовница Rivit RIV-503 (пневмогидравлическая) №${gunIdx}`, "part", 5, gun);
           gunIdx++;
@@ -9334,13 +10067,14 @@
       registerScenePart("Зажим HJ-1 угла прямой ручки левый", "clamp", 5, hClL2);
       registerScenePart("Зажим HJ-1 угла прямой ручки правый", "clamp", 5, hClR2);
 
-      // Rivet Guns seated with their pulling noses inserted directly into the 4x3 angled 35° holders
+      // Rivet Guns seated in the 4x3 angled 35° holders
       let gNum = 1;
       tierSpecs.forEach((tier) => {
         xSlots3.forEach((sx) => {
           const gun = createRivetGunMesh();
           const tPt = new THREE.Vector3(sx, tier.y + dy35, tier.z + dz35);
-          seatRivetGunNoseInHolder(gun, tPt, angle35);
+          gun.position.copy(tPt).addScaledVector(vDir35, 5);
+          gun.rotation.x = -(Math.PI / 2 - angle35);
           stepGroups[5].add(gun);
           registerScenePart(`Нитовница Rivit RIV-503 (пневмогидравлическая) №${gNum}`, "part", 5, gun);
           gNum++;
@@ -10025,43 +10759,353 @@
       }
     }
 
+    // =============================================================
+    // START SCREEN PROJECT HUB & CREATE/ADD PROJECT CONTROLLERS
+    // =============================================================
+    function openProjectHub() {
+      renderProjectHub();
+      const hub = document.getElementById('projectHubOverlay');
+      if (hub) {
+        hub.classList.remove('hidden');
+        hub.classList.add('flex');
+      }
+    }
+
+    function closeProjectHub() {
+      const hub = document.getElementById('projectHubOverlay');
+      if (hub) {
+        hub.classList.add('hidden');
+        hub.classList.remove('flex');
+      }
+      if (typeof onWindowResize === 'function') {
+        setTimeout(onWindowResize, 40);
+      }
+    }
+
+    function setHubFilter(filter) {
+      hubCurrentFilter = filter;
+      const map = { all: 'hubFilterAll', builtin: 'hubFilterBuiltin', custom: 'hubFilterCustom' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (!btn) return;
+        if (k === filter) {
+          btn.className = "px-3 py-1 rounded-md font-bold bg-bybit-gold text-bybit-black transition";
+        } else {
+          btn.className = "px-3 py-1 rounded-md font-medium text-bybit-lightGray hover:text-white transition";
+        }
+      });
+      renderProjectHub();
+    }
+
+    function selectProjectFromHub(projId, openInEdit = false) {
+      hasOpenedProject = true;
+      closeProjectHub();
+      closeLibraryModal();
+      loadProject(projId);
+      if (openInEdit && typeof setUserMode === 'function') {
+        setUserMode('edit');
+      } else if (typeof setUserMode === 'function') {
+        setUserMode('view');
+      }
+      const pTitle = (projectsDB[projId] && projectsDB[projId].title) || projId;
+      showToast(`📦 Открыт проект: ${pTitle}`);
+    }
+
     function openLibraryModal() {
-      renderLibraryGrid();
-      document.getElementById('modalLibrary').classList.remove('hidden');
+      openProjectHub();
     }
 
     function closeLibraryModal() {
-      document.getElementById('modalLibrary').classList.add('hidden');
+      const modal = document.getElementById('modalLibrary');
+      if (modal) modal.classList.add('hidden');
     }
 
     function selectProjectFromLib(projId) {
-      closeLibraryModal();
-      loadProject(projId);
-      showToast(`📦 Загружен проект: ${projectsDB[projId].title}`);
+      selectProjectFromHub(projId, false);
+    }
+
+    function openCreateProjectModal(tab = 'new') {
+      const modal = document.getElementById('modalCreateProject');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      switchCreateProjectTab(tab);
+      const titleInput = document.getElementById('newProjTitle');
+      if (titleInput && tab === 'new') {
+        titleInput.value = '';
+        setTimeout(() => titleInput.focus(), 60);
+      }
+      const descInput = document.getElementById('newProjDesc');
+      if (descInput) descInput.value = '';
+      selectCreateTemplate('frame');
+    }
+
+    function closeCreateProjectModal() {
+      const modal = document.getElementById('modalCreateProject');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function switchCreateProjectTab(tab) {
+      const paneNew = document.getElementById('createProjectTabNew');
+      const paneImp = document.getElementById('createProjectTabImport');
+      const btnNew = document.getElementById('tabCreateNew');
+      const btnImp = document.getElementById('tabCreateImport');
+      const footerNew = document.getElementById('createModalFooterNew');
+      if (tab === 'import') {
+        if (paneNew) paneNew.classList.add('hidden');
+        if (paneImp) paneImp.classList.remove('hidden');
+        if (footerNew) footerNew.classList.add('hidden');
+        if (btnImp) btnImp.className = "px-3.5 py-2 rounded-t-lg font-bold bg-bybit-surface text-bybit-gold border-t border-x border-bybit-border -mb-[1px] transition flex items-center gap-1.5";
+        if (btnNew) btnNew.className = "px-3.5 py-2 rounded-t-lg font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5";
+      } else {
+        if (paneNew) paneNew.classList.remove('hidden');
+        if (paneImp) paneImp.classList.add('hidden');
+        if (footerNew) footerNew.classList.remove('hidden');
+        if (btnNew) btnNew.className = "px-3.5 py-2 rounded-t-lg font-bold bg-bybit-surface text-bybit-gold border-t border-x border-bybit-border -mb-[1px] transition flex items-center gap-1.5";
+        if (btnImp) btnImp.className = "px-3.5 py-2 rounded-t-lg font-medium text-bybit-lightGray hover:text-white transition flex items-center gap-1.5";
+      }
+    }
+
+    function selectNewProjectIcon(icon, btnEl) {
+      selectedNewProjectIcon = icon;
+      document.querySelectorAll('#newProjIconPicker .proj-icon-btn').forEach(b => {
+        b.className = "proj-icon-btn w-8 h-8 rounded-lg bg-bybit-black border border-bybit-border hover:border-bybit-gold/60 text-base flex items-center justify-center transition";
+      });
+      if (btnEl) {
+        btnEl.className = "proj-icon-btn w-8 h-8 rounded-lg bg-bybit-gold/20 border border-bybit-gold text-base flex items-center justify-center transition";
+      }
+    }
+
+    function selectCreateTemplate(tpl) {
+      selectedCreateTemplate = tpl;
+      const map = { frame: 'tplBtnFrame', empty: 'tplBtnEmpty', clone: 'tplBtnClone' };
+      Object.keys(map).forEach(k => {
+        const b = document.getElementById(map[k]);
+        if (!b) return;
+        if (k === tpl) {
+          b.className = "p-2.5 rounded-xl bg-bybit-gold/15 border border-bybit-gold text-left transition";
+        } else {
+          b.className = "p-2.5 rounded-xl bg-bybit-black border border-bybit-border hover:border-bybit-gold/50 text-left transition";
+        }
+      });
+      const optFrame = document.getElementById('tplOptionsFrame');
+      const optClone = document.getElementById('tplOptionsClone');
+      if (optFrame) optFrame.classList.toggle('hidden', tpl !== 'frame');
+      if (optClone) optClone.classList.toggle('hidden', tpl !== 'clone');
+    }
+
+    function submitCreateProject() {
+      const titleInput = document.getElementById('newProjTitle');
+      const descInput = document.getElementById('newProjDesc');
+      const tagSelect = document.getElementById('newProjTag');
+      const openEditChk = document.getElementById('newProjOpenInEdit');
+
+      const name = (titleInput && titleInput.value.trim()) || '';
+      if (!name) {
+        if (titleInput) {
+          titleInput.focus();
+          titleInput.classList.add('border-red-500');
+          setTimeout(() => titleInput.classList.remove('border-red-500'), 1400);
+        }
+        showToast("⚠️ Введите название нового проекта");
+        return;
+      }
+
+      const desc = (descInput && descInput.value.trim()) || "Пользовательская 3D-конструкция Lean Pipe";
+      const tag = (tagSelect && tagSelect.value) || 'CUSTOM';
+      const openInEdit = openEditChk ? openEditChk.checked : true;
+      const id = 'custom_' + Date.now();
+
+      let projObj = null;
+      let meta = {
+        tag: tag,
+        icon: selectedNewProjectIcon || '✨',
+        cat: 'Пользовательский проект',
+        statusText: t('libReady', 'Готово'),
+        createdAt: new Date().toISOString(),
+        templateType: selectedCreateTemplate
+      };
+
+      if (selectedCreateTemplate === 'frame') {
+        const W = Math.max(250, Math.min(2500, parseInt(document.getElementById('newProjWidth')?.value, 10) || 800));
+        const D = Math.max(250, Math.min(1500, parseInt(document.getElementById('newProjDepth')?.value, 10) || 500));
+        const H = Math.max(300, Math.min(2200, parseInt(document.getElementById('newProjHeight')?.value, 10) || 1000));
+        const shelves = Math.max(0, Math.min(5, parseInt(document.getElementById('newProjShelves')?.value, 10) || 0));
+        const hasWheels = !!(document.getElementById('newProjWheels')?.checked);
+
+        meta.templateConfig = { width: W, depth: D, height: H, shelves: shelves, hasWheels: hasWheels };
+        meta.cat = `${W}×${D}×${H} мм • ${shelves} полк. • ${hasWheels ? 'Колёса Ø100' : 'Опоры M12'}`;
+
+        const postLen = Math.max(150, H - (hasWheels ? 110 : 50));
+        const totalWMm = W * (4 + shelves * 2);
+        const totalDMm = D * (4 + shelves * 2);
+        const totalHMm = postLen * 4;
+        const totalMeters = ((totalWMm + totalDMm + totalHMm) / 1000).toFixed(2);
+        const camDist = Math.round(Math.max(W, D, H) * 0.32 + 120);
+
+        const steps = {
+          0: {
+            badge: "В сборе",
+            title: `${name} (${W}×${D}×${H} мм)`,
+            desc: desc,
+            torque: "9.8 Н·м",
+            cam: { x: camDist, y: Math.round(H * 0.18 + 60), z: camDist + 40, tx: 0, ty: Math.round(H * 0.1), tz: 0 },
+            parts: [`Габариты ${W}×${D}×${H} мм`, `${shelves} промежуточных полок`, hasWheels ? "4 поворотных колеса Ø100 мм" : "4 опоры M12"]
+          },
+          1: {
+            badge: shelves > 0 ? "Шаг 1 из 3" : "Шаг 1 из 2",
+            title: `Нижняя база ${W}×${D} мм`,
+            desc: `Соберите нижний прямоугольный контур из труб ${W} мм и ${D} мм на 4 угловых зажимах HJ-2 и установите ${hasWheels ? 'колёса Ø100 мм' : 'опоры M12'}.`,
+            torque: "9.8 Н·м",
+            cam: { x: camDist, y: 120, z: camDist, tx: 0, ty: 20, tz: 0 },
+            parts: [`2× Труба ${W} мм`, `2× Труба ${D} мм`, "4× Зажим HJ-2", hasWheels ? "4× Колесо Ø100 мм" : "4× Опора M12"]
+          },
+          2: {
+            badge: shelves > 0 ? "Шаг 2 из 3" : "Шаг 2 из 2",
+            title: `Стойки ${postLen} мм и верхний контур`,
+            desc: `Установите 4 вертикальные стойки длиной ${postLen} мм и закрепите верхнюю обвязку ${W}×${D} мм на 4 зажимах HJ-2.`,
+            torque: "9.8 Н·м",
+            cam: { x: camDist, y: Math.round(H * 0.2 + 50), z: camDist, tx: 0, ty: Math.round(H * 0.1), tz: 0 },
+            parts: [`4× Стойка ${postLen} мм`, `2× Верхняя балка ${W} мм`, `2× Верхняя балка ${D} мм`, "4× Зажим HJ-2"]
+          }
+        };
+
+        if (shelves > 0) {
+          steps[3] = {
+            badge: "Шаг 3 из 3",
+            title: `Промежуточные полки (${shelves} ур.)`,
+            desc: `Установите ${shelves} равномерно распределённых яруса полок из труб ${W} мм и ${D} мм на Т-зажимах HJ-1.`,
+            torque: "9.8 Н·м",
+            cam: { x: camDist, y: Math.round(H * 0.18 + 40), z: camDist + 30, tx: 0, ty: Math.round(H * 0.1), tz: 0 },
+            parts: [`${shelves * 2}× Поперечина ${W} мм`, `${shelves * 2}× Боковина ${D} мм`, `${shelves * 4}× Зажим HJ-1`]
+          };
+        }
+
+        const hardware = [
+          { name: "Угловой зажим HJ-2 (3 оси)", qty: "8 шт." }
+        ];
+        if (shelves > 0) {
+          hardware.push({ name: "Т-образный зажим HJ-1", qty: `${shelves * 4} шт.` });
+        }
+        hardware.push({ name: hasWheels ? "Колесо поворотное Ø100 мм с тормозом" : "Регулируемая опора M12", qty: "4 шт." });
+
+        projObj = {
+          title: name,
+          sopSubtitle: `${desc} • ${W}×${D}×${H} мм`,
+          steps: steps,
+          bom: {
+            pipes: [
+              { name: "Продольные балки (W)", len: `${W} мм`, qty: `${4 + shelves * 2} шт.` },
+              { name: "Боковые балки (D)", len: `${D} мм`, qty: `${4 + shelves * 2} шт.` },
+              { name: "Вертикальные стойки (H)", len: `${postLen} мм`, qty: "4 шт." }
+            ],
+            totalLen: `${totalMeters} м`,
+            hardware: hardware
+          }
+        };
+      } else if (selectedCreateTemplate === 'clone') {
+        const srcId = document.getElementById('newProjCloneSource')?.value || 'rivet_trolley';
+        const srcProj = projectsDB[srcId] || projectsDB['rivet_trolley'];
+        meta.cloneOf = srcId;
+        meta.cat = `Копия: ${srcId}`;
+        projObj = JSON.parse(JSON.stringify(srcProj));
+        projObj.title = name;
+        if (descInput && descInput.value.trim()) {
+          projObj.sopSubtitle = desc;
+        }
+      } else {
+        meta.cat = "Пустая сцена (с нуля)";
+        meta.statusText = t('libDev', 'В разработке');
+        projObj = {
+          title: name,
+          sopSubtitle: desc,
+          steps: {
+            0: { badge: "В сборе", title: name, desc: desc, torque: "9.8 Н·м", cam: { x: 240, y: 200, z: 300, tx: 0, ty: 40, tz: 0 }, parts: [] },
+            1: { badge: "Шаг 1 из 1", title: "Базовый каркас", desc: "Добавьте первые трубы и зажимы из панели Редактора слева", torque: "9.8 Н·м", cam: { x: 240, y: 200, z: 300, tx: 0, ty: 40, tz: 0 }, parts: [] }
+          },
+          bom: { pipes: [], totalLen: "0 м", hardware: [] }
+        };
+      }
+
+      projectsDB[id] = projObj;
+      customProjectsStore[id] = {
+        id: id,
+        meta: meta,
+        project: JSON.parse(JSON.stringify(projObj)),
+        partsData: null
+      };
+      saveCustomProjectsToStorage();
+
+      closeCreateProjectModal();
+      renderProjectHub();
+      selectProjectFromHub(id, openInEdit);
+      showToast(`✨ Проект «${name}» добавлен и сохранён!`);
+    }
+
+    function deleteCustomProject(projId, event) {
+      if (event) event.stopPropagation();
+      const title = (projectsDB[projId] && projectsDB[projId].title) || projId;
+      if (!confirm(`Удалить проект «${title}» из списка?`)) return;
+      delete customProjectsStore[projId];
+      delete projectsDB[projId];
+      try { localStorage.removeItem('debuilder_proj_' + projId); } catch(e) {}
+      saveCustomProjectsToStorage();
+      if (activeProjectId === projId) {
+        activeProjectId = 'rivet_trolley';
+        hasOpenedProject = false;
+      }
+      renderProjectHub();
+      renderLibraryGrid();
+      showToast(`🗑️ Проект «${title}» удалён`);
+    }
+
+    function exportSpecificProjectJSON(projId, event) {
+      if (event) event.stopPropagation();
+      const entry = customProjectsStore[projId];
+      const proj = (entry && entry.project) || projectsDB[projId];
+      if (!proj) return;
+      const fullExport = {
+        ...proj,
+        meta: entry ? entry.meta : {},
+        partsData: (entry && entry.partsData) || [],
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(fullExport, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `debuilder_${projId}.json`;
+      a.click();
+      showToast(`📤 Проект «${proj.title}» экспортирован в JSON`);
+    }
+
+    function copyProjectLink(projId, event) {
+      if (event) event.stopPropagation();
+      try {
+        const url = window.location.origin + window.location.pathname + '?project=' + encodeURIComponent(projId);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url);
+        }
+        showToast(`🔗 ${t('hubCopyLink', 'Ссылка скопирована')}: ?project=${projId}`);
+      } catch (err) {
+        showToast(`🔗 ?project=${projId}`);
+      }
+    }
+
+    function handleDropProjectJSON(event) {
+      event.preventDefault();
+      const dz = document.getElementById('importDropZone');
+      if (dz) dz.classList.remove('border-bybit-gold', 'bg-bybit-gold/10');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) {
+        processImportedJSONFile(file);
+      }
     }
 
     function createNewAssemblyPrompt() {
-      const name = prompt("Введите название новой инструкции / конструкции:", "Новая модульная конструкция");
-      if (name) {
-        const id = 'custom_' + Date.now();
-        projectsDB[id] = {
-          title: name,
-          sopSubtitle: "Технологический регламент новой конструкции",
-          steps: {
-            0: { badge: "В сборе", title: name, desc: "Готовая конструкция", torque: "9.8 Н·м", cam: { x: 240, y: 200, z: 300, tx: 0, ty: 40, tz: 0 }, parts: [] },
-            1: { badge: "Шаг 1 из 1", title: "Базовый каркас", desc: "Добавьте первые трубы и зажимы из панели слева", torque: "9.8 Н·м", cam: { x: 240, y: 200, z: 300, tx: 0, ty: 40, tz: 0 }, parts: [] }
-          },
-          bom: {
-            pipes: [],
-            totalLen: "0 м",
-            hardware: []
-          }
-        };
-        closeLibraryModal();
-        loadProject(id);
-        setUserMode('edit');
-        showToast(`✨ Создана новая инструкция «${name}». Добавьте первую деталь слева!`);
-      }
+      openCreateProjectModal('new');
     }
 
     function filterLibraryCards() {
@@ -10102,9 +11146,12 @@
           type: p.type,
           step: p.step,
           length: p.length || 0,
+          geomHeight: (p.mesh && p.mesh.geometry && p.mesh.geometry.parameters && p.mesh.geometry.parameters.height) ? p.mesh.geometry.parameters.height : null,
           color: p.color || null,
+          coordSpace: 'scene',
           pos: p.mesh ? { x: p.mesh.position.x, y: p.mesh.position.y, z: p.mesh.position.z } : { x: 0, y: 0, z: 0 },
           rot: p.mesh ? { x: p.mesh.rotation.x, y: p.mesh.rotation.y, z: p.mesh.rotation.z } : { x: 0, y: 0, z: 0 },
+          quat: p.mesh ? { x: p.mesh.quaternion.x, y: p.mesh.quaternion.y, z: p.mesh.quaternion.z, w: p.mesh.quaternion.w } : null,
           scale: p.mesh ? { x: p.mesh.scale.x, y: p.mesh.scale.y, z: p.mesh.scale.z } : { x: 1, y: 1, z: 1 }
         }));
         const dataToSave = {
@@ -10113,6 +11160,15 @@
           savedAt: new Date().toISOString()
         };
         localStorage.setItem('debuilder_proj_' + activeProjectId, JSON.stringify(dataToSave));
+
+        // If active project is a custom project, persist updated parts & metadata into the Start Hub registry
+        if (customProjectsStore && customProjectsStore[activeProjectId]) {
+          customProjectsStore[activeProjectId].project = JSON.parse(JSON.stringify(proj));
+          customProjectsStore[activeProjectId].partsData = partsData;
+          saveCustomProjectsToStorage();
+          renderProjectHub();
+        }
+
         showToast("💾 Проект сохранен в локальную память браузера!");
       } catch (e) {
         console.error(e);
@@ -10120,79 +11176,58 @@
       }
     }
 
-    function importProjectJSON(event) {
-      const file = event.target.files[0];
+    function processImportedJSONFile(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
           const newId = 'imported_' + Date.now();
-          projectsDB[newId] = {
-            title: parsed.title || parsed.project?.title || "Импортированная сборка",
-            sopSubtitle: parsed.sopSubtitle || parsed.project?.sopSubtitle || "Технологический регламент",
-            steps: parsed.steps || parsed.project?.steps || {},
+          const projObj = {
+            title: parsed.title || parsed.project?.title || file.name.replace(/\.(json|debuilder)$/i, '') || "Импортированная сборка",
+            sopSubtitle: parsed.sopSubtitle || parsed.project?.sopSubtitle || "Импортированный проект DeBuilder",
+            steps: parsed.steps || parsed.project?.steps || {
+              0: { badge: "В сборе", title: "Импортированная сборка", desc: "Загружено из JSON", torque: "9.8 Н·м", cam: { x: 240, y: 200, z: 300, tx: 0, ty: 40, tz: 0 }, parts: [] },
+              1: { badge: "Шаг 1 из 1", title: "Сборка", desc: "Импортированные детали", torque: "9.8 Н·м", cam: { x: 240, y: 200, z: 300, tx: 0, ty: 40, tz: 0 }, parts: [] }
+            },
             bom: parsed.bom || parsed.project?.bom || { pipes: [], hardware: [] }
           };
-          loadProject(newId);
+          const importedParts = parsed.partsData || parsed.parts || null;
 
-          const importedParts = parsed.partsData || parsed.parts;
-          if (importedParts && Array.isArray(importedParts)) {
-            for (let i = 1; i <= 8; i++) {
-              if (stepGroups[i]) {
-                while (stepGroups[i].children.length > 0) {
-                  stepGroups[i].remove(stepGroups[i].children[0]);
-                }
-              }
-            }
-            allSceneParts = [];
+          projectsDB[newId] = projObj;
+          customProjectsStore[newId] = {
+            id: newId,
+            meta: {
+              tag: (parsed.meta && parsed.meta.tag) || 'IMPORTED',
+              icon: (parsed.meta && parsed.meta.icon) || '📥',
+              cat: (parsed.meta && parsed.meta.cat) || `Импорт: ${file.name}`,
+              statusText: t('libReady', 'Готово'),
+              createdAt: new Date().toISOString(),
+              templateType: (parsed.meta && parsed.meta.templateType) || 'imported',
+              templateConfig: (parsed.meta && parsed.meta.templateConfig) || null,
+              cloneOf: (parsed.meta && parsed.meta.cloneOf) || null
+            },
+            project: JSON.parse(JSON.stringify(projObj)),
+            partsData: Array.isArray(importedParts) ? importedParts : null
+          };
+          saveCustomProjectsToStorage();
 
-            importedParts.forEach(p => {
-              let mesh;
-              if (p.type === 'pipe') {
-                const lenUnits = (p.length || 750) / 3.2;
-                mesh = new THREE.Mesh(new THREE.CylinderGeometry(R_pipe, R_pipe, lenUnits, 24), chromePipeMat);
-              } else if (p.type === 'clamp') {
-                mesh = createHJ1GroupMesh(new THREE.Vector3(0, 0, 0));
-              } else if (p.type === 'board') {
-                mesh = new THREE.Mesh(new THREE.BoxGeometry(220, 5, 170), woodMat);
-              } else {
-                mesh = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), clampMetalMat);
-              }
-              if (p.position || p.pos) {
-                const pos = p.position || p.pos;
-                mesh.position.set(pos.x / (pos.x > 500 ? 3.2 : 1), pos.y / (pos.y > 500 ? 3.2 : 1), pos.z / (pos.z > 500 ? 3.2 : 1));
-              }
-              if (p.rotation || p.rot) {
-                const rot = p.rotation || p.rot;
-                mesh.rotation.set(rot.x, rot.y, rot.z);
-              }
-
-              const s = p.step || 1;
-              if (!stepGroups[s]) {
-                stepGroups[s] = new THREE.Group();
-                scene.add(stepGroups[s]);
-              }
-              stepGroups[s].add(mesh);
-              allSceneParts.push({
-                id: p.id || ('part_' + Date.now()),
-                name: p.name || 'Деталь',
-                type: p.type || 'hardware',
-                step: s,
-                length: p.length || 0,
-                mesh: mesh
-              });
-            });
-            setStep(1);
-          }
-
-          showToast(`📥 Проект «${projectsDB[newId].title}» успешно открыт!`);
+          closeCreateProjectModal();
+          renderProjectHub();
+          selectProjectFromHub(newId, false);
+          showToast(`📥 Проект «${projObj.title}» импортирован и добавлен в список!`);
         } catch (err) {
           console.error(err);
           showToast("❌ Ошибка при чтении файла JSON");
         }
       };
       reader.readAsText(file);
+    }
+
+    function importProjectJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      processImportedJSONFile(file);
       event.target.value = "";
     }
 
@@ -11901,6 +12936,20 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initProjectsDatabase(currentLang);
+
+      // Check direct URL deep link (?project=<id>) for GitHub Pages sharing
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestedProj = urlParams.get('project');
+      if (requestedProj && projectsDB[requestedProj]) {
+        activeProjectId = requestedProj;
+        hasOpenedProject = true;
+        closeProjectHub();
+      } else {
+        // Default on startup: show Project Launcher Hub listing all available projects + Add Project
+        activeProjectId = 'rivet_trolley';
+        openProjectHub();
+      }
+
       setLanguage(currentLang);
       initThree();
       updateMobileUI();
@@ -11908,6 +12957,7 @@
       drawSketcher2DCanvas();
       renderESKDDrawingSheetUI();
       renderESKDSpecificationSheetUI();
+      renderProjectHub();
 
       // Mobile Touch Gesture Support for Bottom Sheet
       const cardEl = document.getElementById('floatingStepCard');
